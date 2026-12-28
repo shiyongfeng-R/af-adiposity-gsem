@@ -808,8 +808,9 @@ add_main_para(
     f"nudged the regional lead by Δ*Z* = 0.06 (*Z* = 18.32 vs 18.26) onto rs3756687 (and conditioning discovery "
     f"raw AF on the regional adiposity lead rs4835662 similarly raised PP.H4 to 0.9942 in CTSN and 0.9841 in "
     f"GTEx), whereas in UK Biobank rs6864727 remained dominant before and after subtraction, and conditioning on "
-    f"the eQTL lead left substantial secondary AF signals in both discovery (*P* = 1.0 × 10^(−17)) and UK Biobank "
-    f"(*P* = 1.7 × 10^(−9)). Thus, *FAM13B* represents a cohort-sensitive colocalisation shift at an allelically "
+    f"the eQTL lead left substantial secondary AF signals in both discovery (*P* = 1.0 × 10^(−17); conditional "
+    f"residual PP.H4 = 0.8486 in CTSN and 0.4242 in GTEx) and UK Biobank (*P* = 1.7 × 10^(−9)). Thus, *FAM13B* "
+    f"represents a cohort-sensitive colocalisation shift at an allelically "
     f"heterogeneous locus with prior experimental AF evidence^[{cite('tchou2023')}] that awaits independent "
     f"fine-mapping validation. At *HIVEP3*, discovery CTSN PP.H4 rose from 0.4701 to 0.8709 (0.4028 at "
     f"*p*_{{12}} = 10^(−6)) with zero SuSiE eQTL credible sets, did not replicate in GTEx (PP.H4 = 0.0476), and "
@@ -828,8 +829,8 @@ add_main_para(
     f"(locus-level difference-in-differences = +0.047, 95% bootstrap CI −0.163 to +0.256, two-sided permutation "
     f"*P* = 0.823; at PP.H4 ≥ 0.50: difference-in-differences = +0.116, 95% CI −0.047 to +0.279, permutation "
     f"*P* = 0.296). Descriptively, *FAM13B* colocalised in cardiac tissues in discovery but not non-cardiac "
-    f"tissues; overall, however, seven-tissue profiling supports only a modest, non-significant cardiac-leaning "
-    f"trend alongside broad multi-tissue regulatory sharing. Pathway enrichment (g:Profiler GO:BP) separated "
+    f"tissues; overall, however, seven-tissue profiling shows no statistically significant cardiac enrichment or "
+    f"clear tissue preference alongside broad multi-tissue regulatory sharing. Pathway enrichment (g:Profiler GO:BP) separated "
     f"residual AF lead genes (cardiac muscle development, myofibril assembly) from common adiposity lead genes "
     f"(nervous system development, neurogenesis; **Fig. 5d**), and Open Targets v4 tractability queries "
     f"highlighted hypothesis-generating candidates across both axes (*IGF1R*, *PPARG*, *FTO*; **Fig. 5c**)."
@@ -938,7 +939,7 @@ add_sci_three_line_table(
     "Table 2 | Variant-level decomposition of the 13 atrial fibrillation lead loci meeting Bonferroni adiposity-associated criteria, 95% bootstrap confidence intervals, and UK Biobank internal decomposition.",
     ["Locus (lead SNP)", "Discovery *β*_{total}", "Discovery *β*_{direct}", "Direct *P*", "Adiposity prop. (95% CI)", "UKB *β*_{res} (*P*)", "UKB prop."],
     t2_rows,
-    footnote="All effects are oriented to the harmonised effect allele (A1); adiposity-associated proportions and *P* values are invariant to allele orientation. †Genome-wide significant *Q*_{SNP} heterogeneity across the six adiposity traits (*P* < 5 × 10^(−8), df = 5). ‡Ratios >100% in UK Biobank arise when the denominator *β*_{total,UKB} is close to zero and indicate attenuation of the residual UK Biobank AF effect rather than a literal proportion >100%. †Authoritative GenomicSEM userGWAS() *Q*_{SNP} *P* < 5 × 10^(−8) (df = 5; 4/13 loci: *FTO*, *GNPDA2*, *TMEM18*, *SNRPC*). Because discovery and UK Biobank decompositions share the same six adiposity GWAS inputs, indirect-effect directional concordance (13/13) is structurally expected and is not treated as independent replication.",
+    footnote="All effects are oriented to the harmonised effect allele (A1); adiposity-associated proportions and *P* values are invariant to allele orientation. †Authoritative GenomicSEM userGWAS() *Q*_{SNP} heterogeneity across the six adiposity traits (*P* < 5 × 10^(−8), df = 5; 4/13 loci: *FTO*, *GNPDA2*, *TMEM18*, *SNRPC*). ‡Ratios >100% in UK Biobank arise when the denominator *β*_{total,UKB} is close to zero and indicate attenuation of the residual UK Biobank AF effect rather than a literal proportion >100%. Because discovery and UK Biobank decompositions share the same six adiposity GWAS inputs, indirect-effect directional concordance (13/13) is structurally expected and is not treated as independent replication.",
     col_widths=[1.35, 0.78, 0.78, 0.78, 1.35, 1.12, 0.74], font_size=7.6, keep_table_together=True
 )
 
@@ -1199,10 +1200,10 @@ add_sci_three_line_table(
 ug_427 = v_ug["validation_427_leads"]
 ug_reg = v_ug["validation_fam13b_hivep3"]
 st4_rows = [
-    ["All 427 AF lead SNPs", "Direct effect (*β*)", fmt_num(ug_427["beta_direct"]["pearson_r"], 6), f"{ug_427['beta_direct']['median_abs_diff']:.2e}", f"{ug_427['beta_direct']['max_abs_diff']:.2e}"],
-    ["All 427 AF lead SNPs", "Direct SE", fmt_num(ug_427["se_direct"]["pearson_r"], 6), f"{ug_427['se_direct']['median_abs_diff']:.2e}", f"{ug_427['se_direct']['max_abs_diff']:.2e}"],
+    ["All 427 AF lead SNPs", "Direct effect (*β*)", fmt_num(ug_427["beta_direct"]["pearson_r"], 6), fmt_p(ug_427["beta_direct"]["median_abs_diff"]), fmt_p(ug_427["beta_direct"]["max_abs_diff"])],
+    ["All 427 AF lead SNPs", "Direct SE", fmt_num(ug_427["se_direct"]["pearson_r"], 6), fmt_p(ug_427["se_direct"]["median_abs_diff"]), fmt_p(ug_427["se_direct"]["max_abs_diff"])],
     ["All 427 AF lead SNPs", "*Q*_{SNP} statistic", fmt_num(ug_427["Q_SNP"]["pearson_r"], 4), fmt_num(ug_427["Q_SNP"]["median_abs_diff"], 2), fmt_num(ug_427["Q_SNP"]["max_abs_diff"], 2)],
-    ["*FAM13B* + *HIVEP3* (723 SNPs)", "Direct effect (*β*)", fmt_num(ug_reg["beta_direct"]["pearson_r"], 6), f"{ug_reg['beta_direct']['median_abs_diff']:.2e}", f"{ug_reg['beta_direct']['max_abs_diff']:.2e}"],
+    ["*FAM13B* + *HIVEP3* (723 SNPs)", "Direct effect (*β*)", fmt_num(ug_reg["beta_direct"]["pearson_r"], 6), fmt_p(ug_reg["beta_direct"]["median_abs_diff"]), fmt_p(ug_reg["beta_direct"]["max_abs_diff"])],
     ["*FAM13B* + *HIVEP3* (723 SNPs)", "*Q*_{SNP} statistic", fmt_num(ug_reg["Q_SNP"]["pearson_r"], 4), fmt_num(ug_reg["Q_SNP"]["median_abs_diff"], 2), fmt_num(ug_reg["Q_SNP"]["max_abs_diff"], 2)],
 ]
 add_sci_three_line_table(
@@ -1210,7 +1211,7 @@ add_sci_three_line_table(
     "Supplementary Table 4 | Verification of analytical GWAS-by-subtraction estimates against full GenomicSEM userGWAS().",
     ["SNP set", "Quantity", "Pearson *r*", "Median |Δ|", "Max |Δ|"],
     st4_rows,
-    footnote="Colocalisation verification using userGWAS() summary statistics yielded PP.H4 = 0.9984 for *FAM13B* (|Δ| = 0.00004) and 0.8385 for *HIVEP3* (|Δ| = 0.0016).",
+    footnote="Full-window CTSN LAA colocalisation verification using userGWAS() summary statistics yielded PP.H4 = 0.9984 for *FAM13B* (|Δ| = 0.00004) and 0.8385 for *HIVEP3* (|Δ| = 0.0016; unified 68-SNP window in Supplementary Table 8).",
     col_widths=[1.9, 1.4, 1.0, 1.1, 1.1], font_size=8.0, keep_table_together=True
 )
 
@@ -1288,7 +1289,7 @@ add_sci_three_line_table(
     "Supplementary Table 8 | Unified-SNP-set cross-cohort colocalisation, SuSiE fine-mapping, and approximate conditional diagnostics at *FAM13B* (104 SNPs) and *HIVEP3* (68 SNPs).",
     ["Gene (SNPs)", "eQTL", "GWAS stream", "Min GWAS *P*", "PP.H4 (10^(−5))", "PP.H4 (10^(−6))", "coloc.susie", "Cond. min *P*"],
     st8_rows,
-    footnote="All 8 GWAS × eQTL combinations per gene were evaluated on the identical unified SNP set present across Discovery Raw/Residual AF, UK Biobank Raw/Residual AF, CTSN LAA, GTEx v8 HAA, and 1000G EUR LD. Cond. min *P* is the minimum GWAS *P* value after approximate conditioning on the eQTL lead SNP.",
+    footnote="All 8 GWAS × eQTL combinations per gene were evaluated on the identical unified SNP set present across Discovery Raw/Residual AF, UK Biobank Raw/Residual AF, CTSN LAA, GTEx v8 HAA, and 1000G EUR LD. Cond. min *P* is the minimum GWAS *P* value after approximate conditioning on the eQTL lead SNP; for Discovery Residual AF at *FAM13B*, conditional PP.H4 = 0.8486 (CTSN) and 0.4242 (GTEx HAA).",
     col_widths=[0.95, 0.72, 1.05, 0.75, 0.78, 0.78, 0.72, 0.75], font_size=7.0
 )
 

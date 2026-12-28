@@ -174,7 +174,7 @@ nonukb   <- fromJSON(file.path(RES, "v3_nonukb_bmi_sensitivity.json"))$nonukb_gi
 reg_m12 <- struct9[, .(
   model = fifelse(model == "M1_one_factor",
                   "M1: Common adiposity (R² = 6.87% disc. / 6.55% UKB)",
-                  "M2a: Unadjusted depots (r = 0.926; Wald P = 0.155 / 0.656)"),
+                  "M2a: Unadjusted depots (r = 0.925; Wald P = 0.155 / 0.656)"),
   predictor = fifelse(predictor == "Adiposity", "Common adiposity",
                fifelse(predictor == "Central", "Central / visceral", "Subcutaneous / peripheral")),
   outcome = outcome,
@@ -216,7 +216,7 @@ reg_adj <- rbind(
 reg_df <- rbind(reg_m12, reg_locke, reg_adj)
 reg_df[, model := factor(model, levels = c(
   "M1: Common adiposity (R² = 6.87% disc. / 6.55% UKB)",
-  "M2a: Unadjusted depots (r = 0.926; Wald P = 0.155 / 0.656)",
+  "M2a: Unadjusted depots (r = 0.925; Wald P = 0.155 / 0.656)",
   "Agrawal 2022 BMI+height-adjusted MRI (R² = 0.48% / 0.76%)"
 ))]
 reg_df[, outcome_lbl := factor(
@@ -643,7 +643,7 @@ stream_lbl <- c(
 )
 ct_enr[, t_lbl := factor(tissue_lbl[tissue], levels = rev(unname(tissue_lbl)))]
 ct_enr[, s_lbl := factor(stream_lbl[gwas_stream], levels = c("Raw AF", "Residual AF", "Common adiposity"))]
-ct_enr[, cell_txt := sprintf("%d\n(%.2f%%)", n_coloc_080, rate_coloc_080_pct)]
+ct_enr[, cell_txt := sprintf("%d\n(%.2f%%)", n_coloc_080, floor(rate_coloc_080_pct * 100 + 0.5 + 1e-9) / 100)]
 
 p5a <- ggplot(ct_enr, aes(x = s_lbl, y = t_lbl, fill = rate_coloc_080_pct)) +
   geom_tile(colour = "white", linewidth = 0.8) +

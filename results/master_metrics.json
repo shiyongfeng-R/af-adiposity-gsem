@@ -481,7 +481,7 @@
           "se_central_unstd": 0.031007,
           "beta_central_std": 0.419628,
           "se_central_std": 0.108795,
-          "p_central": 0.000115,
+          "p_central": 0.00011476635295,
           "beta_subcut_unstd": -0.032119,
           "se_subcut_unstd": 0.030751,
           "beta_subcut_std": -0.1127,
@@ -497,7 +497,7 @@
           "df_eq": 13,
           "delta_chisq": 16.892283,
           "delta_df": 1,
-          "p_chisq_diff": 0.00004,
+          "p_chisq_diff": 4e-05,
           "diff_unstd": 0.151713,
           "diff_unstd_se": 0.061518,
           "z_wald_unstd": 2.466157,
@@ -985,7 +985,7 @@
   },
   "phase2_variant_decomposition": {
     "n_AF_Yuan_leads": 427,
-    "max_decomp_error": 0.000034,
+    "max_decomp_error": 3.4e-05,
     "stat_stratum_counts": {
       "Adiposity-independent": 378,
       "Discordant / antagonistic": 10,
@@ -2465,12 +2465,12 @@
       "beta_direct": {
         "pearson_r": 1,
         "median_abs_diff": 6.594998e-06,
-        "max_abs_diff": 0.000054
+        "max_abs_diff": 5.4e-05
       },
       "se_direct": {
         "pearson_r": 0.999991,
         "median_abs_diff": 1.61245e-07,
-        "max_abs_diff": 0.00006
+        "max_abs_diff": 6e-05
       },
       "z_direct": {
         "pearson_r": 0.999999,
@@ -2498,12 +2498,12 @@
       "beta_direct": {
         "pearson_r": 1,
         "median_abs_diff": 4.788019e-06,
-        "max_abs_diff": 0.000042
+        "max_abs_diff": 4.2e-05
       },
       "se_direct": {
         "pearson_r": 1,
         "median_abs_diff": 1.237931e-07,
-        "max_abs_diff": 0.000021
+        "max_abs_diff": 2.1e-05
       },
       "z_direct": {
         "pearson_r": 1,
@@ -2532,7 +2532,7 @@
         "n_snps": 105,
         "analytical_PP_H4": 0.998447,
         "usergwas_PP_H4": 0.998404,
-        "abs_diff_PP_H4": 0.000043
+        "abs_diff_PP_H4": 4.3e-05
       },
       "HIVEP3": {
         "gene": "HIVEP3",
@@ -2660,7 +2660,7 @@
         "p_ASAT": 0.0033,
         "beta_GFAT": 0.039845,
         "se_GFAT": 0.010117,
-        "p_GFAT": 0.000082,
+        "p_GFAT": 8.2e-05,
         "prop_M1_6trait": 0.389026,
         "prop_M2a_2factor": 0.330133,
         "prop_5trait_noWHR": 0.448198,
@@ -2822,7 +2822,7 @@
         "prop_ci95_hi_delta": 0.367074,
         "q_indirect_bh": 3.48684e-07,
         "Q_SNP": 28.589822,
-        "Q_SNP_P": 0.000028
+        "Q_SNP_P": 2.8e-05
       }
     ],
     "h2_reconciliation": {
@@ -2974,7 +2974,7 @@
             "delta_PP_H4": 0.829519
           },
           {
-            "p12": 0.00005,
+            "p12": 5e-05,
             "n_snps": 105,
             "raw_PP_H3": 0.495105,
             "raw_PP_H4": 0.504048,
@@ -3015,7 +3015,7 @@
             "delta_PP_H4": 0.004096
           },
           {
-            "p12": 0.00005,
+            "p12": 5e-05,
             "n_snps": 302,
             "raw_PP_H3": 0.001895,
             "raw_PP_H4": 0.998103,
@@ -3354,7 +3354,7 @@
             "delta_PP_H4": 0.521557
           },
           {
-            "p12": 0.00005,
+            "p12": 5e-05,
             "n_snps": 146,
             "raw_PP_H3": 0.031206,
             "raw_PP_H4": 0.700404,
@@ -3392,10 +3392,10 @@
             "raw_PP_H4": 0.045126,
             "res_PP_H3": 0.055444,
             "res_PP_H4": 0.045157,
-            "delta_PP_H4": 0.000031
+            "delta_PP_H4": 3.1e-05
           },
           {
-            "p12": 0.00005,
+            "p12": 5e-05,
             "n_snps": 297,
             "raw_PP_H3": 0.047039,
             "raw_PP_H4": 0.191131,
@@ -3991,7 +3991,7 @@
         "n_snps": 301,
         "PP.H4": 0.032442,
         "min_gw_p": 1.073728e-06,
-        "min_eq_p": 0.000096
+        "min_eq_p": 9.6e-05
       },
       {
         "tissue": "Heart_Left_Ventricle",
@@ -4009,7 +4009,7 @@
         "n_snps": 301,
         "PP.H4": 0.927441,
         "min_gw_p": 3.434504e-109,
-        "min_eq_p": 0.000096
+        "min_eq_p": 9.6e-05
       },
       {
         "tissue": "Heart_Left_Ventricle",
@@ -4027,7 +4027,7 @@
         "n_snps": 301,
         "PP.H4": 0.930296,
         "min_gw_p": 2.899536e-82,
-        "min_eq_p": 0.000096
+        "min_eq_p": 9.6e-05
       },
       {
         "tissue": "Heart_Left_Ventricle",
@@ -4054,7 +4054,7 @@
         "n_snps": 296,
         "PP.H4": 0.017252,
         "min_gw_p": 7.06113e-07,
-        "min_eq_p": 0.000066
+        "min_eq_p": 6.6e-05
       },
       {
         "tissue": "Muscle_Skeletal",
@@ -4063,7 +4063,7 @@
         "n_snps": 296,
         "PP.H4": 0.036974,
         "min_gw_p": 8.541426e-13,
-        "min_eq_p": 0.000066
+        "min_eq_p": 6.6e-05
       },
       {
         "tissue": "Muscle_Skeletal",
@@ -4081,7 +4081,7 @@
         "n_snps": 296,
         "PP.H4": 0.066262,
         "min_gw_p": 1.469701e-09,
-        "min_eq_p": 0.000066
+        "min_eq_p": 6.6e-05
       },
       {
         "tissue": "Muscle_Skeletal",
@@ -4651,7 +4651,7 @@
         ],
         "raw_cond_on_adip_lead": {
           "adip_lead_snp": "rs4835662",
-          "adip_lead_p": 0.000024,
+          "adip_lead_p": 2.4e-05,
           "ctsn_PP_H4_1e5": 0.994212,
           "ctsn_PP_H3_1e5": 0.005776,
           "gtex_PP_H4_1e5": 0.984084,
@@ -5444,10 +5444,10 @@
             "eqtl_lead_z": -2.05117,
             "eqtl_min_p": 0.04098,
             "r2_gwas_eqtl_leads": 0.036094,
-            "PP_H3_p12_1e5": 0.000054,
+            "PP_H3_p12_1e5": 5.4e-05,
             "PP_H4_p12_1e5": 0.000643,
-            "PP_H3_p12_1e6": 0.000054,
-            "PP_H4_p12_1e6": 0.000064,
+            "PP_H3_p12_1e6": 5.4e-05,
+            "PP_H4_p12_1e6": 6.4e-05,
             "susie_n_cs_gwas": 0,
             "susie_n_cs_eqtl": 0,
             "coloc_susie_n_pairs": 0,
@@ -5458,7 +5458,7 @@
             "cond_on_eqtl_gwas_lead_z": -3.405879,
             "cond_on_eqtl_gwas_lead_p": 0.00066,
             "cond_on_eqtl_PP_H4_1e5": 0.000546,
-            "cond_on_eqtl_PP_H3_1e5": 0.000043,
+            "cond_on_eqtl_PP_H3_1e5": 4.3e-05,
             "cond_on_gwas_eqtl_min_p": 0.029075
           },
           "GTEx_HAA__UKB_Residual": {
@@ -5474,10 +5474,10 @@
             "eqtl_lead_z": -2.05117,
             "eqtl_min_p": 0.04098,
             "r2_gwas_eqtl_leads": 0.036094,
-            "PP_H3_p12_1e5": 0.000033,
+            "PP_H3_p12_1e5": 3.3e-05,
             "PP_H4_p12_1e5": 0.000398,
-            "PP_H3_p12_1e6": 0.000033,
-            "PP_H4_p12_1e6": 0.00004,
+            "PP_H3_p12_1e6": 3.3e-05,
+            "PP_H4_p12_1e6": 4e-05,
             "susie_n_cs_gwas": 0,
             "susie_n_cs_eqtl": 0,
             "coloc_susie_n_pairs": 0,
@@ -5488,7 +5488,7 @@
             "cond_on_eqtl_gwas_lead_z": -3.245039,
             "cond_on_eqtl_gwas_lead_p": 0.001174,
             "cond_on_eqtl_PP_H4_1e5": 0.000355,
-            "cond_on_eqtl_PP_H3_1e5": 0.000027,
+            "cond_on_eqtl_PP_H3_1e5": 2.7e-05,
             "cond_on_gwas_eqtl_min_p": 0.029075
           }
         }
@@ -5711,7 +5711,7 @@
           "p_ASAT": 0.0033,
           "beta_GFAT": 0.039845,
           "se_GFAT": 0.010117,
-          "p_GFAT": 0.000082,
+          "p_GFAT": 8.2e-05,
           "prop_M1_6trait": 0.389026,
           "prop_M2a_2factor": 0.330133,
           "prop_5trait_noWHR": 0.448198,

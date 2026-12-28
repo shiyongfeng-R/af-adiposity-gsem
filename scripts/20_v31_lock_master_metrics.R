@@ -37,5 +37,12 @@ if (!is.null(mm$v3_additions$sensitivity_ci_power)) {
   mm$v3_additions$sensitivity_ci_power$bootstrap_draws <- 10000L
 }
 
-write_json(mm, mm_path, pretty = TRUE, auto_unbox = TRUE, digits = 6)
+# Restore full-precision structural p-values from phase1 CSV to avoid double-rounding
+dt_p1 <- fread(file.path(RES, "phase1_structural_summary_9traits.csv"))
+fg_c <- dt_p1[model == "M2a_central_vs_subcut" & outcome == "AF_FinnGen" & predictor == "Central", p]
+if (length(fg_c) == 1 && !is.na(fg_c)) {
+  mm$phase1_ldsc_cfa_sem$structural_per_outcome$AF_FinnGen$M2a$p_central <- as.numeric(fg_c)
+}
+
+write_json(mm, mm_path, pretty = TRUE, auto_unbox = TRUE, digits = 10)
 cat("[V3.1-4] Locked v3.1 metrics into results/master_metrics.json (backup saved at master_metrics_v3_backup.json).\n")
