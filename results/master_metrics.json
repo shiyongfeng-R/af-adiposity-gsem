@@ -1,11 +1,11 @@
 {
-  "version": "2.0_major_revision_locked",
+  "version": "3.0_nc_final_locked",
   "genome_build": "GRCh38",
   "consistency_audit": {
     "total_checks": 18,
     "passed": 18,
     "failed": 0,
-    "max_discrepancy": 0.0,
+    "max_discrepancy": 0,
     "checks": [
       {
         "check": "ldsc_9_traits",
@@ -185,7 +185,7 @@
     },
     "rg_matrix": {
       "BMI": {
-        "BMI": 1.0,
+        "BMI": 1,
         "WHR": 0.588875,
         "BFpct": 0.844595,
         "VAT": 0.62391,
@@ -197,7 +197,7 @@
       },
       "WHR": {
         "BMI": 0.588875,
-        "WHR": 1.0,
+        "WHR": 1,
         "BFpct": 0.621263,
         "VAT": 0.729626,
         "ASAT": 0.58887,
@@ -209,7 +209,7 @@
       "BFpct": {
         "BMI": 0.844595,
         "WHR": 0.621263,
-        "BFpct": 1.0,
+        "BFpct": 1,
         "VAT": 0.699941,
         "ASAT": 0.909728,
         "GFAT": 0.78412,
@@ -221,7 +221,7 @@
         "BMI": 0.62391,
         "WHR": 0.729626,
         "BFpct": 0.699941,
-        "VAT": 1.0,
+        "VAT": 1,
         "ASAT": 0.696282,
         "GFAT": 0.48591,
         "AF_Yuan": 0.179938,
@@ -233,7 +233,7 @@
         "WHR": 0.58887,
         "BFpct": 0.909728,
         "VAT": 0.696282,
-        "ASAT": 1.0,
+        "ASAT": 1,
         "GFAT": 0.796618,
         "AF_Yuan": 0.234257,
         "AF_UKB": 0.242015,
@@ -245,7 +245,7 @@
         "BFpct": 0.78412,
         "VAT": 0.48591,
         "ASAT": 0.796618,
-        "GFAT": 1.0,
+        "GFAT": 1,
         "AF_Yuan": 0.265012,
         "AF_UKB": 0.311544,
         "AF_FinnGen": 0.245884
@@ -257,7 +257,7 @@
         "VAT": 0.179938,
         "ASAT": 0.234257,
         "GFAT": 0.265012,
-        "AF_Yuan": 1.0,
+        "AF_Yuan": 1,
         "AF_UKB": 0.992437,
         "AF_FinnGen": 0.858457
       },
@@ -269,7 +269,7 @@
         "ASAT": 0.242015,
         "GFAT": 0.311544,
         "AF_Yuan": 0.992437,
-        "AF_UKB": 1.0,
+        "AF_UKB": 1,
         "AF_FinnGen": 0.860643
       },
       "AF_FinnGen": {
@@ -281,7 +281,7 @@
         "GFAT": 0.245884,
         "AF_Yuan": 0.858457,
         "AF_UKB": 0.860643,
-        "AF_FinnGen": 1.0
+        "AF_FinnGen": 1
       }
     },
     "cfa_model_fit": {
@@ -497,7 +497,7 @@
           "df_eq": 13,
           "delta_chisq": 16.89228301,
           "delta_df": 1,
-          "p_chisq_diff": 3.956e-05,
+          "p_chisq_diff": 0.00003956,
           "diff_unstd": 0.15171322,
           "diff_unstd_se": 0.06151807,
           "z_wald_unstd": 2.46615695,
@@ -622,7 +622,7 @@
     ],
     "rg_p_matrix": [
       [
-        null,
+        {},
         1.76038063e-07,
         0.00655846,
         0.01816528,
@@ -630,7 +630,7 @@
       ],
       [
         1.76038063e-07,
-        null,
+        {},
         2.58208708e-08,
         0.35927348,
         0.20079556
@@ -638,7 +638,7 @@
       [
         0.00655846,
         2.58208708e-08,
-        null,
+        {},
         0.90193256,
         0.31032664
       ],
@@ -646,7 +646,7 @@
         0.01816528,
         0.35927348,
         0.90193256,
-        null,
+        {},
         1.72439901e-51
       ],
       [
@@ -654,7 +654,7 @@
         0.20079556,
         0.31032664,
         1.72439901e-51,
-        null
+        {}
       ]
     ],
     "rg_pairs": [
@@ -985,7 +985,7 @@
   },
   "phase2_variant_decomposition": {
     "n_AF_Yuan_leads": 427,
-    "max_decomp_error": 3.3675151534882236e-05,
+    "max_decomp_error": 0.00003368,
     "stat_stratum_counts": {
       "Adiposity-independent": 378,
       "Discordant / antagonistic": 10,
@@ -1005,19 +1005,19 @@
           "SNP": "rs1421085",
           "gene": "FTO",
           "Q_SNP": 97.2,
-          "Q_SNP_P": 2.05130834196543e-19
+          "Q_SNP_P": 2.05130834e-19
         },
         {
           "SNP": "rs13012571",
           "gene": "TMEM18",
           "Q_SNP": 150.65,
-          "Q_SNP_P": 9.69420021859892e-31
+          "Q_SNP_P": 9.69420022e-31
         },
         {
           "SNP": "rs9462007",
           "gene": "SNRPC",
           "Q_SNP": 56.09,
-          "Q_SNP_P": 7.78101466311196e-11
+          "Q_SNP_P": 7.78101466e-11
         }
       ],
       "ukb_same_sign_count": 13,
@@ -1115,8 +1115,8 @@
       {
         "SNP": "rs307658",
         "nearest_gene": "UBAP2",
-        "p_total": 6.29345738372346e-08,
-        "p_direct": 4.93853600467839e-08,
+        "p_total": 6.29345738e-08,
+        "p_direct": 4.938536e-08,
         "ukb_p": 0.0215,
         "fg_p": 3.65418e-06
       }
@@ -1126,8 +1126,8 @@
         "SNP": "rs4684847",
         "nearest_gene": "PPARG",
         "prop_adip_component_pct": 59.17,
-        "p_indirect": 6.39499620401036e-16,
-        "p_direct": 0.173387705100083,
+        "p_indirect": 6.3949962e-16,
+        "p_direct": 0.17338771,
         "ukb_p": 0.3266
       }
     ]
@@ -1286,9 +1286,9 @@
           "raw_max_PPH4": 0.987492,
           "raw_n_snps": 81,
           "raw_lead": "rs1279831",
-          "sub_max_PPH4": null,
-          "sub_n_snps": null,
-          "sub_lead": null
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {}
         },
         {
           "cohort": "CTSN_EUR",
@@ -1299,9 +1299,9 @@
           "raw_max_PPH4": 0.945369,
           "raw_n_snps": 96,
           "raw_lead": "rs2266959",
-          "sub_max_PPH4": null,
-          "sub_n_snps": null,
-          "sub_lead": null
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {}
         },
         {
           "cohort": "CTSN_EUR",
@@ -1312,9 +1312,9 @@
           "raw_max_PPH4": 0.912965,
           "raw_n_snps": 148,
           "raw_lead": "rs848200",
-          "sub_max_PPH4": null,
-          "sub_n_snps": null,
-          "sub_lead": null
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {}
         },
         {
           "cohort": "CTSN_EUR",
@@ -1325,9 +1325,9 @@
           "raw_max_PPH4": 0.903814,
           "raw_n_snps": 161,
           "raw_lead": "rs9549695",
-          "sub_max_PPH4": null,
-          "sub_n_snps": null,
-          "sub_lead": null
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {}
         },
         {
           "cohort": "CTSN_EUR",
@@ -1338,9 +1338,9 @@
           "raw_max_PPH4": 0.82976,
           "raw_n_snps": 96,
           "raw_lead": "rs2266959",
-          "sub_max_PPH4": null,
-          "sub_n_snps": null,
-          "sub_lead": null
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {}
         },
         {
           "cohort": "CTSN_EUR",
@@ -1680,49 +1680,49 @@
         {
           "source": "GO:BP",
           "term_name": "animal organ development",
-          "p_adj_fdr": 5.852906124954931e-19,
+          "p_adj_fdr": 5.85290612e-19,
           "intersection_size": 97
         },
         {
           "source": "GO:BP",
           "term_name": "heart development",
-          "p_adj_fdr": 6.341504773840803e-18,
+          "p_adj_fdr": 6.34150477e-18,
           "intersection_size": 42
         },
         {
           "source": "GO:BP",
           "term_name": "anatomical structure development",
-          "p_adj_fdr": 7.939879851017983e-18,
+          "p_adj_fdr": 7.93987985e-18,
           "intersection_size": 139
         },
         {
           "source": "GO:BP",
           "term_name": "circulatory system development",
-          "p_adj_fdr": 5.85982870824064e-17,
+          "p_adj_fdr": 5.85982871e-17,
           "intersection_size": 55
         },
         {
           "source": "GO:BP",
           "term_name": "tissue development",
-          "p_adj_fdr": 5.85982870824064e-17,
+          "p_adj_fdr": 5.85982871e-17,
           "intersection_size": 74
         },
         {
           "source": "GO:BP",
           "term_name": "muscle tissue development",
-          "p_adj_fdr": 3.540284077786663e-16,
+          "p_adj_fdr": 3.54028408e-16,
           "intersection_size": 34
         },
         {
           "source": "GO:BP",
           "term_name": "striated muscle tissue development",
-          "p_adj_fdr": 5.072050432903978e-16,
+          "p_adj_fdr": 5.07205043e-16,
           "intersection_size": 33
         },
         {
           "source": "GO:BP",
           "term_name": "multicellular organism development",
-          "p_adj_fdr": 1.456530112112326e-15,
+          "p_adj_fdr": 1.45653011e-15,
           "intersection_size": 116
         }
       ],
@@ -1732,49 +1732,49 @@
         {
           "source": "GO:MF",
           "term_name": "ADP-specific glucokinase activity",
-          "p_adj_fdr": 0.028948931116388743,
+          "p_adj_fdr": 0.02894893,
           "intersection_size": 1
         },
         {
           "source": "GO:MF",
           "term_name": "P-type calcium transporter activity involved in regulation of cardiac muscle cell membrane potential",
-          "p_adj_fdr": 0.028948931116388743,
+          "p_adj_fdr": 0.02894893,
           "intersection_size": 1
         },
         {
           "source": "GO:CC",
           "term_name": "calcium ion-transporting ATPase complex",
-          "p_adj_fdr": 0.03127397318296693,
+          "p_adj_fdr": 0.03127397,
           "intersection_size": 1
         },
         {
           "source": "GO:CC",
           "term_name": "longitudinal sarcoplasmic reticulum",
-          "p_adj_fdr": 0.03127397318296693,
+          "p_adj_fdr": 0.03127397,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "cell morphogenesis",
-          "p_adj_fdr": 0.04024611696798183,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 4
         },
         {
           "source": "GO:BP",
           "term_name": "regulation of Schwann cell differentiation",
-          "p_adj_fdr": 0.04024611696798183,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "rhombomere 3 development",
-          "p_adj_fdr": 0.04024611696798183,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "positive regulation of Schwann cell differentiation",
-          "p_adj_fdr": 0.04024611696798183,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         }
       ],
@@ -1782,49 +1782,49 @@
         {
           "source": "GO:BP",
           "term_name": "nervous system development",
-          "p_adj_fdr": 6.845931928072317e-22,
+          "p_adj_fdr": 6.84593193e-22,
           "intersection_size": 150
         },
         {
           "source": "GO:BP",
           "term_name": "system development",
-          "p_adj_fdr": 7.99333402737112e-21,
+          "p_adj_fdr": 7.99333403e-21,
           "intersection_size": 194
         },
         {
           "source": "GO:BP",
           "term_name": "multicellular organism development",
-          "p_adj_fdr": 7.763517282986458e-19,
+          "p_adj_fdr": 7.76351728e-19,
           "intersection_size": 209
         },
         {
           "source": "GO:BP",
           "term_name": "neurogenesis",
-          "p_adj_fdr": 1.2657160111359228e-18,
+          "p_adj_fdr": 1.26571601e-18,
           "intersection_size": 112
         },
         {
           "source": "GO:BP",
           "term_name": "neuron differentiation",
-          "p_adj_fdr": 1.4384909579961844e-18,
+          "p_adj_fdr": 1.43849096e-18,
           "intersection_size": 99
         },
         {
           "source": "GO:BP",
           "term_name": "generation of neurons",
-          "p_adj_fdr": 1.448216283350169e-18,
+          "p_adj_fdr": 1.44821628e-18,
           "intersection_size": 102
         },
         {
           "source": "GO:BP",
           "term_name": "anatomical structure development",
-          "p_adj_fdr": 4.335074580972432e-18,
+          "p_adj_fdr": 4.33507458e-18,
           "intersection_size": 242
         },
         {
           "source": "GO:BP",
           "term_name": "developmental process",
-          "p_adj_fdr": 8.73806462608461e-18,
+          "p_adj_fdr": 8.73806463e-18,
           "intersection_size": 257
         }
       ]
@@ -1876,6 +1876,2683 @@
         "n_cv_metab_drugs": 29,
         "top_drugs": "SAROGLITAZAR (Ph4; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; inherited lipid metabolism disorder) | PIOGLITAZONE HYDROCHLORIDE (Ph4; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | OLSALAZINE SODIUM (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | OLSALAZINE (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | MESALAMINE (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | BEZAFIBRATE (Ph4; Peroxisome proliferator-activated receptor agonist; cardiovascular disorder)",
         "cv_metab_drugs": "SAROGLITAZAR (Ph4; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; inherited lipid metabolism disorder) | PIOGLITAZONE HYDROCHLORIDE (Ph4; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | BEZAFIBRATE (Ph4; Peroxisome proliferator-activated receptor agonist; cardiovascular disorder) | TESAGLITAZAR (Ph3; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; type 1 diabetes mellitus) | RIVOGLITAZONE (Ph3; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | MURAGLITAZAR (Ph3; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus)"
+      }
+    ]
+  },
+  "locked_at": "2026-12-29 11:00:16 +13",
+  "recommended_title": "Genomic decomposition of atrial fibrillation reveals shared and distinct genetic architectures with adiposity",
+  "v3_p0_1_ukb_internal_decomposition": {
+    "ukb_m1_model": {
+      "gamma_unstd": 0.075066,
+      "gamma_se": 0.006676,
+      "gamma_std": 0.255836,
+      "r2_pct": 6.545208,
+      "N_eff_ukb": 131539.53,
+      "n_hm3_snps": 1114315,
+      "cross_trait_intercepts_ukb_vs_adip": [
+        0.072821,
+        0.045841,
+        0.057499,
+        0.017286,
+        0.021159,
+        0.025081
+      ]
+    },
+    "replication_266_residual_leads": {
+      "label": "Discovery_266_residual_leads",
+      "n_matched": 266,
+      "vs_ukb_residual": {
+        "same_dir_n": 262,
+        "same_dir_pct": 98.496241,
+        "binom_p": 1.746333e-72,
+        "nominal_p05_n": 224,
+        "nominal_p05_pct": 84.210526,
+        "bonf_n": 131,
+        "bonf_pct": 49.24812,
+        "pearson_r": 0.958176
+      },
+      "vs_ukb_total": {
+        "same_dir_n": 263,
+        "same_dir_pct": 98.87218,
+        "binom_p": 2.645731e-74,
+        "nominal_p05_n": 226,
+        "nominal_p05_pct": 84.962406,
+        "bonf_n": 126,
+        "bonf_pct": 47.368421,
+        "pearson_r": 0.954244
+      }
+    },
+    "replication_427_AF_leads_direct": {
+      "label": "Discovery_427_AF_leads_direct_component",
+      "n_matched": 425,
+      "vs_ukb_residual": {
+        "same_dir_n": 404,
+        "same_dir_pct": 95.058824,
+        "binom_p": 2.264677e-93,
+        "nominal_p05_n": 306,
+        "nominal_p05_pct": 72,
+        "bonf_n": 130,
+        "bonf_pct": 30.588235,
+        "pearson_r": 0.944457
+      },
+      "vs_ukb_total": {
+        "same_dir_n": 415,
+        "same_dir_pct": 97.647059,
+        "binom_p": 5.631032e-109,
+        "nominal_p05_n": 322,
+        "nominal_p05_pct": 75.764706,
+        "bonf_n": 138,
+        "bonf_pct": 32.470588,
+        "pearson_r": 0.94359
+      }
+    },
+    "replication_427_AF_leads_total": {
+      "label": "Discovery_427_AF_leads_total_component",
+      "n_matched": 425,
+      "vs_ukb_residual": {
+        "same_dir_n": 404,
+        "same_dir_pct": 95.058824,
+        "binom_p": 2.264677e-93,
+        "nominal_p05_n": 306,
+        "nominal_p05_pct": 72,
+        "bonf_n": 130,
+        "bonf_pct": 30.588235,
+        "pearson_r": 0.939829
+      },
+      "vs_ukb_total": {
+        "same_dir_n": 415,
+        "same_dir_pct": 97.647059,
+        "binom_p": 5.631032e-109,
+        "nominal_p05_n": 322,
+        "nominal_p05_pct": 75.764706,
+        "bonf_n": 138,
+        "bonf_pct": 32.470588,
+        "pearson_r": 0.944938
+      }
+    },
+    "adiposity_13_loci_replication": {
+      "n_loci": 13,
+      "n_matched_ukb": 13,
+      "indirect_same_dir_n": 13,
+      "indirect_beta_pearson_r": 0.999995,
+      "prop_adip_pearson_r": 0.650644,
+      "prop_adip_spearman_rho": 0.637363,
+      "prop_adip_spearman_p": 0.022289,
+      "n_prop_ge_20pct_in_ukb": 13,
+      "n_prop_gt_50pct_in_ukb": 9,
+      "all_427_nominal_ukb_n": 322,
+      "all_427_nominal_prop_spearman_rho": 0.991023,
+      "all_427_nominal_prop_pearson_r": 0.93683,
+      "top3_loci": [
+        {
+          "SNP": "rs1421085",
+          "nearest_gene": "FTO",
+          "prop_adip_disc": 0.689329,
+          "prop_adip_UKB": 1.479515,
+          "beta_total_UKB": 0.0075,
+          "p_total_UKB": 0.019421,
+          "beta_res_UKB": -0.003596,
+          "p_res_UKB": 0.269385,
+          "beta_ind_UKB": 0.011096,
+          "p_ind_UKB": 4.88291e-235
+        },
+        {
+          "SNP": "rs13130484",
+          "nearest_gene": "GNPDA2",
+          "prop_adip_disc": 0.622501,
+          "prop_adip_UKB": 1.542484,
+          "beta_total_UKB": 0.003456,
+          "p_total_UKB": 0.27776,
+          "beta_res_UKB": -0.001875,
+          "p_res_UKB": 0.561765,
+          "beta_ind_UKB": 0.00533,
+          "p_ind_UKB": 1.435561e-56
+        },
+        {
+          "SNP": "rs13012571",
+          "nearest_gene": "TMEM18",
+          "prop_adip_disc": 0.584437,
+          "prop_adip_UKB": 0.880731,
+          "beta_total_UKB": 0.009739,
+          "p_total_UKB": 0.01777,
+          "beta_res_UKB": 0.001162,
+          "p_res_UKB": 0.780586,
+          "beta_ind_UKB": 0.008577,
+          "p_ind_UKB": 6.00981e-81
+        }
+      ],
+      "all_13_loci": [
+        {
+          "SNP": "rs1421085",
+          "nearest_gene": "FTO",
+          "prop_adip_disc": 0.689329,
+          "prop_adip_UKB": 1.479515,
+          "beta_total_disc": 0.015559,
+          "beta_total_UKB": 0.0075,
+          "p_total_UKB": 0.019421,
+          "beta_direct_disc": 0.0048,
+          "beta_res_UKB": -0.003596,
+          "p_res_UKB": 0.269385,
+          "beta_indirect_disc": 0.010725,
+          "beta_ind_UKB": 0.011096,
+          "p_ind_UKB": 4.88291e-235
+        },
+        {
+          "SNP": "rs13130484",
+          "nearest_gene": "GNPDA2",
+          "prop_adip_disc": 0.622501,
+          "prop_adip_UKB": 1.542484,
+          "beta_total_disc": 0.008299,
+          "beta_total_UKB": 0.003456,
+          "p_total_UKB": 0.27776,
+          "beta_direct_disc": 0.003128,
+          "beta_res_UKB": -0.001875,
+          "p_res_UKB": 0.561765,
+          "beta_indirect_disc": 0.005166,
+          "beta_ind_UKB": 0.00533,
+          "p_ind_UKB": 1.435561e-56
+        },
+        {
+          "SNP": "rs13012571",
+          "nearest_gene": "TMEM18",
+          "prop_adip_disc": 0.584437,
+          "prop_adip_UKB": 0.880731,
+          "beta_total_disc": 0.014262,
+          "beta_total_UKB": 0.009739,
+          "p_total_UKB": 0.01777,
+          "beta_direct_disc": 0.005915,
+          "beta_res_UKB": 0.001162,
+          "p_res_UKB": 0.780586,
+          "beta_indirect_disc": 0.008335,
+          "beta_ind_UKB": 0.008577,
+          "p_ind_UKB": 6.00981e-81
+        },
+        {
+          "SNP": "rs2370982",
+          "nearest_gene": "NRXN3",
+          "prop_adip_disc": 0.398272,
+          "prop_adip_UKB": 1.167669,
+          "beta_total_disc": 0.010884,
+          "beta_total_UKB": 0.003846,
+          "p_total_UKB": 0.317311,
+          "beta_direct_disc": 0.006547,
+          "beta_res_UKB": -0.000645,
+          "p_res_UKB": 0.86876,
+          "beta_indirect_disc": 0.004335,
+          "beta_ind_UKB": 0.004491,
+          "p_ind_UKB": 6.801283e-29
+        },
+        {
+          "SNP": "rs10810402",
+          "nearest_gene": "CCDC171",
+          "prop_adip_disc": 0.390867,
+          "prop_adip_UKB": 0.729366,
+          "beta_total_disc": -0.008493,
+          "beta_total_UKB": -0.004725,
+          "p_total_UKB": 0.136802,
+          "beta_direct_disc": -0.005171,
+          "beta_res_UKB": -0.001279,
+          "p_res_UKB": 0.691524,
+          "beta_indirect_disc": -0.00332,
+          "beta_ind_UKB": -0.003446,
+          "p_ind_UKB": 9.920457e-25
+        },
+        {
+          "SNP": "rs9462007",
+          "nearest_gene": "SNRPC",
+          "prop_adip_disc": 0.389026,
+          "prop_adip_UKB": 0.593098,
+          "beta_total_disc": 0.011907,
+          "beta_total_UKB": 0.008065,
+          "p_total_UKB": 0.056865,
+          "beta_direct_disc": 0.007272,
+          "beta_res_UKB": 0.003282,
+          "p_res_UKB": 0.445242,
+          "beta_indirect_disc": 0.004632,
+          "beta_ind_UKB": 0.004783,
+          "p_ind_UKB": 2.26656e-23
+        },
+        {
+          "SNP": "rs1016287",
+          "nearest_gene": "FANCL",
+          "prop_adip_disc": 0.38834,
+          "prop_adip_UKB": 0.361748,
+          "beta_total_disc": -0.008842,
+          "beta_total_UKB": -0.009827,
+          "p_total_UKB": 0.004473,
+          "beta_direct_disc": -0.005406,
+          "beta_res_UKB": -0.006272,
+          "p_res_UKB": 0.073778,
+          "beta_indirect_disc": -0.003434,
+          "beta_ind_UKB": -0.003555,
+          "p_ind_UKB": 1.136728e-22
+        },
+        {
+          "SNP": "rs2245368",
+          "nearest_gene": "CCDC146",
+          "prop_adip_disc": 0.316554,
+          "prop_adip_UKB": 0.334998,
+          "beta_total_disc": -0.010485,
+          "beta_total_UKB": -0.010202,
+          "p_total_UKB": 0.011945,
+          "beta_direct_disc": -0.007164,
+          "beta_res_UKB": -0.006784,
+          "p_res_UKB": 0.0995,
+          "beta_indirect_disc": -0.003319,
+          "beta_ind_UKB": -0.003418,
+          "p_ind_UKB": 3.084663e-15
+        },
+        {
+          "SNP": "rs2004125",
+          "nearest_gene": "UBE2E3",
+          "prop_adip_disc": 0.284712,
+          "prop_adip_UKB": 0.548934,
+          "beta_total_disc": 0.008986,
+          "beta_total_UKB": 0.004825,
+          "p_total_UKB": 0.136726,
+          "beta_direct_disc": 0.006427,
+          "beta_res_UKB": 0.002176,
+          "p_res_UKB": 0.508312,
+          "beta_indirect_disc": 0.002559,
+          "beta_ind_UKB": 0.002648,
+          "p_ind_UKB": 7.957496e-15
+        },
+        {
+          "SNP": "rs12930727",
+          "nearest_gene": "TNRC6A",
+          "prop_adip_disc": 0.282359,
+          "prop_adip_UKB": 0.393011,
+          "beta_total_disc": -0.010129,
+          "beta_total_UKB": -0.007564,
+          "p_total_UKB": 0.053695,
+          "beta_direct_disc": -0.007268,
+          "beta_res_UKB": -0.004591,
+          "p_res_UKB": 0.248451,
+          "beta_indirect_disc": -0.00286,
+          "beta_ind_UKB": -0.002973,
+          "p_ind_UKB": 1.446267e-13
+        },
+        {
+          "SNP": "rs1561277",
+          "nearest_gene": "ZRANB3",
+          "prop_adip_disc": 0.261706,
+          "prop_adip_UKB": 1.359275,
+          "beta_total_disc": -0.008429,
+          "beta_total_UKB": -0.001678,
+          "p_total_UKB": 0.620709,
+          "beta_direct_disc": -0.006223,
+          "beta_res_UKB": 0.000603,
+          "p_res_UKB": 0.860957,
+          "beta_indirect_disc": -0.002206,
+          "beta_ind_UKB": -0.002281,
+          "p_ind_UKB": 2.019034e-09
+        },
+        {
+          "SNP": "rs7159126",
+          "nearest_gene": "BTBD7",
+          "prop_adip_disc": 0.260308,
+          "prop_adip_UKB": 0.66919,
+          "beta_total_disc": -0.00891,
+          "beta_total_UKB": -0.003572,
+          "p_total_UKB": 0.311963,
+          "beta_direct_disc": -0.00659,
+          "beta_res_UKB": -0.001182,
+          "p_res_UKB": 0.741674,
+          "beta_indirect_disc": -0.002319,
+          "beta_ind_UKB": -0.00239,
+          "p_ind_UKB": 6.759402e-11
+        },
+        {
+          "SNP": "rs8068804",
+          "nearest_gene": "ZZEF1",
+          "prop_adip_disc": 0.241342,
+          "prop_adip_UKB": 0.273366,
+          "beta_total_disc": 0.00862,
+          "beta_total_UKB": 0.007969,
+          "p_total_UKB": 0.019036,
+          "beta_direct_disc": 0.006539,
+          "beta_res_UKB": 0.00579,
+          "p_res_UKB": 0.093146,
+          "beta_indirect_disc": 0.00208,
+          "beta_ind_UKB": 0.002178,
+          "p_ind_UKB": 1.190779e-09
+        }
+      ]
+    },
+    "ukb_ctsn_coloc": {
+      "FAM13B": {
+        "gene": "FAM13B",
+        "ensg": "ENSG00000031003",
+        "n_snps": 104,
+        "ukb_raw_min_p": 2.2926e-28,
+        "ukb_res_min_p": 2.34166e-27,
+        "eqtl_min_p": 2.979215e-07,
+        "ukb_raw_PP_H3": 0.944471,
+        "ukb_raw_PP_H4": 0.053914,
+        "ukb_res_PP_H3": 0.942855,
+        "ukb_res_PP_H4": 0.055533,
+        "delta_PP_H4": 0.001619
+      },
+      "HIVEP3": {
+        "gene": "HIVEP3",
+        "ensg": "ENSG00000127124",
+        "n_snps": 142,
+        "ukb_raw_min_p": 0.00038,
+        "ukb_res_min_p": 0.000596,
+        "eqtl_min_p": 0.000153,
+        "ukb_raw_PP_H3": 0.001786,
+        "ukb_raw_PP_H4": 0.002646,
+        "ukb_res_PP_H3": 0.001105,
+        "ukb_res_PP_H4": 0.001727,
+        "delta_PP_H4": -0.000919
+      }
+    }
+  },
+  "v3_p0_2_intercept_and_nonukb_bmi": {
+    "ldsc_9x9_summary": {
+      "traits": [
+        "BMI",
+        "WHR",
+        "BFpct",
+        "VAT",
+        "ASAT",
+        "GFAT",
+        "AF_Yuan",
+        "AF_UKB",
+        "AF_FinnGen"
+      ],
+      "intercept_matrix": [
+        [
+          1.018628,
+          0.511879,
+          0.672217,
+          0.174245,
+          0.19133,
+          0.180414,
+          0.019985,
+          0.072821,
+          0.006193
+        ],
+        [
+          0.511879,
+          1.08491,
+          0.397535,
+          0.162856,
+          0.115958,
+          0.054925,
+          0.001915,
+          0.045841,
+          -0.00651
+        ],
+        [
+          0.672217,
+          0.397535,
+          1.074813,
+          0.174634,
+          0.192648,
+          0.180197,
+          0.006336,
+          0.057499,
+          0.002926
+        ],
+        [
+          0.174245,
+          0.162856,
+          0.174634,
+          1.029868,
+          0.803548,
+          0.675956,
+          0.002821,
+          0.017286,
+          0.021273
+        ],
+        [
+          0.19133,
+          0.115958,
+          0.192648,
+          0.803548,
+          1.024206,
+          0.866443,
+          0.00453,
+          0.021159,
+          0.015911
+        ],
+        [
+          0.180414,
+          0.054925,
+          0.180197,
+          0.675956,
+          0.866443,
+          1.029379,
+          0.005829,
+          0.025081,
+          0.013332
+        ],
+        [
+          0.019985,
+          0.001915,
+          0.006336,
+          0.002821,
+          0.00453,
+          0.005829,
+          1.312165,
+          0.040521,
+          0.663069
+        ],
+        [
+          0.072821,
+          0.045841,
+          0.057499,
+          0.017286,
+          0.021159,
+          0.025081,
+          0.040521,
+          1.033668,
+          0.025383
+        ],
+        [
+          0.006193,
+          -0.00651,
+          0.002926,
+          0.021273,
+          0.015911,
+          0.013332,
+          0.663069,
+          0.025383,
+          1.214855
+        ]
+      ],
+      "max_abs_intercept_adip_vs_AF_Yuan": 0.019985,
+      "range_intercept_adip_vs_AF_Yuan": [
+        0.001915,
+        0.019985
+      ],
+      "range_intercept_adip_vs_AF_UKB": [
+        0.017286,
+        0.072821
+      ],
+      "range_intercept_adip_vs_AF_FinnGen": [
+        -0.00651,
+        0.021273
+      ],
+      "intercept_AF_Yuan_vs_AF_UKB": 0.040521,
+      "intercept_AF_Yuan_vs_AF_FinnGen": 0.663069,
+      "S_diag_h2": [
+        0.179153,
+        0.123128,
+        0.2229,
+        0.184946,
+        0.204737,
+        0.235737,
+        0.076688,
+        0.086091,
+        0.081226
+      ],
+      "V_diag_dim": [
+        45,
+        45
+      ]
+    },
+    "nonukb_giant_bmi_locke2015": {
+      "source": "Locke et al. Nature 2015 (GIANT-only BMI, N_max=339,224, 0% UK Biobank overlap)",
+      "bmi_locke_h2": 0.125683,
+      "bmi_locke_intercept": 0.668533,
+      "AF_Yuan": {
+        "af_cohort": "AF_Yuan",
+        "ldsc_cross_trait_intercept": 0.018914,
+        "rg": 0.251275,
+        "rg_se": 0.017915,
+        "rg_p": 1.082795e-44,
+        "beta_std": 0.251275,
+        "beta_std_se": 0.017915,
+        "beta_unstd": 0.024669,
+        "beta_unstd_se": 0.001759,
+        "p_value": 1.08247e-44,
+        "r2_pct": 6.313922
+      },
+      "AF_UKB": {
+        "af_cohort": "AF_UKB",
+        "ldsc_cross_trait_intercept": 0.013518,
+        "rg": 0.21692,
+        "rg_se": 0.027011,
+        "rg_p": 9.682176e-16,
+        "beta_std": 0.21692,
+        "beta_std_se": 0.027011,
+        "beta_unstd": 0.022564,
+        "beta_unstd_se": 0.00281,
+        "p_value": 9.68216e-16,
+        "r2_pct": 4.705419
+      },
+      "AF_FinnGen": {
+        "af_cohort": "AF_FinnGen",
+        "ldsc_cross_trait_intercept": 0.002516,
+        "rg": 0.300604,
+        "rg_se": 0.02277,
+        "rg_p": 8.545778e-40,
+        "beta_std": 0.300604,
+        "beta_std_se": 0.02277,
+        "beta_unstd": 0.030373,
+        "beta_unstd_se": 0.002301,
+        "p_value": 8.54546e-40,
+        "r2_pct": 9.036284
+      }
+    }
+  },
+  "v3_p0_3_usergwas_exact_validation": {
+    "whr_raw_audit": {
+      "filename": "fat-distn.giant.ukbb.meta-analysis.whr.combined.tbl.gz",
+      "gwas_catalog_accession": "GCST008996",
+      "phenotype_confirmed": "Unadjusted WHR (Pulit et al. 2019 GIANT+UKB combined; NOT WHRadjBMI)",
+      "header": "SNP\tAllele1\tAllele2\tFreq1\tFreqSE\tMinFreq\tMaxFreq\tEffect\tStdErr\tP-value\tDirection",
+      "sentinel_FTO_rs1421085": {
+        "SNP": "rs1421085:T:C",
+        "Allele1": "t",
+        "Allele2": "c",
+        "Freq1": "0.5914",
+        "FreqSE": "0.0243",
+        "MinFreq": "0.5500",
+        "MaxFreq": "0.6057",
+        "Effect": "-0.0398",
+        "StdErr": "0.0017",
+        "P-value": "4.11e-118",
+        "Direction": "--"
+      },
+      "sentinel_FTO_rs1558902_line": "rs1558902:T:A\ta\tt\t0.4088\t0.0242\t0.3946\t0.4500\t0.0398\t0.0017\t3.99e-118\t++"
+    },
+    "validation_427_leads": {
+      "label": "All_427_AF_lead_SNPs",
+      "n_snps": 427,
+      "beta_direct": {
+        "pearson_r": 0.99999974,
+        "median_abs_diff": 6.59499827e-06,
+        "max_abs_diff": 0.00005423
+      },
+      "se_direct": {
+        "pearson_r": 0.99999074,
+        "median_abs_diff": 1.61244986e-07,
+        "max_abs_diff": 0.00005992
+      },
+      "z_direct": {
+        "pearson_r": 0.99999928,
+        "median_abs_diff": 0.00356814,
+        "max_abs_diff": 0.13459706
+      },
+      "p_direct": {
+        "pearson_r_neglog10p": 0.99999772,
+        "median_abs_diff": 5.86297789e-11,
+        "max_abs_diff": 0.00174613
+      },
+      "Q_SNP": {
+        "pearson_r": 0.99900775,
+        "spearman_rho": 0.99852802,
+        "median_abs_diff": 0.96979496,
+        "max_abs_diff": 23.59750825,
+        "n_gws_analytical": 26,
+        "n_gws_usergwas": 33,
+        "gws_concordance_pct": 98.36065574
+      }
+    },
+    "validation_fam13b_hivep3": {
+      "label": "FAM13B_and_HIVEP3_regions",
+      "n_snps": 723,
+      "beta_direct": {
+        "pearson_r": 0.99999965,
+        "median_abs_diff": 4.78801872e-06,
+        "max_abs_diff": 0.00004217
+      },
+      "se_direct": {
+        "pearson_r": 0.99999961,
+        "median_abs_diff": 1.23793096e-07,
+        "max_abs_diff": 0.00002142
+      },
+      "z_direct": {
+        "pearson_r": 0.99999969,
+        "median_abs_diff": 0.00263342,
+        "max_abs_diff": 0.01681518
+      },
+      "p_direct": {
+        "pearson_r_neglog10p": 0.99999974,
+        "median_abs_diff": 0.00012262,
+        "max_abs_diff": 0.01050226
+      },
+      "Q_SNP": {
+        "pearson_r": 0.99910406,
+        "spearman_rho": 0.99877289,
+        "median_abs_diff": 0.61016118,
+        "max_abs_diff": 5.1823635,
+        "n_gws_analytical": 5,
+        "n_gws_usergwas": 7,
+        "gws_concordance_pct": 99.72337483
+      }
+    },
+    "coloc_usergwas_verification": {
+      "FAM13B": {
+        "gene": "FAM13B",
+        "ensg": "ENSG00000031003",
+        "n_snps": 105,
+        "analytical_PP_H4": 0.99844702,
+        "usergwas_PP_H4": 0.99840408,
+        "abs_diff_PP_H4": 0.00004293
+      },
+      "HIVEP3": {
+        "gene": "HIVEP3",
+        "ensg": "ENSG00000127124",
+        "n_snps": 146,
+        "analytical_PP_H4": 0.84015716,
+        "usergwas_PP_H4": 0.83853187,
+        "abs_diff_PP_H4": 0.00162529
+      }
+    }
+  },
+  "v3_p0_4_sensitivity_ci_power": {
+    "threshold_sensitivity": [
+      {
+        "prop_threshold_pct": 10,
+        "n_nominal_p05": 64,
+        "n_fdr_q05": 63,
+        "n_gws_5e8": 19,
+        "genes_fdr_q05": "FTO, GNPDA2, TMEM18, NRXN3, CCDC171, SNRPC, FANCL, CCDC146, POM121C, UBE2E3, TNRC6A, HIVEP1, ATXN2L, ZRANB3, BTBD7, METTL4, ZZEF1, PRKD1, MAD1L1, IRAK1BP1, GTF2I, CEP120, HEY2, RBMS1, LOXL4, ERP44, CACUL1, KLHL24, DACH1, KDM2B, DARS, SYN2, LSM6, RALGPS1, CBX8, HDAC5, CYTH1, EEFSEC, WBP1L, ECE2, HIVEP3, TSEN15, ZNF462, HMGA1, DIO3, ACOXL, SMG6, ZMPSTE24, HLTF, H1FX, FAT3, PDE8B, ZCCHC6, MCHR2, IGF1R, LIN52, SF3B1, MSRB3, PTBP2, AMPD3, MGARP, LINC00998, MAP3K14"
+      },
+      {
+        "prop_threshold_pct": 20,
+        "n_nominal_p05": 19,
+        "n_fdr_q05": 19,
+        "n_gws_5e8": 18,
+        "genes_fdr_q05": "FTO, GNPDA2, TMEM18, NRXN3, CCDC171, SNRPC, FANCL, CCDC146, POM121C, UBE2E3, TNRC6A, HIVEP1, ATXN2L, ZRANB3, BTBD7, METTL4, ZZEF1, PRKD1, MAD1L1"
+      },
+      {
+        "prop_threshold_pct": 30,
+        "n_nominal_p05": 9,
+        "n_fdr_q05": 9,
+        "n_gws_5e8": 9,
+        "genes_fdr_q05": "FTO, GNPDA2, TMEM18, NRXN3, CCDC171, SNRPC, FANCL, CCDC146, POM121C"
+      },
+      {
+        "prop_threshold_pct": 50,
+        "n_nominal_p05": 3,
+        "n_fdr_q05": 3,
+        "n_gws_5e8": 3,
+        "genes_fdr_q05": "FTO, GNPDA2, TMEM18"
+      }
+    ],
+    "qsnp_multimodel_3loci": [
+      {
+        "SNP": "rs1421085",
+        "gene": "FTO",
+        "A1": "C",
+        "A2": "T",
+        "Q_SNP": 97.204318,
+        "Q_SNP_P": 2.051308e-19,
+        "beta_BMI": 0.059326,
+        "se_BMI": 0.001601,
+        "p_BMI": 1e-300,
+        "beta_WHR": 0.039789,
+        "se_WHR": 0.001722,
+        "p_WHR": 4.11e-118,
+        "beta_BFpct": 0.053122,
+        "se_BFpct": 0.002422,
+        "p_BFpct": 1.23752e-106,
+        "beta_VAT": 0.045374,
+        "se_VAT": 0.00732,
+        "p_VAT": 5.7e-10,
+        "beta_ASAT": 0.071432,
+        "se_ASAT": 0.00732,
+        "p_ASAT": 1.7e-22,
+        "beta_GFAT": 0.051396,
+        "se_GFAT": 0.00732,
+        "p_GFAT": 2.2e-12,
+        "prop_M1_6trait": 0.689329,
+        "prop_M2a_2factor": 0.736617,
+        "prop_5trait_noWHR": 0.668198,
+        "prop_BMI_only": 0.62382
+      },
+      {
+        "SNP": "rs13012571",
+        "gene": "TMEM18",
+        "A1": "T",
+        "A2": "C",
+        "Q_SNP": 150.653044,
+        "Q_SNP_P": 9.6942e-31,
+        "beta_BMI": 0.05491,
+        "se_BMI": 0.002147,
+        "p_BMI": 3.14e-144,
+        "beta_WHR": 0.025558,
+        "se_WHR": 0.002302,
+        "p_WHR": 1.23e-28,
+        "beta_BFpct": 0.035725,
+        "se_BFpct": 0.003151,
+        "p_BFpct": 8.61311e-30,
+        "beta_VAT": 0.004315,
+        "se_VAT": 0.009509,
+        "p_VAT": 0.65,
+        "beta_ASAT": 0.03305,
+        "se_ASAT": 0.009509,
+        "p_ASAT": 0.00051,
+        "beta_GFAT": 0.032426,
+        "se_GFAT": 0.009509,
+        "p_GFAT": 0.00065,
+        "prop_M1_6trait": 0.584437,
+        "prop_M2a_2factor": 0.667445,
+        "prop_5trait_noWHR": 0.585365,
+        "prop_BMI_only": 0.629868
+      },
+      {
+        "SNP": "rs9462007",
+        "gene": "SNRPC",
+        "A1": "T",
+        "A2": "C",
+        "Q_SNP": 56.091635,
+        "Q_SNP_P": 7.781015e-11,
+        "beta_BMI": 0.026734,
+        "se_BMI": 0.002292,
+        "p_BMI": 1.889e-31,
+        "beta_WHR": 0.002175,
+        "se_WHR": 0.002454,
+        "p_WHR": 0.3754,
+        "beta_BFpct": 0.03552,
+        "se_BFpct": 0.003362,
+        "p_BFpct": 4.29109e-26,
+        "beta_VAT": 0.000127,
+        "se_VAT": 0.010117,
+        "p_VAT": 0.99,
+        "beta_ASAT": 0.029726,
+        "se_ASAT": 0.010117,
+        "p_ASAT": 0.0033,
+        "beta_GFAT": 0.039845,
+        "se_GFAT": 0.010117,
+        "p_GFAT": 0.000082,
+        "prop_M1_6trait": 0.389026,
+        "prop_M2a_2factor": 0.330133,
+        "prop_5trait_noWHR": 0.448198,
+        "prop_BMI_only": 0.367337
+      }
+    ],
+    "top13_with_ci": [
+      {
+        "SNP": "rs1421085",
+        "nearest_gene": "FTO",
+        "prop_adip_component": 0.689329,
+        "prop_ci95_lo_boot": 0.546264,
+        "prop_ci95_hi_boot": 0.883863,
+        "prop_ci95_lo_delta": 0.524515,
+        "prop_ci95_hi_delta": 0.854144,
+        "q_indirect_bh": 2.826379e-54,
+        "Q_SNP": 97.204318,
+        "Q_SNP_P": 2.051308e-19
+      },
+      {
+        "SNP": "rs13130484",
+        "nearest_gene": "GNPDA2",
+        "prop_adip_component": 0.622501,
+        "prop_ci95_lo_boot": 0.428119,
+        "prop_ci95_hi_boot": 1.014935,
+        "prop_ci95_lo_delta": 0.364208,
+        "prop_ci95_hi_delta": 0.880794,
+        "q_indirect_bh": 1.348929e-30,
+        "Q_SNP": 37.043623,
+        "Q_SNP_P": 5.870078e-07
+      },
+      {
+        "SNP": "rs13012571",
+        "nearest_gene": "TMEM18",
+        "prop_adip_component": 0.584437,
+        "prop_ci95_lo_boot": 0.434372,
+        "prop_ci95_hi_boot": 0.838237,
+        "prop_ci95_lo_delta": 0.395972,
+        "prop_ci95_hi_delta": 0.772901,
+        "q_indirect_bh": 3.828505e-37,
+        "Q_SNP": 150.653044,
+        "Q_SNP_P": 9.6942e-31
+      },
+      {
+        "SNP": "rs2370982",
+        "nearest_gene": "NRXN3",
+        "prop_adip_component": 0.398272,
+        "prop_ci95_lo_boot": 0.270994,
+        "prop_ci95_hi_boot": 0.633115,
+        "prop_ci95_lo_delta": 0.236155,
+        "prop_ci95_hi_delta": 0.560388,
+        "q_indirect_bh": 3.854404e-19,
+        "Q_SNP": 19.210111,
+        "Q_SNP_P": 0.001756
+      },
+      {
+        "SNP": "rs10810402",
+        "nearest_gene": "CCDC171",
+        "prop_adip_component": 0.390867,
+        "prop_ci95_lo_boot": 0.26015,
+        "prop_ci95_hi_boot": 0.648776,
+        "prop_ci95_lo_delta": 0.222214,
+        "prop_ci95_hi_delta": 0.559519,
+        "q_indirect_bh": 5.627138e-17,
+        "Q_SNP": 17.056156,
+        "Q_SNP_P": 0.004395
+      },
+      {
+        "SNP": "rs9462007",
+        "nearest_gene": "SNRPC",
+        "prop_adip_component": 0.389026,
+        "prop_ci95_lo_boot": 0.2649,
+        "prop_ci95_hi_boot": 0.625521,
+        "prop_ci95_lo_delta": 0.226296,
+        "prop_ci95_hi_delta": 0.551756,
+        "q_indirect_bh": 1.967315e-16,
+        "Q_SNP": 56.091635,
+        "Q_SNP_P": 7.781015e-11
+      },
+      {
+        "SNP": "rs1016287",
+        "nearest_gene": "FANCL",
+        "prop_adip_component": 0.38834,
+        "prop_ci95_lo_boot": 0.255796,
+        "prop_ci95_hi_boot": 0.658079,
+        "prop_ci95_lo_delta": 0.213632,
+        "prop_ci95_hi_delta": 0.563047,
+        "q_indirect_bh": 5.066627e-16,
+        "Q_SNP": 14.453879,
+        "Q_SNP_P": 0.012969
+      },
+      {
+        "SNP": "rs2245368",
+        "nearest_gene": "CCDC146",
+        "prop_adip_component": 0.316554,
+        "prop_ci95_lo_boot": 0.201742,
+        "prop_ci95_hi_boot": 0.54108,
+        "prop_ci95_lo_delta": 0.167947,
+        "prop_ci95_hi_delta": 0.465161,
+        "q_indirect_bh": 2.278191e-11,
+        "Q_SNP": 20.185366,
+        "Q_SNP_P": 0.001153
+      },
+      {
+        "SNP": "rs2004125",
+        "nearest_gene": "UBE2E3",
+        "prop_adip_component": 0.284712,
+        "prop_ci95_lo_boot": 0.181911,
+        "prop_ci95_hi_boot": 0.467191,
+        "prop_ci95_lo_delta": 0.156222,
+        "prop_ci95_hi_delta": 0.413201,
+        "q_indirect_bh": 5.258341e-11,
+        "Q_SNP": 2.986121,
+        "Q_SNP_P": 0.702126
+      },
+      {
+        "SNP": "rs12930727",
+        "nearest_gene": "TNRC6A",
+        "prop_adip_component": 0.282359,
+        "prop_ci95_lo_boot": 0.17633,
+        "prop_ci95_hi_boot": 0.484726,
+        "prop_ci95_lo_delta": 0.146861,
+        "prop_ci95_hi_delta": 0.417858,
+        "q_indirect_bh": 4.235058e-10,
+        "Q_SNP": 6.861014,
+        "Q_SNP_P": 0.231184
+      },
+      {
+        "SNP": "rs1561277",
+        "nearest_gene": "ZRANB3",
+        "prop_adip_component": 0.261706,
+        "prop_ci95_lo_boot": 0.15122,
+        "prop_ci95_hi_boot": 0.466097,
+        "prop_ci95_lo_delta": 0.123764,
+        "prop_ci95_hi_delta": 0.399649,
+        "q_indirect_bh": 3.48684e-07,
+        "Q_SNP": 7.619043,
+        "Q_SNP_P": 0.178518
+      },
+      {
+        "SNP": "rs7159126",
+        "nearest_gene": "BTBD7",
+        "prop_adip_component": 0.260308,
+        "prop_ci95_lo_boot": 0.156684,
+        "prop_ci95_hi_boot": 0.464008,
+        "prop_ci95_lo_delta": 0.128574,
+        "prop_ci95_hi_delta": 0.392042,
+        "q_indirect_bh": 2.912027e-08,
+        "Q_SNP": 8.502138,
+        "Q_SNP_P": 0.130647
+      },
+      {
+        "SNP": "rs8068804",
+        "nearest_gene": "ZZEF1",
+        "prop_adip_component": 0.241342,
+        "prop_ci95_lo_boot": 0.142047,
+        "prop_ci95_hi_boot": 0.429316,
+        "prop_ci95_lo_delta": 0.115611,
+        "prop_ci95_hi_delta": 0.367074,
+        "q_indirect_bh": 3.48684e-07,
+        "Q_SNP": 28.589822,
+        "Q_SNP_P": 0.000028
+      }
+    ],
+    "h2_reconciliation": {
+      "h2_AF_Yuan_ldsc9": 0.076688,
+      "h2_AF_Yuan_se": 0.004806,
+      "h2_AF_Yuan_qc": 0.076688,
+      "h2_Residual_AF_qc": 0.071271,
+      "h2_Residual_AF_se": 0.004999,
+      "ratio_h2_res_over_total": 0.929361,
+      "ratio_h2_se": 0.024633,
+      "ratio_h2_ci95": [
+        0.881081,
+        0.977642
+      ],
+      "M1_R2": 0.068716,
+      "M1_R2_se": 0.007532,
+      "M1_R2_ci95": [
+        0.053953,
+        0.083479
+      ],
+      "one_minus_M1_R2": 0.931284,
+      "diff_ratio_minus_1minusR2_pct": -0.192295
+    },
+    "prevalence_sensitivity": [
+      {
+        "prevalence_K": 0.01,
+        "h2_AF_Yuan": 0.064571,
+        "h2_AF_Yuan_se": 0.004046,
+        "h2_AF_UKB": 0.072488,
+        "h2_Residual_AF": 0.06001,
+        "prop_retained_pct": 92.936144,
+        "M1_R2_pct": 6.871562
+      },
+      {
+        "prevalence_K": 0.02,
+        "h2_AF_Yuan": 0.076688,
+        "h2_AF_Yuan_se": 0.004806,
+        "h2_AF_UKB": 0.086091,
+        "h2_Residual_AF": 0.071271,
+        "prop_retained_pct": 92.936144,
+        "M1_R2_pct": 6.871562
+      },
+      {
+        "prevalence_K": 0.03,
+        "h2_AF_Yuan": 0.085598,
+        "h2_AF_Yuan_se": 0.005364,
+        "h2_AF_UKB": 0.096094,
+        "h2_Residual_AF": 0.079552,
+        "prop_retained_pct": 92.936144,
+        "M1_R2_pct": 6.871562
+      },
+      {
+        "prevalence_K": 0.05,
+        "h2_AF_Yuan": 0.099266,
+        "h2_AF_Yuan_se": 0.006221,
+        "h2_AF_UKB": 0.111438,
+        "h2_Residual_AF": 0.092254,
+        "prop_retained_pct": 92.936144,
+        "M1_R2_pct": 6.871562
+      }
+    ],
+    "m2a_power_equivalence": {
+      "AF_Yuan": {
+        "cohort": "AF_Yuan",
+        "beta_central_std": 0.260538,
+        "beta_subcut_std": 0.004692,
+        "diff_std": 0.255846,
+        "diff_se_std": 0.179817,
+        "wald_p": 0.154792,
+        "mdd_80pct_power_std": 0.503773,
+        "ci90_lo": -0.039928,
+        "ci90_hi": 0.551619,
+        "tost_min_supported_margin_std": 0.551619,
+        "tost_p_margin_025": 0.512967,
+        "tost_p_margin_050": 0.087265
+      },
+      "AF_UKB": {
+        "cohort": "AF_UKB",
+        "beta_central_std": 0.076356,
+        "beta_subcut_std": 0.18241,
+        "diff_std": -0.106054,
+        "diff_se_std": 0.237751,
+        "wald_p": 0.655547,
+        "mdd_80pct_power_std": 0.666081,
+        "ci90_lo": -0.49712,
+        "ci90_hi": 0.285013,
+        "tost_min_supported_margin_std": 0.49712,
+        "tost_p_margin_025": 0.272441,
+        "tost_p_margin_050": 0.048763
+      }
+    },
+    "adjbmi_joint_r2_ci": {
+      "AF_Yuan": {
+        "cohort": "AF_Yuan",
+        "joint_R2_pct": 0.475753,
+        "ci95_lo_pct": 0.108077,
+        "ci95_hi_pct": 1.872666,
+        "se_pct": 0.465114
+      },
+      "AF_UKB": {
+        "cohort": "AF_UKB",
+        "joint_R2_pct": 0.760908,
+        "ci95_lo_pct": 0.163583,
+        "ci95_hi_pct": 2.9983,
+        "se_pct": 0.753087
+      }
+    },
+    "sex_stratified_m1_diff": {
+      "male_beta_std": 0.1299,
+      "male_se_std": 0.044,
+      "female_beta_std": 0.1474,
+      "female_se_std": 0.0435,
+      "diff_std": -0.0175,
+      "diff_se_std": 0.061873,
+      "z_std": -0.282838,
+      "p_std": 0.777301,
+      "diff_unstd": "NA",
+      "diff_se_unstd": "NA",
+      "p_unstd": "NA"
+    }
+  },
+  "v3_p1_1_fam13b_hivep3_finemapping": {
+    "FAM13B": {
+      "gene": "FAM13B",
+      "ensg": "ENSG00000031003",
+      "lead_snp": "rs9327807",
+      "lead_chr": 5,
+      "lead_bp": 138014789,
+      "n_region_hm3_snps": 306,
+      "ctsn_p12_sensitivity": {
+        "n_snps": 105,
+        "grid": [
+          {
+            "p12": 1e-06,
+            "n_snps": 105,
+            "raw_PP_H3": 0.978406,
+            "raw_PP_H4": 0.019922,
+            "res_PP_H3": 0.015273,
+            "res_PP_H4": 0.984684,
+            "delta_PP_H4": 0.964763
+          },
+          {
+            "p12": 1e-05,
+            "n_snps": 105,
+            "raw_PP_H3": 0.829654,
+            "raw_PP_H4": 0.168928,
+            "res_PP_H3": 0.001549,
+            "res_PP_H4": 0.998447,
+            "delta_PP_H4": 0.829519
+          },
+          {
+            "p12": 0.00005,
+            "n_snps": 105,
+            "raw_PP_H3": 0.495105,
+            "raw_PP_H4": 0.504048,
+            "res_PP_H3": 0.00031,
+            "res_PP_H4": 0.999689,
+            "delta_PP_H4": 0.495641
+          },
+          {
+            "p12": 0.0001,
+            "n_snps": 105,
+            "raw_PP_H3": 0.329182,
+            "raw_PP_H4": 0.670256,
+            "res_PP_H3": 0.000155,
+            "res_PP_H4": 0.999844,
+            "delta_PP_H4": 0.329589
+          }
+        ]
+      },
+      "gtex_haa_p12_sensitivity": {
+        "n_snps": 302,
+        "grid": [
+          {
+            "p12": 1e-06,
+            "n_snps": 302,
+            "raw_PP_H3": 0.086691,
+            "raw_PP_H4": 0.913234,
+            "res_PP_H3": 0.050681,
+            "res_PP_H4": 0.949272,
+            "delta_PP_H4": 0.036038
+          },
+          {
+            "p12": 1e-05,
+            "n_snps": 302,
+            "raw_PP_H3": 0.009403,
+            "raw_PP_H4": 0.990588,
+            "res_PP_H3": 0.005311,
+            "res_PP_H4": 0.994685,
+            "delta_PP_H4": 0.004096
+          },
+          {
+            "p12": 0.00005,
+            "n_snps": 302,
+            "raw_PP_H3": 0.001895,
+            "raw_PP_H4": 0.998103,
+            "res_PP_H3": 0.001067,
+            "res_PP_H4": 0.998932,
+            "delta_PP_H4": 0.000829
+          },
+          {
+            "p12": 0.0001,
+            "n_snps": 302,
+            "raw_PP_H3": 0.000948,
+            "raw_PP_H4": 0.999051,
+            "res_PP_H3": 0.000534,
+            "res_PP_H4": 0.999466,
+            "delta_PP_H4": 0.000415
+          }
+        ]
+      },
+      "ctsn_susie": {
+        "tag": "CTSN_EUR_LAA",
+        "n_snps": 105,
+        "n_cs_raw": 6,
+        "n_cs_res": 6,
+        "n_cs_eqtl": 1,
+        "top_pip_raw": {
+          "snp": "rs6864727",
+          "pip": 0.90964
+        },
+        "top_pip_res": {
+          "snp": "rs3756687",
+          "pip": 0.683548
+        },
+        "top_pip_eq": {
+          "snp": "rs7722600",
+          "pip": 0.476259
+        },
+        "coloc_susie_raw": {
+          "n_pairs": 6,
+          "max_PP_H4": 0.326569,
+          "max_PP_H3": 0.438973,
+          "top_hit1": "rs6864727",
+          "top_hit2": "rs7722600",
+          "all_pairs": [
+            {
+              "idx1": 1,
+              "idx2": 1,
+              "hit1": "rs6864727",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.438973,
+              "PP.H4.abf": 0.326569
+            },
+            {
+              "idx1": 6,
+              "idx2": 1,
+              "hit1": "rs1016647",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.622434,
+              "PP.H4.abf": 0.045568
+            },
+            {
+              "idx1": 7,
+              "idx2": 1,
+              "hit1": "rs700607",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.621115,
+              "PP.H4.abf": 0.022221
+            },
+            {
+              "idx1": 3,
+              "idx2": 1,
+              "hit1": "rs10069992",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.645218,
+              "PP.H4.abf": 0.010646
+            },
+            {
+              "idx1": 5,
+              "idx2": 1,
+              "hit1": "rs1052648",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.646894,
+              "PP.H4.abf": 0.008103
+            },
+            {
+              "idx1": 2,
+              "idx2": 1,
+              "hit1": "rs2058311",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.64913,
+              "PP.H4.abf": 0.004677
+            }
+          ]
+        },
+        "coloc_susie_res": {
+          "n_pairs": 6,
+          "max_PP_H4": 0.995581,
+          "max_PP_H3": 0.00219,
+          "top_hit1": "rs3756687",
+          "top_hit2": "rs7722600",
+          "all_pairs": [
+            {
+              "idx1": 1,
+              "idx2": 1,
+              "hit1": "rs3756687",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.00219,
+              "PP.H4.abf": 0.995581
+            },
+            {
+              "idx1": 2,
+              "idx2": 1,
+              "hit1": "rs9327802",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.636168,
+              "PP.H4.abf": 0.024532
+            },
+            {
+              "idx1": 5,
+              "idx2": 1,
+              "hit1": "rs2269953",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.642051,
+              "PP.H4.abf": 0.015509
+            },
+            {
+              "idx1": 6,
+              "idx2": 1,
+              "hit1": "rs10069992",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.607076,
+              "PP.H4.abf": 0.011277
+            },
+            {
+              "idx1": 3,
+              "idx2": 1,
+              "hit1": "rs4835767",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.645482,
+              "PP.H4.abf": 0.010265
+            },
+            {
+              "idx1": 4,
+              "idx2": 1,
+              "hit1": "rs1052648",
+              "hit2": "rs7722600",
+              "nsnps": 105,
+              "PP.H3.abf": 0.646639,
+              "PP.H4.abf": 0.008494
+            }
+          ]
+        }
+      },
+      "gtex_haa_susie": {
+        "tag": "GTEx_v8_HAA",
+        "n_snps": 302,
+        "n_cs_raw": 3,
+        "n_cs_res": 3,
+        "n_cs_eqtl": 2,
+        "top_pip_raw": {
+          "snp": "rs9327807",
+          "pip": 0.900244
+        },
+        "top_pip_res": {
+          "snp": "rs9327807",
+          "pip": 0.763746
+        },
+        "top_pip_eq": {
+          "snp": "rs2040862",
+          "pip": 0.965555
+        },
+        "coloc_susie_raw": {
+          "n_pairs": 6,
+          "max_PP_H4": 0.986617,
+          "max_PP_H3": 0.013383,
+          "top_hit1": "rs9327807",
+          "top_hit2": "rs2040862",
+          "all_pairs": [
+            {
+              "idx1": 1,
+              "idx2": 1,
+              "hit1": "rs9327807",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 0.013383,
+              "PP.H4.abf": 0.986617
+            },
+            {
+              "idx1": 1,
+              "idx2": 2,
+              "hit1": "rs9327807",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.450983,
+              "PP.H4.abf": 0.02952
+            },
+            {
+              "idx1": 2,
+              "idx2": 2,
+              "hit1": "rs9327800",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.460787,
+              "PP.H4.abf": 0.008472
+            },
+            {
+              "idx1": 3,
+              "idx2": 2,
+              "hit1": "rs4835796",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.461582,
+              "PP.H4.abf": 0.006761
+            },
+            {
+              "idx1": 3,
+              "idx2": 1,
+              "hit1": "rs4835796",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 0.999996,
+              "PP.H4.abf": 4.904961e-08
+            },
+            {
+              "idx1": 2,
+              "idx2": 1,
+              "hit1": "rs9327800",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 1,
+              "PP.H4.abf": 3.091632e-10
+            }
+          ]
+        },
+        "coloc_susie_res": {
+          "n_pairs": 6,
+          "max_PP_H4": 0.994269,
+          "max_PP_H3": 0.005731,
+          "top_hit1": "rs9327807",
+          "top_hit2": "rs2040862",
+          "all_pairs": [
+            {
+              "idx1": 1,
+              "idx2": 1,
+              "hit1": "rs9327807",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 0.005731,
+              "PP.H4.abf": 0.994269
+            },
+            {
+              "idx1": 1,
+              "idx2": 2,
+              "hit1": "rs9327807",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.451894,
+              "PP.H4.abf": 0.027563
+            },
+            {
+              "idx1": 2,
+              "idx2": 2,
+              "hit1": "rs9327800",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.459454,
+              "PP.H4.abf": 0.01133
+            },
+            {
+              "idx1": 3,
+              "idx2": 2,
+              "hit1": "rs4835796",
+              "hit2": "rs4835748",
+              "nsnps": 302,
+              "PP.H3.abf": 0.461222,
+              "PP.H4.abf": 0.006931
+            },
+            {
+              "idx1": 3,
+              "idx2": 1,
+              "hit1": "rs4835796",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 0.99938,
+              "PP.H4.abf": 7.961608e-06
+            },
+            {
+              "idx1": 2,
+              "idx2": 1,
+              "hit1": "rs9327800",
+              "hit2": "rs2040862",
+              "nsnps": 302,
+              "PP.H3.abf": 0.999995,
+              "PP.H4.abf": 1.22912e-07
+            }
+          ]
+        }
+      }
+    },
+    "HIVEP3": {
+      "gene": "HIVEP3",
+      "ensg": "ENSG00000127124",
+      "lead_snp": "rs12035913",
+      "lead_chr": 1,
+      "lead_bp": 41291385,
+      "n_region_hm3_snps": 417,
+      "ctsn_p12_sensitivity": {
+        "n_snps": 146,
+        "grid": [
+          {
+            "p12": 1e-06,
+            "n_snps": 146,
+            "raw_PP_H3": 0.099506,
+            "raw_PP_H4": 0.044668,
+            "res_PP_H3": 0.065381,
+            "res_PP_H4": 0.344526,
+            "delta_PP_H4": 0.299858
+          },
+          {
+            "p12": 1e-05,
+            "n_snps": 146,
+            "raw_PP_H3": 0.070974,
+            "raw_PP_H4": 0.3186,
+            "res_PP_H3": 0.015944,
+            "res_PP_H4": 0.840157,
+            "delta_PP_H4": 0.521557
+          },
+          {
+            "p12": 0.00005,
+            "n_snps": 146,
+            "raw_PP_H3": 0.031206,
+            "raw_PP_H4": 0.700404,
+            "res_PP_H3": 0.003656,
+            "res_PP_H4": 0.963344,
+            "delta_PP_H4": 0.26294
+          },
+          {
+            "p12": 0.0001,
+            "n_snps": 146,
+            "raw_PP_H3": 0.018352,
+            "raw_PP_H4": 0.823809,
+            "res_PP_H3": 0.001862,
+            "res_PP_H4": 0.98133,
+            "delta_PP_H4": 0.157521
+          }
+        ]
+      },
+      "gtex_haa_p12_sensitivity": {
+        "n_snps": 297,
+        "grid": [
+          {
+            "p12": 1e-06,
+            "n_snps": 297,
+            "raw_PP_H3": 0.057881,
+            "raw_PP_H4": 0.004704,
+            "res_PP_H3": 0.057793,
+            "res_PP_H4": 0.004707,
+            "delta_PP_H4": 3.394564e-06
+          },
+          {
+            "p12": 1e-05,
+            "n_snps": 297,
+            "raw_PP_H3": 0.05553,
+            "raw_PP_H4": 0.045126,
+            "res_PP_H3": 0.055444,
+            "res_PP_H4": 0.045157,
+            "delta_PP_H4": 0.000031
+          },
+          {
+            "p12": 0.00005,
+            "n_snps": 297,
+            "raw_PP_H3": 0.047039,
+            "raw_PP_H4": 0.191131,
+            "res_PP_H3": 0.046961,
+            "res_PP_H4": 0.191243,
+            "delta_PP_H4": 0.000112
+          },
+          {
+            "p12": 0.0001,
+            "n_snps": 297,
+            "raw_PP_H3": 0.039491,
+            "raw_PP_H4": 0.320923,
+            "res_PP_H3": 0.039422,
+            "res_PP_H4": 0.321081,
+            "delta_PP_H4": 0.000158
+          }
+        ]
+      },
+      "ctsn_susie": {
+        "tag": "CTSN_EUR_LAA",
+        "n_snps": 146,
+        "n_cs_raw": 2,
+        "n_cs_res": 2,
+        "n_cs_eqtl": 0,
+        "top_pip_raw": {
+          "snp": "rs963377",
+          "pip": 0.87305
+        },
+        "top_pip_res": {
+          "snp": "rs6678816",
+          "pip": 0.2444
+        },
+        "top_pip_eq": {
+          "snp": "rs2363810",
+          "pip": 0.244408
+        },
+        "coloc_susie_raw": {
+          "n_pairs": 0,
+          "max_PP_H4": "NA",
+          "top_pair": {}
+        },
+        "coloc_susie_res": {
+          "n_pairs": 0,
+          "max_PP_H4": "NA",
+          "top_pair": {}
+        }
+      },
+      "gtex_haa_susie": {
+        "tag": "GTEx_v8_HAA",
+        "n_snps": 297,
+        "n_cs_raw": 4,
+        "n_cs_res": 2,
+        "n_cs_eqtl": 0,
+        "top_pip_raw": {
+          "snp": "rs4660541",
+          "pip": 0.987988
+        },
+        "top_pip_res": {
+          "snp": "rs10157966",
+          "pip": 0.635239
+        },
+        "top_pip_eq": {
+          "snp": "rs765040",
+          "pip": 0.186591
+        },
+        "coloc_susie_raw": {
+          "n_pairs": 0,
+          "max_PP_H4": "NA",
+          "top_pair": {}
+        },
+        "coloc_susie_res": {
+          "n_pairs": 0,
+          "max_PP_H4": "NA",
+          "top_pair": {}
+        }
+      }
+    },
+    "literature_framing": {
+      "FAM13B": "Previously reported AF GWAS locus (chr5q31, e.g., Roselli 2018 / Nielsen 2018 / Yuan 2025) with experimental evidence that decreased FAM13B increases AF susceptibility via sodium current and calcium handling (JACC Basic Transl Sci 2023); here, subtracting common-adiposity genetic variance unmasks a decisive LAA cis-eQTL colocalisation (CTSN PP.H4 0.169 -> 0.998).",
+      "HIVEP3": "Reported in large AF GWAS (chr1p34, Yuan 2025 NC); subtracting common-adiposity genetic variance shifts the regional lead signal and elevates LAA cis-eQTL colocalisation above the 0.80 threshold (CTSN PP.H4 0.319 -> 0.840)."
+    }
+  },
+  "v3_p1_2_cross_tissue_coloc": {
+    "method_note": "Matched-locus coloc.abf (STRICT n_snps >= 20, sdY = 1) across 44 LD-independent loci (13 adiposity-associated + 30 top residual AF + unmasked) x 7 GTEx v8 tissues (EBI eQTL Catalogue GRCh38) x 3 GWAS streams (Raw_AF, Common_Adiposity, Residual_AF).",
+    "n_matched_loci": 44,
+    "matrix_summary": [
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 689,
+        "n_hits_080": 8,
+        "n_genes_080": 8,
+        "n_loci_080": 5,
+        "n_hits_050": 16,
+        "n_genes_050": 16,
+        "n_loci_050": 11
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 813,
+        "n_hits_080": 5,
+        "n_genes_080": 5,
+        "n_loci_080": 5,
+        "n_hits_050": 14,
+        "n_genes_050": 14,
+        "n_loci_050": 12
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 681,
+        "n_hits_080": 4,
+        "n_genes_080": 4,
+        "n_loci_080": 4,
+        "n_hits_050": 10,
+        "n_genes_050": 10,
+        "n_loci_050": 9
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 670,
+        "n_hits_080": 7,
+        "n_genes_080": 7,
+        "n_loci_080": 4,
+        "n_hits_050": 18,
+        "n_genes_050": 18,
+        "n_loci_050": 12
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 808,
+        "n_hits_080": 7,
+        "n_genes_080": 7,
+        "n_loci_080": 7,
+        "n_hits_050": 17,
+        "n_genes_050": 16,
+        "n_loci_050": 14
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 678,
+        "n_hits_080": 5,
+        "n_genes_080": 5,
+        "n_loci_080": 5,
+        "n_hits_050": 11,
+        "n_genes_050": 10,
+        "n_loci_050": 8
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 630,
+        "n_hits_080": 6,
+        "n_genes_080": 6,
+        "n_loci_080": 5,
+        "n_hits_050": 17,
+        "n_genes_050": 17,
+        "n_loci_050": 12
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 751,
+        "n_hits_080": 8,
+        "n_genes_080": 8,
+        "n_loci_080": 7,
+        "n_hits_050": 12,
+        "n_genes_050": 12,
+        "n_loci_050": 9
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 620,
+        "n_hits_080": 6,
+        "n_genes_080": 6,
+        "n_loci_080": 6,
+        "n_hits_050": 9,
+        "n_genes_050": 9,
+        "n_loci_050": 7
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 657,
+        "n_hits_080": 3,
+        "n_genes_080": 3,
+        "n_loci_080": 2,
+        "n_hits_050": 14,
+        "n_genes_050": 14,
+        "n_loci_050": 9
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 768,
+        "n_hits_080": 4,
+        "n_genes_080": 4,
+        "n_loci_080": 3,
+        "n_hits_050": 12,
+        "n_genes_050": 12,
+        "n_loci_050": 11
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 628,
+        "n_hits_080": 4,
+        "n_genes_080": 4,
+        "n_loci_080": 3,
+        "n_hits_050": 9,
+        "n_genes_050": 9,
+        "n_loci_050": 8
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 652,
+        "n_hits_080": 10,
+        "n_genes_080": 10,
+        "n_loci_080": 9,
+        "n_hits_050": 19,
+        "n_genes_050": 19,
+        "n_loci_050": 12
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 771,
+        "n_hits_080": 12,
+        "n_genes_080": 12,
+        "n_loci_080": 8,
+        "n_hits_050": 17,
+        "n_genes_050": 17,
+        "n_loci_050": 11
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 647,
+        "n_hits_080": 11,
+        "n_genes_080": 11,
+        "n_loci_080": 7,
+        "n_hits_050": 15,
+        "n_genes_050": 15,
+        "n_loci_050": 9
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 669,
+        "n_hits_080": 10,
+        "n_genes_080": 10,
+        "n_loci_080": 8,
+        "n_hits_050": 15,
+        "n_genes_050": 15,
+        "n_loci_050": 10
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 793,
+        "n_hits_080": 15,
+        "n_genes_080": 15,
+        "n_loci_080": 13,
+        "n_hits_050": 26,
+        "n_genes_050": 26,
+        "n_loci_050": 17
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 659,
+        "n_hits_080": 14,
+        "n_genes_080": 14,
+        "n_loci_080": 12,
+        "n_hits_050": 21,
+        "n_genes_050": 21,
+        "n_loci_050": 14
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Common_Adiposity",
+        "n_pairs_tested": 630,
+        "n_hits_080": 9,
+        "n_genes_080": 9,
+        "n_loci_080": 6,
+        "n_hits_050": 14,
+        "n_genes_050": 14,
+        "n_loci_050": 9
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Raw_AF",
+        "n_pairs_tested": 747,
+        "n_hits_080": 7,
+        "n_genes_080": 7,
+        "n_loci_080": 6,
+        "n_hits_050": 15,
+        "n_genes_050": 14,
+        "n_loci_050": 12
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Residual_AF",
+        "n_pairs_tested": 623,
+        "n_hits_080": 6,
+        "n_genes_080": 6,
+        "n_loci_080": 6,
+        "n_hits_050": 12,
+        "n_genes_050": 11,
+        "n_loci_050": 8
+      }
+    ],
+    "tissue_preference_contrast_080": {
+      "threshold": 0.8,
+      "hits_2x2": {
+        "Residual_Cardiac": 25,
+        "Residual_MetabolicNeural": 13,
+        "Adiposity_Cardiac": 20,
+        "Adiposity_MetabolicNeural": 18,
+        "odds_ratio": 1.718216,
+        "p_value": 0.350626
+      },
+      "loci_2x2": {
+        "Residual_Cardiac": 15,
+        "Residual_MetabolicNeural": 8,
+        "Adiposity_Cardiac": 12,
+        "Adiposity_MetabolicNeural": 8,
+        "odds_ratio": 1.243496,
+        "p_value": 0.761113
+      }
+    },
+    "tissue_preference_contrast_050": {
+      "threshold": 0.5,
+      "hits_2x2": {
+        "Residual_Cardiac": 36,
+        "Residual_MetabolicNeural": 30,
+        "Adiposity_Cardiac": 34,
+        "Adiposity_MetabolicNeural": 48,
+        "odds_ratio": 1.688051,
+        "p_value": 0.136818
+      },
+      "loci_2x2": {
+        "Residual_Cardiac": 17,
+        "Residual_MetabolicNeural": 14,
+        "Adiposity_Cardiac": 14,
+        "Adiposity_MetabolicNeural": 16,
+        "odds_ratio": 1.380261,
+        "p_value": 0.611865
+      }
+    },
+    "fam13b_hivep3_across_7_tissues": [
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.028059,
+        "min_gw_p": 1.073728e-06,
+        "min_eq_p": 0.000498
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.013453,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.001016
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.099792,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.001016
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.037126,
+        "min_gw_p": 3.434504e-109,
+        "min_eq_p": 0.000498
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.054754,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.001016
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.037001,
+        "min_gw_p": 2.899536e-82,
+        "min_eq_p": 0.000498
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.024515,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.001317
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.093341,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.001317
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.078017,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.001317
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.03007,
+        "min_gw_p": 1.073728e-06,
+        "min_eq_p": 0.009175
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.018874,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.00721
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.137275,
+        "min_gw_p": 3.434504e-109,
+        "min_eq_p": 0.009175
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.036669,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.00721
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.140542,
+        "min_gw_p": 2.899536e-82,
+        "min_eq_p": 0.009175
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.055142,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.00721
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.022145,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.000286
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.001368,
+        "min_gw_p": 1.073728e-06,
+        "min_eq_p": 3.05351e-10
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.990588,
+        "min_gw_p": 3.434504e-109,
+        "min_eq_p": 3.05351e-10
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.045126,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.000286
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.994685,
+        "min_gw_p": 2.899536e-82,
+        "min_eq_p": 3.05351e-10
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 297,
+        "PP.H4": 0.045157,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.000286
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "FAM13B",
+        "n_snps": 301,
+        "PP.H4": 0.032442,
+        "min_gw_p": 1.073728e-06,
+        "min_eq_p": 0.000096
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.031259,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.001807
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 301,
+        "PP.H4": 0.927441,
+        "min_gw_p": 3.434504e-109,
+        "min_eq_p": 0.000096
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.040658,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.001807
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 301,
+        "PP.H4": 0.930296,
+        "min_gw_p": 2.899536e-82,
+        "min_eq_p": 0.000096
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.045319,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.001807
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.031986,
+        "min_gw_p": 1.073728e-06,
+        "min_eq_p": 0.000281
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Common_Adiposity",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.017252,
+        "min_gw_p": 7.06113e-07,
+        "min_eq_p": 0.000066
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.036974,
+        "min_gw_p": 8.541426e-13,
+        "min_eq_p": 0.000066
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Raw_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.036057,
+        "min_gw_p": 3.434504e-109,
+        "min_eq_p": 0.000281
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "HIVEP3",
+        "n_snps": 296,
+        "PP.H4": 0.066262,
+        "min_gw_p": 1.469701e-09,
+        "min_eq_p": 0.000066
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "gwas_stream": "Residual_AF",
+        "gene_name": "FAM13B",
+        "n_snps": 302,
+        "PP.H4": 0.036261,
+        "min_gw_p": 2.899536e-82,
+        "min_eq_p": 0.000281
+      }
+    ],
+    "ld_aware_tissue_enrichment": [
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 771,
+        "n_coloc_080": 12,
+        "rate_coloc_080_pct": 1.55642,
+        "n_coloc_050": 17,
+        "rate_coloc_050_pct": 2.204929,
+        "mean_PP_H4": 0.076597,
+        "median_PP_H4": 0.044465,
+        "top_genes_080": "RP11-325L7.1, BRWD1-AS2, FAM13B, RP11-325L7.2, CCDC171, CEP68, PRRX1, PSMG1"
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 652,
+        "n_coloc_080": 10,
+        "rate_coloc_080_pct": 1.533742,
+        "n_coloc_050": 19,
+        "rate_coloc_050_pct": 2.91411,
+        "mean_PP_H4": 0.074061,
+        "median_PP_H4": 0.043679,
+        "top_genes_080": "ADK, AC034243.1, RP11-973N13.4, UHRF1BP1, SCN5A, KDM5B, SNRPC, MCM6"
+      },
+      {
+        "tissue": "Heart_Atrial_Appendage",
+        "domain": "Cardiac",
+        "tissue_n": 372,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 647,
+        "n_coloc_080": 11,
+        "rate_coloc_080_pct": 1.700155,
+        "n_coloc_050": 15,
+        "rate_coloc_050_pct": 2.318393,
+        "mean_PP_H4": 0.074572,
+        "median_PP_H4": 0.043354,
+        "top_genes_080": "RP11-325L7.1, FAM13B, RP11-325L7.2, BRWD1-AS2, CEP68, PRRX1, MYOZ1, C9orf3"
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 793,
+        "n_coloc_080": 15,
+        "rate_coloc_080_pct": 1.891551,
+        "n_coloc_050": 26,
+        "rate_coloc_050_pct": 3.278689,
+        "mean_PP_H4": 0.089568,
+        "median_PP_H4": 0.044773,
+        "top_genes_080": "CEP68, RP11-325L7.2, RP11-325L7.1, SYNE2, MAPT, ZZEF1, DCST1, SPDYE18"
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 669,
+        "n_coloc_080": 10,
+        "rate_coloc_080_pct": 1.494768,
+        "n_coloc_050": 15,
+        "rate_coloc_050_pct": 2.242152,
+        "mean_PP_H4": 0.07306,
+        "median_PP_H4": 0.042683,
+        "top_genes_080": "ADK, CDC27, ZZEF1, AC034243.1, MYL4, UHRF1BP1, SPDYE18, RP11-973N13.4"
+      },
+      {
+        "tissue": "Heart_Left_Ventricle",
+        "domain": "Cardiac",
+        "tissue_n": 382,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 659,
+        "n_coloc_080": 14,
+        "rate_coloc_080_pct": 2.124431,
+        "n_coloc_050": 21,
+        "rate_coloc_050_pct": 3.186646,
+        "mean_PP_H4": 0.09069,
+        "median_PP_H4": 0.044691,
+        "top_genes_080": "CEP68, RP11-325L7.2, RP11-325L7.1, SYNE2, MAPT, DCST1, FAM13B, AC006159.5"
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 813,
+        "n_coloc_080": 5,
+        "rate_coloc_080_pct": 0.615006,
+        "n_coloc_050": 14,
+        "rate_coloc_050_pct": 1.722017,
+        "mean_PP_H4": 0.06935,
+        "median_PP_H4": 0.037966,
+        "top_genes_080": "CEP68, SLC5A11, SLFNL1-AS1, BRWD1-AS2, ARL3"
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 689,
+        "n_coloc_080": 8,
+        "rate_coloc_080_pct": 1.161103,
+        "n_coloc_050": 16,
+        "rate_coloc_050_pct": 2.322206,
+        "mean_PP_H4": 0.070189,
+        "median_PP_H4": 0.036035,
+        "top_genes_080": "UHRF1BP1, ARL3, VCL, SNRPC, ZBTB1, TIMP4, RP11-973N13.4, ZBTB25"
+      },
+      {
+        "tissue": "Adipose_Subcutaneous",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 581,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 681,
+        "n_coloc_080": 4,
+        "rate_coloc_080_pct": 0.587372,
+        "n_coloc_050": 10,
+        "rate_coloc_050_pct": 1.468429,
+        "mean_PP_H4": 0.06704,
+        "median_PP_H4": 0.037892,
+        "top_genes_080": "CEP68, SLFNL1-AS1, BRWD1-AS2, ARL3"
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 808,
+        "n_coloc_080": 7,
+        "rate_coloc_080_pct": 0.866337,
+        "n_coloc_050": 17,
+        "rate_coloc_050_pct": 2.10396,
+        "mean_PP_H4": 0.077374,
+        "median_PP_H4": 0.043741,
+        "top_genes_080": "CEP68, SLC5A11, BRWD1-AS2, LINC01844, DARS, MRPL24, ENSG00000289267"
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 670,
+        "n_coloc_080": 7,
+        "rate_coloc_080_pct": 1.044776,
+        "n_coloc_050": 18,
+        "rate_coloc_050_pct": 2.686567,
+        "mean_PP_H4": 0.06883,
+        "median_PP_H4": 0.038181,
+        "top_genes_080": "NDST2, SNRPC, KDM3B, DARS, VCL, UHRF1BP1, AC034243.1"
+      },
+      {
+        "tissue": "Adipose_Visceral_Omentum",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 469,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 678,
+        "n_coloc_080": 5,
+        "rate_coloc_080_pct": 0.737463,
+        "n_coloc_050": 11,
+        "rate_coloc_050_pct": 1.622419,
+        "mean_PP_H4": 0.074213,
+        "median_PP_H4": 0.0427,
+        "top_genes_080": "CEP68, BRWD1-AS2, LINC01844, MRPL24, ENSG00000289267"
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 768,
+        "n_coloc_080": 4,
+        "rate_coloc_080_pct": 0.520833,
+        "n_coloc_050": 12,
+        "rate_coloc_050_pct": 1.5625,
+        "mean_PP_H4": 0.082193,
+        "median_PP_H4": 0.059319,
+        "top_genes_080": "PSMG1, MAPT-AS1, DCST2, BRWD1-AS2"
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 657,
+        "n_coloc_080": 3,
+        "rate_coloc_080_pct": 0.456621,
+        "n_coloc_050": 14,
+        "rate_coloc_050_pct": 2.130898,
+        "mean_PP_H4": 0.070272,
+        "median_PP_H4": 0.050941,
+        "top_genes_080": "SNRPC, RP11-156P1.3, UHRF1BP1"
+      },
+      {
+        "tissue": "Brain_Hypothalamus",
+        "domain": "Metabolic_Neural",
+        "tissue_n": 170,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 628,
+        "n_coloc_080": 4,
+        "rate_coloc_080_pct": 0.636943,
+        "n_coloc_050": 9,
+        "rate_coloc_050_pct": 1.433121,
+        "mean_PP_H4": 0.075973,
+        "median_PP_H4": 0.058879,
+        "top_genes_080": "PSMG1, MAPT-AS1, DCST2, BRWD1-AS2"
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 747,
+        "n_coloc_080": 7,
+        "rate_coloc_080_pct": 0.937082,
+        "n_coloc_050": 15,
+        "rate_coloc_050_pct": 2.008032,
+        "mean_PP_H4": 0.062554,
+        "median_PP_H4": 0.034307,
+        "top_genes_080": "CEP68, BRWD1-AS2, GPR89B, MUC1, PRRX1, RP1-79C4.4, MKRN2OS"
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 630,
+        "n_coloc_080": 9,
+        "rate_coloc_080_pct": 1.428571,
+        "n_coloc_050": 14,
+        "rate_coloc_050_pct": 2.222222,
+        "mean_PP_H4": 0.067188,
+        "median_PP_H4": 0.031825,
+        "top_genes_080": "AP3M1, SYN2, RP11-973N13.4, UHRF1BP1, SNRPC, ADK, CDC27, ZBTB25"
+      },
+      {
+        "tissue": "Muscle_Skeletal",
+        "domain": "Other_Somatic",
+        "tissue_n": 702,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 623,
+        "n_coloc_080": 6,
+        "rate_coloc_080_pct": 0.963082,
+        "n_coloc_050": 12,
+        "rate_coloc_050_pct": 1.926164,
+        "mean_PP_H4": 0.060716,
+        "median_PP_H4": 0.033304,
+        "top_genes_080": "CEP68, BRWD1-AS2, MUC1, GPR89B, MKRN2OS, PRRX1"
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Raw_AF",
+        "n_egenes_tested": 751,
+        "n_coloc_080": 8,
+        "rate_coloc_080_pct": 1.065246,
+        "n_coloc_050": 12,
+        "rate_coloc_050_pct": 1.59787,
+        "mean_PP_H4": 0.070363,
+        "median_PP_H4": 0.044133,
+        "top_genes_080": "SLC5A11, MAPT, BRWD1-AS2, MCM6, SCMH1, CEP68, DARS-AS1, TSEN2"
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Common_Adiposity",
+        "n_egenes_tested": 630,
+        "n_coloc_080": 6,
+        "rate_coloc_080_pct": 0.952381,
+        "n_coloc_050": 17,
+        "rate_coloc_050_pct": 2.698413,
+        "mean_PP_H4": 0.069301,
+        "median_PP_H4": 0.041999,
+        "top_genes_080": "VCL, CEP85L, UHRF1BP1, TMEM163, MCM6, ZBTB1"
+      },
+      {
+        "tissue": "Artery_Aorta",
+        "domain": "Other_Somatic",
+        "tissue_n": 387,
+        "gwas_stream": "Residual_AF",
+        "n_egenes_tested": 620,
+        "n_coloc_080": 6,
+        "rate_coloc_080_pct": 0.967742,
+        "n_coloc_050": 9,
+        "rate_coloc_050_pct": 1.451613,
+        "mean_PP_H4": 0.065995,
+        "median_PP_H4": 0.043821,
+        "top_genes_080": "MAPT, BRWD1-AS2, CEP68, CEP85L, SCMH1, TSEN2"
+      }
+    ]
+  },
+  "v3_consistency_audit": {
+    "n_pass": 32,
+    "n_fail": 0,
+    "checks": [
+      {
+        "check": "file_exists:v3_ukb_internal_decomposition.tsv",
+        "status": "PASS",
+        "detail": "bytes=205165"
+      },
+      {
+        "check": "file_exists:v3_ukb_internal_decomp_summary.json",
+        "status": "PASS",
+        "detail": "bytes=10606"
+      },
+      {
+        "check": "file_exists:gwas_UKB_internal_decomp_hm3.tsv.gz",
+        "status": "PASS",
+        "detail": "bytes=125979452"
+      },
+      {
+        "check": "file_exists:v3_ldsc_intercept_9x9.tsv",
+        "status": "PASS",
+        "detail": "bytes=838"
+      },
+      {
+        "check": "file_exists:v3_nonukb_bmi_sensitivity.json",
+        "status": "PASS",
+        "detail": "bytes=2759"
+      },
+      {
+        "check": "file_exists:v3_usergwas_validation_427.tsv",
+        "status": "PASS",
+        "detail": "bytes=191987"
+      },
+      {
+        "check": "file_exists:v3_usergwas_validation_fam13b_hivep3.tsv",
+        "status": "PASS",
+        "detail": "bytes=321939"
+      },
+      {
+        "check": "file_exists:v3_usergwas_validation_summary.json",
+        "status": "PASS",
+        "detail": "bytes=3011"
+      },
+      {
+        "check": "file_exists:v3_427_loci_with_ci.tsv",
+        "status": "PASS",
+        "detail": "bytes=324262"
+      },
+      {
+        "check": "file_exists:v3_threshold_sensitivity.tsv",
+        "status": "PASS",
+        "detail": "bytes=806"
+      },
+      {
+        "check": "file_exists:v3_qsnp_multimodel_sensitivity.tsv",
+        "status": "PASS",
+        "detail": "bytes=1660"
+      },
+      {
+        "check": "file_exists:v3_sensitivity_ci_power.json",
+        "status": "PASS",
+        "detail": "bytes=11220"
+      },
+      {
+        "check": "file_exists:v3_region_FAM13B.tsv",
+        "status": "PASS",
+        "detail": "bytes=124829"
+      },
+      {
+        "check": "file_exists:v3_region_HIVEP3.tsv",
+        "status": "PASS",
+        "detail": "bytes=160719"
+      },
+      {
+        "check": "file_exists:v3_finemapping_summary.json",
+        "status": "PASS",
+        "detail": "bytes=13565"
+      },
+      {
+        "check": "file_exists:v3_cross_tissue_coloc_matrix.tsv",
+        "status": "PASS",
+        "detail": "bytes=2701604"
+      },
+      {
+        "check": "file_exists:v3_cross_tissue_summary.json",
+        "status": "PASS",
+        "detail": "bytes=24565"
+      },
+      {
+        "check": "file_exists:v3_ld_aware_enrichment.tsv",
+        "status": "PASS",
+        "detail": "bytes=4045"
+      },
+      {
+        "check": "P0-1_266_matched",
+        "status": "PASS",
+        "detail": "n=266"
+      },
+      {
+        "check": "P0-1_266_vs_ukb_res_r_gt_0.95",
+        "status": "PASS",
+        "detail": "r=0.9582"
+      },
+      {
+        "check": "P0-1_13_loci_all_ge_20pct_ukb",
+        "status": "PASS",
+        "detail": "13/13"
+      },
+      {
+        "check": "P0-2_locke_ukb_intercept_near_zero",
+        "status": "PASS",
+        "detail": "I=0.0135"
+      },
+      {
+        "check": "P0-2_locke_ukb_rg_sig",
+        "status": "PASS",
+        "detail": "P=9.68e-16"
+      },
+      {
+        "check": "P0-3_427_beta_r_exact",
+        "status": "PASS",
+        "detail": "r=0.99999974"
+      },
+      {
+        "check": "P0-3_427_Q_SNP_r_gt_0.99",
+        "status": "PASS",
+        "detail": "r=0.999008"
+      },
+      {
+        "check": "P0-3_FAM13B_coloc_ug_match",
+        "status": "PASS",
+        "detail": "diff=4.29e-05"
+      },
+      {
+        "check": "P0-3_HIVEP3_coloc_ug_match",
+        "status": "PASS",
+        "detail": "diff=1.63e-03"
+      },
+      {
+        "check": "P0-4_427_ci_rows",
+        "status": "PASS",
+        "detail": "n=427"
+      },
+      {
+        "check": "P0-4_h2_reconciliation_within_1pct",
+        "status": "PASS",
+        "detail": "diff=-0.19%"
+      },
+      {
+        "check": "P1-1_FAM13B_ctsn_susie_gt_0.99",
+        "status": "PASS",
+        "detail": "H4=0.9956"
+      },
+      {
+        "check": "P1-1_FAM13B_gtex_haa_susie_gt_0.99",
+        "status": "PASS",
+        "detail": "H4=0.9943"
+      },
+      {
+        "check": "P1-2_7_tissues_present",
+        "status": "PASS",
+        "detail": "7 tissues"
       }
     ]
   }

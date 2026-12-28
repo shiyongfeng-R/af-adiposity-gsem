@@ -1,36 +1,38 @@
-# Genomic Decomposition of Adiposity-Related and Adiposity-Independent Genetic Architecture in Atrial Fibrillation
+# Genomic Decomposition of Atrial Fibrillation and Adiposity
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+Reproducible R and Python analysis scripts and aggregate summary tables supporting:
 
-Reproducible analysis scripts, figure-generation code, and aggregate summary tables accompanying:
+**Genomic decomposition of atrial fibrillation reveals shared and distinct genetic architectures with adiposity**
 
-> **Genomic decomposition of adiposity-related and adiposity-independent genetic architecture in atrial fibrillation**  
-> Zhuo Zhao, Meijia Liu, Yihang Song, Xin Zheng, Yongfeng Shi*  
-> Department of Cardiology & Department of Ultrasound, The Second Hospital of Jilin University, Changchun, China.  
-> *Correspondence: Yongfeng Shi, MD, PhD (shiyf@jlu.edu.cn; ORCID: 0000-0002-0963-4443)
+Zhuo Zhao, Meijia Liu, Yihang Song, Xin Zheng, and Yongfeng Shi*
+Department of Cardiology & Department of Ultrasound, The Second Hospital of Jilin University, Changchun, China.
+Corresponding author: Yongfeng Shi (shiyf@jlu.edu.cn)
 
-## Key Study Highlights
-- **0%-Sample-Overlap Primary Independent Replication**: Discovery AF uses Yuan et al. (2025) European AF excluding UK Biobank (`GCST90624413`, 192,851 cases / 1,239,541 controls); primary independent replication uses UK Biobank EUR AF (`GCST90624414`, 36,075 cases / 371,874 controls, strictly 0% sample overlap). FinnGen Release 13 (`I9_AF`, 67,783 cases / 241,269 controls) is retained strictly as a non-independent single-biobank sensitivity analysis (noting FinnGen R12 overlap in `GCST90624413`).
-- **Formal Depot-Equality Testing & BMI-Adjusted MRI Sensitivity**: Formal 1-df nested $\chi^2$ and Wald path-equality tests in M2a (`P_Wald = 0.155` discovery; `0.656` UKB) and Agrawal et al. (2022) BMI+height-adjusted MRI fat-depot sensitivity (`VATadj`, `ASATadj`, `GFATadj`; joint $R^2 = 0.48\%$ discovery / $0.76\%$ UKB) establish that shared AF–adiposity genetic liability reflects common overall adiposity ($6.87\%$ discovery / $6.55\%$ UKB) rather than BMI-independent fat-depot partitioning.
-- **427-Locus Statistical Decomposition Strata & $Q_{\mathrm{SNP}}$ Heterogeneity**: Transparent 5-stratum classification separating 3 substantial (>50%: *FTO*, *GNPDA2*, *TMEM18*) from 10 partial (20–50%) adiposity-associated AF loci, with full $Q_{\mathrm{SNP}}$ heterogeneity and 0%-overlap UKB replication.
-- **Strict $\ge 20$-SNP Human LAA cis-eQTL Colocalisation & Raw AF Benchmark**: Uniform $\ge 20$ overlapping SNPs across CTSN EUR ($n = 62$: 46 strong hits / 45 unique genes vs 51 hits / 49 genes in raw AF; 43 shared, 2 newly unmasked [*FAM13B*, *HIVEP3*], 6 attenuated) and Harbin EAS ($n = 65$: 31 strong hits / 30 unique genes; 6 cross-ancestry LAA eQTL replicated genes with 100% directional concordance).
+## Overview
 
-## Repository Structure
-- `scripts/`: Complete R and Python pipeline scripts (`00` through `07`), verified in fresh `Rscript --vanilla` sessions.
-  - `00_harmonize_phase1b.py`, `00b_sentinel_check.py`, `00c_harmonize_major_revision.py`: GRCh38 HapMap3 harmonisation and sentinel polarity QC.
-  - `01_phase1_ldsc_cfa.R`: 9-trait multivariate LDSC, CFA (M1, M2a), structural Genomic SEM, and formal M2a path-equality tests.
-  - `01b_phase1_adjbmi_sensitivity.R`: Agrawal 2022 `VATadj`/`ASATadj`/`GFATadj` 5-trait LDSC and multivariable Genomic SEM.
-  - `02_phase2_gwas_by_subtraction.R`: Genome-wide GWAS-by-subtraction across 1,127,630 HapMap3 SNPs with 500-SNP `userGWAS()` verification.
-  - `03_phase2_variant_mediation_replication.R`: 427-locus statistical decomposition, $Q_{\mathrm{SNP}}$ heterogeneity, UKB EUR 0%-overlap replication, and FinnGen R13 sensitivity.
-  - `04_phase2_laa_coloc.R`: Strict $\ge 20$-SNP Bayesian cis-eQTL colocalisation (CTSN EUR & Harbin EAS) and raw AF incremental benchmark.
-  - `05a_harmonize_sex_strat.py`, `05_phase2b_sex_stratified_ldsc.R`: Exploratory sex-stratified UKB LDSC & Genomic SEM.
-  - `06_phase2b_pathway_druggability.py`, `06b_build_master_metrics.py`: g:Profiler enrichment, Open Targets v4 druggability, and single locked `master_metrics.json` builder (18/18 consistency checks PASS).
-  - `07_phase3_figures.R`: Pure R (`ggplot2` + `patchwork` + `ggrepel`) generation of Main Figures 1–5.
-- `results/`: Aggregate summary statistics and locked verification JSON/CSV/TSV tables (zero individual-level data).
-- `figures/`: High-resolution 300-dpi PNG renderings of Main Figures 1–5.
+This repository provides the complete summary-level statistical pipeline:
+
+1. **Multivariate LDSC & Genomic SEM (`scripts/01_phase1_ldsc_cfa.R`, `01b_phase1_adjbmi_sensitivity.R`, `09_v3_intercept_and_nonukb_bmi.R`)**
+   - Nine-trait LDSC across six European adiposity GWAS (BMI, unadjusted WHR, BF%, MRI VAT, ASAT, GFAT) and three AF GWAS (discovery AF excluding UK Biobank, UK Biobank EUR replication AF, and FinnGen R13 sensitivity AF).
+   - Full 9 × 9 LDSC cross-trait intercept matrix and Locke et al. (2015) GIANT-only zero-UK Biobank BMI sensitivity analysis.
+   - Confirmatory factor models (M1 common adiposity vs M2a central/visceral and subcutaneous/peripheral depots), formal Wald/TOST equivalence tests, and Agrawal et al. (2022) BMI- and height-adjusted MRI sensitivity models.
+2. **GWAS-by-Subtraction & UK Biobank Internal Decomposition (`scripts/02_phase2_gwas_by_subtraction.R`, `08_v3_ukb_internal_decomposition.R`, `10_v3_usergwas_exact_validation.R`)**
+   - Genome-wide partitioning across 1,127,630 GRCh38 HapMap3 SNPs into common adiposity and residual AF independent of modelled common adiposity.
+   - Internal UK Biobank EUR GWAS-by-subtraction replication across 266 residual AF lead loci and 425 matched total AF lead loci.
+   - Direct verification against full `GenomicSEM::userGWAS()` across all 427 AF lead loci and 723 regional SNPs at *FAM13B* and *HIVEP3*.
+3. **Variant-Level Uncertainty, Threshold & Multi-Model Sensitivity (`scripts/03_phase2_variant_mediation_replication.R`, `11_v3_sensitivity_ci_power.R`)**
+   - Delta-method and 5,000-draw parametric bootstrap 95% confidence intervals for adiposity-associated proportions across 427 AF lead loci.
+   - Threshold sensitivity (10%, 20%, 30%, 50% at BH FDR < 0.05), four-model sensitivity for *Q*_SNP-heterogeneous loci (*FTO*, *TMEM18*, *SNRPC*), liability-scale heritability reconciliation across prevalence 1%–5%, and sex-stratified Wald tests.
+4. **LAA cis-eQTL Colocalisation, SuSiE Fine-Mapping & Seven-Tissue Profiling (`scripts/04_phase2_laa_coloc.R`, `12_v3_fam13b_hivep3_finemapping.R`, `13_v3_cross_tissue_coloc_and_ld_enrichment.R`, `fetch_gtex_eqtl_cache.py`)**
+   - European CTSN (n = 62) and East Asian Harbin (n = 65) LAA cis-eQTL colocalisation (>=20 overlapping SNPs).
+   - *p*_12 prior sensitivity, SuSiE fine-mapping, `coloc.susie`, and GTEx v8 Heart Atrial Appendage replication for *FAM13B* and *HIVEP3*.
+   - Matched-locus colocalisation across 44 LD-independent loci and seven GTEx v8 tissues (EBI eQTL Catalogue).
+5. **Pathway Enrichment, Target Tractability & Figures (`scripts/06_phase2b_pathway_druggability.py`, `14_v3_lock_master_metrics.R`, `15_v3_figures.R`, `16_v3_build_submission_package.py`)**
 
 ## Data Privacy
-This repository contains **only** reproducible scripts and aggregate summary-level tables derived from publicly available GWAS and cis-eQTL summary statistics. Zero individual-level participant data are included.
 
-## License
-Released under the [MIT License](LICENSE).
+This repository contains **aggregate summary tables and scripts only**. No individual-level participant data are included. All upstream GWAS and eQTL summary statistics are publicly available from their respective consortia (GIANT, UK Biobank / Neale Lab, FinnGen, GWAS Catalog, Leblanc et al. 2024, and EBI eQTL Catalogue / GTEx v8).
+
+## Licence
+
+MIT Licence. See `LICENSE` for details.

@@ -1,0 +1,106 @@
+{
+  "whr_raw_audit": {
+    "filename": "fat-distn.giant.ukbb.meta-analysis.whr.combined.tbl.gz",
+    "gwas_catalog_accession": "GCST008996",
+    "phenotype_confirmed": "Unadjusted WHR (Pulit et al. 2019 GIANT+UKB combined; NOT WHRadjBMI)",
+    "header": "SNP\tAllele1\tAllele2\tFreq1\tFreqSE\tMinFreq\tMaxFreq\tEffect\tStdErr\tP-value\tDirection",
+    "sentinel_FTO_rs1421085": {
+      "SNP": "rs1421085:T:C",
+      "Allele1": "t",
+      "Allele2": "c",
+      "Freq1": "0.5914",
+      "FreqSE": "0.0243",
+      "MinFreq": "0.5500",
+      "MaxFreq": "0.6057",
+      "Effect": "-0.0398",
+      "StdErr": "0.0017",
+      "P-value": "4.11e-118",
+      "Direction": "--"
+    },
+    "sentinel_FTO_rs1558902_line": "rs1558902:T:A\ta\tt\t0.4088\t0.0242\t0.3946\t0.4500\t0.0398\t0.0017\t3.99e-118\t++"
+  },
+  "validation_427_leads": {
+    "label": "All_427_AF_lead_SNPs",
+    "n_snps": 427,
+    "beta_direct": {
+      "pearson_r": 0.99999974,
+      "median_abs_diff": 6.59499827e-06,
+      "max_abs_diff": 0.00005423
+    },
+    "se_direct": {
+      "pearson_r": 0.99999074,
+      "median_abs_diff": 1.61244986e-07,
+      "max_abs_diff": 0.00005992
+    },
+    "z_direct": {
+      "pearson_r": 0.99999928,
+      "median_abs_diff": 0.00356814,
+      "max_abs_diff": 0.13459706
+    },
+    "p_direct": {
+      "pearson_r_neglog10p": 0.99999772,
+      "median_abs_diff": 5.86297789e-11,
+      "max_abs_diff": 0.00174613
+    },
+    "Q_SNP": {
+      "pearson_r": 0.99900775,
+      "spearman_rho": 0.99852802,
+      "median_abs_diff": 0.96979496,
+      "max_abs_diff": 23.59750825,
+      "n_gws_analytical": 26,
+      "n_gws_usergwas": 33,
+      "gws_concordance_pct": 98.36065574
+    }
+  },
+  "validation_fam13b_hivep3": {
+    "label": "FAM13B_and_HIVEP3_regions",
+    "n_snps": 723,
+    "beta_direct": {
+      "pearson_r": 0.99999965,
+      "median_abs_diff": 4.78801872e-06,
+      "max_abs_diff": 0.00004217
+    },
+    "se_direct": {
+      "pearson_r": 0.99999961,
+      "median_abs_diff": 1.23793096e-07,
+      "max_abs_diff": 0.00002142
+    },
+    "z_direct": {
+      "pearson_r": 0.99999969,
+      "median_abs_diff": 0.00263342,
+      "max_abs_diff": 0.01681518
+    },
+    "p_direct": {
+      "pearson_r_neglog10p": 0.99999974,
+      "median_abs_diff": 0.00012262,
+      "max_abs_diff": 0.01050226
+    },
+    "Q_SNP": {
+      "pearson_r": 0.99910406,
+      "spearman_rho": 0.99877289,
+      "median_abs_diff": 0.61016118,
+      "max_abs_diff": 5.1823635,
+      "n_gws_analytical": 5,
+      "n_gws_usergwas": 7,
+      "gws_concordance_pct": 99.72337483
+    }
+  },
+  "coloc_usergwas_verification": {
+    "FAM13B": {
+      "gene": "FAM13B",
+      "ensg": "ENSG00000031003",
+      "n_snps": 105,
+      "analytical_PP_H4": 0.99844702,
+      "usergwas_PP_H4": 0.99840408,
+      "abs_diff_PP_H4": 0.00004293
+    },
+    "HIVEP3": {
+      "gene": "HIVEP3",
+      "ensg": "ENSG00000127124",
+      "n_snps": 146,
+      "analytical_PP_H4": 0.84015716,
+      "usergwas_PP_H4": 0.83853187,
+      "abs_diff_PP_H4": 0.00162529
+    }
+  }
+}
