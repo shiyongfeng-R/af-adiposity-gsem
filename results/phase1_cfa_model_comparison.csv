@@ -1,0 +1,16 @@
+"model","chisq","df","p_chisq","AIC","CFI","SRMR","heywood","min_resid_var","warnings"
+"M1_one_factor",696.646465008582,9,3.63755620961591e-144,720.646465008582,0.972981323947848,0.0807317420928508,FALSE,0.0183850012381612,""
+"M2a_central_vs_subcut",617.320404952806,8,4.41667891190719e-128,643.320404952806,0.976058874041939,0.0742881350570948,FALSE,0.00368119981555044,""
+"M2b_overall_vs_central",513.96503385372,7,7.9675112254827e-107,541.96503385372,0.980080572334083,0.0534742430917676,TRUE,-0.0988761103012237,"NaNs produced | lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be 
+   inverted. This may be a symptom that the model is not identified. | The unstandardized model produced the following warning: lavaan->lav_object_post_check():  
+   some estimated ov variances are negative | The standardized model produced the following warning: lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be 
+   inverted. This may be a symptom that the model is not identified."
+"M2c_general_vs_gynoid",517.644804021808,7,1.28820911126419e-107,545.644804021808,0.979935988564403,0.0770901348124114,TRUE,-0.0982293465178488,"NaNs produced | lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be 
+   inverted. This may be a symptom that the model is not identified. | The unstandardized model produced the following warning: lavaan->lav_object_post_check():  
+   some estimated ov variances are negative | The standardized model produced the following warning: lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be 
+   inverted. This may be a symptom that the model is not identified."
+"M2d_mass_vs_distribution",696.643085591103,9,3.64364613019431e-144,720.643085591103,0.972981456730304,0.0807317310539322,FALSE,0,""

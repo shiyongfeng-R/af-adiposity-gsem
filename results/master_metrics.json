@@ -1,0 +1,1011 @@
+{
+  "version": "1.0_locked_phase1_phase2_phase2b",
+  "genome_build": "GRCh38",
+  "consistency_audit": {
+    "total_checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "max_discrepancy": 0.0,
+    "checks": [
+      {
+        "check": "gamma_p1_vs_p2",
+        "pass": true,
+        "detail": "P1=0.072590, P2=0.072600"
+      },
+      {
+        "check": "m2a_4_regressions",
+        "pass": true,
+        "detail": "count=4"
+      },
+      {
+        "check": "med_427_count",
+        "pass": true,
+        "detail": "n=427"
+      },
+      {
+        "check": "med_exact_decomp",
+        "pass": true,
+        "detail": "max_err=3.37e-05"
+      },
+      {
+        "check": "med_cat_sum",
+        "pass": true,
+        "detail": "{'Purely_Intrinsic_Atrial': 267, 'Intrinsic_with_Nominal_Adiposity': 111, 'Discordant_Antagonistic': 10, 'Dual_Concordant_Pleiotropic': 26, 'Adiposity_Mediated': 13}"
+      },
+      {
+        "check": "adip_med_finngen_rep",
+        "pass": true,
+        "detail": "12/13"
+      },
+      {
+        "check": "fg_intrinsic_100pct",
+        "pass": true,
+        "detail": "{'locus_set': 'Intrinsic_AF_leads', 'n_leads': '266', 'n_in_finngen': '265', 'n_same_sign': '265', 'pct_same_sign': '100', 'n_rep_p05': '250', 'pct_rep_p05': '94.34', 'n_rep_bonf': '161', 'pct_rep_bonf': '60.75'}"
+      },
+      {
+        "check": "coloc_ctsn_counts",
+        "pass": true,
+        "detail": "hits=46, genes=45, pc=28, adip=0"
+      },
+      {
+        "check": "coloc_xanc_6",
+        "pass": true,
+        "detail": "['GNB4', 'LINC01629', 'MYOZ1', 'RP11-7F17.1', 'SPATS2L', 'SPON1']"
+      },
+      {
+        "check": "drug_42_rows",
+        "pass": true,
+        "detail": "n=42"
+      },
+      {
+        "check": "sex_14_traits",
+        "pass": true,
+        "detail": "n=14"
+      },
+      {
+        "check": "fig_Fig1_LDSC_Genetic_Architecture",
+        "pass": true,
+        "detail": "pdf=43279, png=375640"
+      },
+      {
+        "check": "fig_Fig2_GenomicSEM_Depot_Decomposition",
+        "pass": true,
+        "detail": "pdf=34328, png=282739"
+      },
+      {
+        "check": "fig_Fig3_GWAS_by_Subtraction_Miami",
+        "pass": true,
+        "detail": "pdf=9726839, png=1277264"
+      },
+      {
+        "check": "fig_Fig4_Variant_Mediation_Landscape",
+        "pass": true,
+        "detail": "pdf=65024, png=481131"
+      },
+      {
+        "check": "fig_Fig5_LAA_eQTL_Coloc_Druggability",
+        "pass": true,
+        "detail": "pdf=236771, png=706815"
+      }
+    ]
+  },
+  "phase1_ldsc_cfa_sem": {
+    "h2": {
+      "BMI": {
+        "n_snps_munged": 1188698,
+        "h2": 0.179153,
+        "h2_se": 0.0053,
+        "h2_Z": 33.8
+      },
+      "WHR": {
+        "n_snps_munged": 1188858,
+        "h2": 0.123128,
+        "h2_se": 0.004438,
+        "h2_Z": 27.74
+      },
+      "BFpct": {
+        "n_snps_munged": 1168383,
+        "h2": 0.2229,
+        "h2_se": 0.00649,
+        "h2_Z": 34.35
+      },
+      "VAT": {
+        "n_snps_munged": 1176785,
+        "h2": 0.184946,
+        "h2_se": 0.014491,
+        "h2_Z": 12.76
+      },
+      "ASAT": {
+        "n_snps_munged": 1176785,
+        "h2": 0.204737,
+        "h2_se": 0.015681,
+        "h2_Z": 13.06
+      },
+      "GFAT": {
+        "n_snps_munged": 1176785,
+        "h2": 0.235737,
+        "h2_se": 0.019994,
+        "h2_Z": 11.79
+      },
+      "AF_Yuan": {
+        "n_snps_munged": 1178918,
+        "h2": 0.076688,
+        "h2_se": 0.004806,
+        "h2_Z": 15.96
+      },
+      "AF_FinnGen": {
+        "n_snps_munged": 1161906,
+        "h2": 0.081226,
+        "h2_se": 0.004869,
+        "h2_Z": 16.68
+      }
+    },
+    "rg_matrix": {
+      "BMI": {
+        "BMI": 1.0,
+        "WHR": 0.588875,
+        "BFpct": 0.844595,
+        "VAT": 0.62391,
+        "ASAT": 0.842244,
+        "GFAT": 0.720674,
+        "AF_Yuan": 0.250051,
+        "AF_FinnGen": 0.293057
+      },
+      "WHR": {
+        "BMI": 0.588875,
+        "WHR": 1.0,
+        "BFpct": 0.621263,
+        "VAT": 0.729626,
+        "ASAT": 0.58887,
+        "GFAT": 0.256655,
+        "AF_Yuan": 0.171746,
+        "AF_FinnGen": 0.234843
+      },
+      "BFpct": {
+        "BMI": 0.844595,
+        "WHR": 0.621263,
+        "BFpct": 1.0,
+        "VAT": 0.699941,
+        "ASAT": 0.909728,
+        "GFAT": 0.78412,
+        "AF_Yuan": 0.227327,
+        "AF_FinnGen": 0.272635
+      },
+      "VAT": {
+        "BMI": 0.62391,
+        "WHR": 0.729626,
+        "BFpct": 0.699941,
+        "VAT": 1.0,
+        "ASAT": 0.696282,
+        "GFAT": 0.48591,
+        "AF_Yuan": 0.179938,
+        "AF_FinnGen": 0.163081
+      },
+      "ASAT": {
+        "BMI": 0.842244,
+        "WHR": 0.58887,
+        "BFpct": 0.909728,
+        "VAT": 0.696282,
+        "ASAT": 1.0,
+        "GFAT": 0.796618,
+        "AF_Yuan": 0.234257,
+        "AF_FinnGen": 0.229074
+      },
+      "GFAT": {
+        "BMI": 0.720674,
+        "WHR": 0.256655,
+        "BFpct": 0.78412,
+        "VAT": 0.48591,
+        "ASAT": 0.796618,
+        "GFAT": 1.0,
+        "AF_Yuan": 0.265012,
+        "AF_FinnGen": 0.245884
+      },
+      "AF_Yuan": {
+        "BMI": 0.250051,
+        "WHR": 0.171746,
+        "BFpct": 0.227327,
+        "VAT": 0.179938,
+        "ASAT": 0.234257,
+        "GFAT": 0.265012,
+        "AF_Yuan": 1.0,
+        "AF_FinnGen": 0.858457
+      },
+      "AF_FinnGen": {
+        "BMI": 0.293057,
+        "WHR": 0.234843,
+        "BFpct": 0.272635,
+        "VAT": 0.163081,
+        "ASAT": 0.229074,
+        "GFAT": 0.245884,
+        "AF_Yuan": 0.858457,
+        "AF_FinnGen": 1.0
+      }
+    },
+    "cfa_model_fit": {
+      "M1_one_factor": {
+        "CFI": 0.973,
+        "SRMR": 0.0807,
+        "AIC": 720.65,
+        "heywood": false
+      },
+      "M2a_central_vs_subcut": {
+        "CFI": 0.9761,
+        "SRMR": 0.0743,
+        "AIC": 643.32,
+        "delta_AIC_vs_M1": -77.33,
+        "heywood": false
+      }
+    },
+    "structural_M1_one_factor": {
+      "AF_Yuan": {
+        "beta_unstd": 0.07259,
+        "se_unstd": 0.003993,
+        "beta_std": 0.2621,
+        "se_std": 0.0144,
+        "p": 7.3901175858042e-74,
+        "pct_AF_h2_explained": 6.87
+      },
+      "AF_FinnGen": {
+        "beta_unstd": 0.086379,
+        "se_unstd": 0.005408,
+        "beta_std": 0.3031,
+        "se_std": 0.019,
+        "p": 1.94298697611619e-57,
+        "pct_AF_h2_explained": 9.19
+      }
+    },
+    "structural_M2a_central_vs_subcut": {
+      "AF_Yuan_on_Central": {
+        "beta_std": 0.2558,
+        "se_std": 0.0891,
+        "p": 0.00407040338868076
+      },
+      "AF_Yuan_on_Subcut": {
+        "beta_std": 0.0093,
+        "se_std": 0.0885,
+        "p": 0.916167560411532
+      },
+      "AF_FinnGen_on_Central": {
+        "beta_std": 0.4139,
+        "se_std": 0.1111,
+        "p": 0.000195591752785474
+      },
+      "AF_FinnGen_on_Subcut": {
+        "beta_std": -0.1068,
+        "se_std": 0.1102,
+        "p": 0.332389301447187
+      }
+    }
+  },
+  "phase2_gwas_by_subtraction": {
+    "n_snps_hm3": 1127630,
+    "gamma_AF_on_Adiposity": 0.0726,
+    "gamma_se": 0.004,
+    "gamma_std": 0.2621,
+    "neff_Adiposity_Factor": 101732,
+    "neff_Intrinsic_AF": 491239,
+    "gws_snps": {
+      "AF_Yuan": 9683,
+      "Adiposity_Factor": 11500,
+      "Intrinsic_AF": 6148,
+      "Q_SNP_het": 10991
+    },
+    "verification_500snps": {
+      "n_snps": 500,
+      "adiposity_beta_r": 1,
+      "adiposity_beta_max_diff": 0.0007,
+      "adiposity_se_r": 1,
+      "adiposity_z_r": 1,
+      "intrinsic_beta_r": 1,
+      "intrinsic_beta_max_diff": 0.0001,
+      "intrinsic_se_r": 1,
+      "intrinsic_z_r": 1
+    },
+    "ldsc_qc_h2": [
+      {
+        "trait": "Adiposity_Factor",
+        "h2": 1.0873,
+        "h2_se": 0.0264,
+        "h2_Z": 41.173,
+        "intercept": 1.0295,
+        "_row": "Adiposity_Factor"
+      },
+      {
+        "trait": "Intrinsic_AF",
+        "h2": 0.0713,
+        "h2_se": 0.005,
+        "h2_Z": 14.2559,
+        "intercept": 1.0083,
+        "_row": "Intrinsic_AF"
+      },
+      {
+        "trait": "AF_Yuan",
+        "h2": 0.0767,
+        "h2_se": 0.0048,
+        "h2_Z": 15.9578,
+        "intercept": 1.3122,
+        "_row": "AF_Yuan"
+      },
+      {
+        "trait": "AF_FinnGen",
+        "h2": 0.0812,
+        "h2_se": 0.0049,
+        "h2_Z": 16.683,
+        "intercept": 1.2149,
+        "_row": "AF_FinnGen"
+      }
+    ],
+    "ldsc_qc_rg": [
+      {
+        "trait1": "Adiposity_Factor",
+        "trait2": "Intrinsic_AF",
+        "rg": -0.0242,
+        "se": 0.014,
+        "z": -1.7274,
+        "p": 0.0841
+      },
+      {
+        "trait1": "Adiposity_Factor",
+        "trait2": "AF_Yuan",
+        "rg": 0.2483,
+        "se": 0.0138,
+        "z": 17.9642,
+        "p": 3.7128e-72
+      },
+      {
+        "trait1": "Adiposity_Factor",
+        "trait2": "AF_FinnGen",
+        "rg": 0.2993,
+        "se": 0.0177,
+        "z": 16.8911,
+        "p": 5.231e-64
+      },
+      {
+        "trait1": "Intrinsic_AF",
+        "trait2": "AF_Yuan",
+        "rg": 0.9598,
+        "se": 0.0664,
+        "z": 14.4588,
+        "p": 2.2067e-47
+      },
+      {
+        "trait1": "Intrinsic_AF",
+        "trait2": "AF_FinnGen",
+        "rg": 0.8071,
+        "se": 0.0557,
+        "z": 14.4801,
+        "p": 1.6188e-47
+      },
+      {
+        "trait1": "AF_Yuan",
+        "trait2": "AF_FinnGen",
+        "rg": 0.8585,
+        "se": 0.0533,
+        "z": 16.1087,
+        "p": 2.2156e-58
+      }
+    ]
+  },
+  "phase2_variant_mediation": {
+    "n_AF_Yuan_leads": 427,
+    "max_decomp_error": 3.3675151534882236e-05,
+    "category_counts": {
+      "Purely_Intrinsic_Atrial": 267,
+      "Intrinsic_with_Nominal_Adiposity": 111,
+      "Discordant_Antagonistic": 10,
+      "Dual_Concordant_Pleiotropic": 26,
+      "Adiposity_Mediated": 13
+    },
+    "adiposity_mediated_finngen_rep": "12/13",
+    "finngen_replication_summary": [
+      {
+        "locus_set": "AF_Yuan_leads",
+        "n_leads": "427",
+        "n_in_finngen": "425",
+        "n_same_sign": "424",
+        "pct_same_sign": "99.76",
+        "n_rep_p05": "378",
+        "pct_rep_p05": "88.94",
+        "n_rep_bonf": "199",
+        "pct_rep_bonf": "46.82"
+      },
+      {
+        "locus_set": "Intrinsic_AF_leads",
+        "n_leads": "266",
+        "n_in_finngen": "265",
+        "n_same_sign": "265",
+        "pct_same_sign": "100",
+        "n_rep_p05": "250",
+        "pct_rep_p05": "94.34",
+        "n_rep_bonf": "161",
+        "pct_rep_bonf": "60.75"
+      },
+      {
+        "locus_set": "Adiposity_Factor_leads",
+        "n_leads": "605",
+        "n_in_finngen": "597",
+        "n_same_sign": "453",
+        "pct_same_sign": "75.88",
+        "n_rep_p05": "135",
+        "pct_rep_p05": "22.61",
+        "n_rep_bonf": "11",
+        "pct_rep_bonf": "1.84"
+      }
+    ],
+    "masked_intrinsic_locus": [
+      {
+        "SNP": "rs307658",
+        "nearest_gene": "UBAP2",
+        "p_total": 6.29345738372346e-08,
+        "p_direct": 4.93853600467839e-08,
+        "fg_p": 3.65418e-06
+      }
+    ],
+    "sentinel_PPARG": [
+      {
+        "SNP": "rs4684847",
+        "nearest_gene": "PPARG",
+        "prop_mediated_pct": 59.17,
+        "p_indirect": 6.39499620401036e-16,
+        "p_direct": 0.173387705100083
+      }
+    ]
+  },
+  "phase2_laa_coloc": {
+    "CTSN_EUR_Intrinsic_AF_pph4_080_hits": 46,
+    "CTSN_EUR_Intrinsic_AF_unique_genes": 45,
+    "CTSN_EUR_Intrinsic_AF_protein_coding": 28,
+    "CTSN_EUR_Adiposity_AF_pph4_080_hits": 0,
+    "Harbin_EAS_Intrinsic_AF_pph4_080_hits": 36,
+    "Harbin_EAS_Adiposity_AF_pph4_080_hits": 4,
+    "cross_ancestry_replicated_genes": [
+      "GNB4",
+      "LINC01629",
+      "MYOZ1",
+      "RP11-7F17.1",
+      "SPATS2L",
+      "SPON1"
+    ],
+    "protein_coding_genes_CTSN": [
+      "ADAMTS19",
+      "ARNT2",
+      "ASZ1",
+      "BDH2",
+      "C11orf45",
+      "C6orf163",
+      "DCST1",
+      "FAM13B",
+      "FBXL16",
+      "GNB4",
+      "HIVEP3",
+      "IGF1R",
+      "ISOC1",
+      "KDM1B",
+      "METRN",
+      "MRPL10",
+      "MYOZ1",
+      "PERM1",
+      "PKP2",
+      "RAB13",
+      "RAB29",
+      "SCMH1",
+      "SLC27A6",
+      "SPATS2L",
+      "SPON1",
+      "SYNPO2L",
+      "TPSG1",
+      "XXYLT1"
+    ]
+  },
+  "phase2b_sex_stratified": {
+    "note": "Exploratory sex-stratified LDSC & Genomic SEM using Neale UKB I48 (Female: 1,981 cases / 192,193 controls, N_eff=7,843; Male: 4,375 cases / 162,645 controls, N_eff=17,042). Small female case count (and prior unfiltered Neale Z=3.80 < 4.0) makes female models strictly exploratory.",
+    "cross_sex_AF_rg": {
+      "rg": 0.7438,
+      "se": 0.116,
+      "p": 1.4235e-10
+    },
+    "female_h2_rg": [
+      {
+        "sex": "Female",
+        "trait": "BMI_F",
+        "h2": 0.2153,
+        "h2_se": 0.0068,
+        "h2_Z": 31.4844,
+        "rg_with_AF": 0.1021,
+        "rg_with_AF_se": 0.0401,
+        "rg_with_AF_p": 0.0109,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "WHR_F",
+        "h2": 0.1669,
+        "h2_se": 0.0084,
+        "h2_Z": 19.8478,
+        "rg_with_AF": 0.0357,
+        "rg_with_AF_se": 0.0424,
+        "rg_with_AF_p": 0.3996,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "BFpct_F",
+        "h2": 0.2401,
+        "h2_se": 0.0081,
+        "h2_Z": 29.466,
+        "rg_with_AF": 0.1442,
+        "rg_with_AF_se": 0.0418,
+        "rg_with_AF_p": 0.0006,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "VAT_F",
+        "h2": 0.2086,
+        "h2_se": 0.0253,
+        "h2_Z": 8.2481,
+        "rg_with_AF": 0.2292,
+        "rg_with_AF_se": 0.1019,
+        "rg_with_AF_p": 0.0245,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "ASAT_F",
+        "h2": 0.2214,
+        "h2_se": 0.0271,
+        "h2_Z": 8.1759,
+        "rg_with_AF": 0.173,
+        "rg_with_AF_se": 0.0961,
+        "rg_with_AF_p": 0.0718,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "GFAT_F",
+        "h2": 0.2654,
+        "h2_se": 0.0329,
+        "h2_Z": 8.0784,
+        "rg_with_AF": 0.2307,
+        "rg_with_AF_se": 0.0828,
+        "rg_with_AF_p": 0.0053,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Female",
+        "trait": "AF_F",
+        "h2": 0.2759,
+        "h2_se": 0.0438,
+        "h2_Z": 6.297,
+        "rg_with_AF": 1,
+        "rg_with_AF_se": 0,
+        "exploratory_flag": true
+      }
+    ],
+    "male_h2_rg": [
+      {
+        "sex": "Male",
+        "trait": "BMI_M",
+        "h2": 0.2221,
+        "h2_se": 0.0072,
+        "h2_Z": 30.6667,
+        "rg_with_AF": 0.1418,
+        "rg_with_AF_se": 0.0414,
+        "rg_with_AF_p": 0.0006,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "WHR_M",
+        "h2": 0.1577,
+        "h2_se": 0.0052,
+        "h2_Z": 30.0627,
+        "rg_with_AF": 0.0288,
+        "rg_with_AF_se": 0.0396,
+        "rg_with_AF_p": 0.4667,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "BFpct_M",
+        "h2": 0.2439,
+        "h2_se": 0.0088,
+        "h2_Z": 27.5956,
+        "rg_with_AF": 0.0497,
+        "rg_with_AF_se": 0.0468,
+        "rg_with_AF_p": 0.2876,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "VAT_M",
+        "h2": 0.2249,
+        "h2_se": 0.0267,
+        "h2_Z": 8.4215,
+        "rg_with_AF": 0.2174,
+        "rg_with_AF_se": 0.0922,
+        "rg_with_AF_p": 0.0184,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "ASAT_M",
+        "h2": 0.2098,
+        "h2_se": 0.0291,
+        "h2_Z": 7.1962,
+        "rg_with_AF": 0.2826,
+        "rg_with_AF_se": 0.0934,
+        "rg_with_AF_p": 0.0025,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "GFAT_M",
+        "h2": 0.1971,
+        "h2_se": 0.029,
+        "h2_Z": 6.8024,
+        "rg_with_AF": 0.3721,
+        "rg_with_AF_se": 0.1038,
+        "rg_with_AF_p": 0.0003,
+        "exploratory_flag": false
+      },
+      {
+        "sex": "Male",
+        "trait": "AF_M",
+        "h2": 0.1346,
+        "h2_se": 0.023,
+        "h2_Z": 5.8394,
+        "rg_with_AF": 1,
+        "rg_with_AF_se": 0,
+        "exploratory_flag": false
+      }
+    ],
+    "sem_models": {
+      "Male_M1": {
+        "ok": true,
+        "label": "Male_M1_one_factor",
+        "modelfit": {
+          "chisq": 260.9051,
+          "df": 14,
+          "p_chisq": 1.588e-47,
+          "AIC": 288.9051,
+          "CFI": 0.9843,
+          "SRMR": 0.0791
+        },
+        "regressions": [
+          {
+            "lhs": "AF_M",
+            "rhs": "Adiposity",
+            "STD_Genotype": 0.1299,
+            "STD_Genotype_SE": 0.044,
+            "p_value": 0.0032
+          }
+        ]
+      },
+      "Male_M2a": {
+        "ok": true,
+        "label": "Male_M2a_central_vs_subcut",
+        "modelfit": {
+          "chisq": 216.0551,
+          "df": 12,
+          "p_chisq": 1.5599e-39,
+          "AIC": 248.0551,
+          "CFI": 0.987,
+          "SRMR": 0.0749
+        },
+        "regressions": [
+          {
+            "lhs": "AF_M",
+            "rhs": "Central",
+            "STD_Genotype": -0.4441,
+            "STD_Genotype_SE": 0.6154,
+            "p_value": 0.4705
+          },
+          {
+            "lhs": "AF_M",
+            "rhs": "Subcut",
+            "STD_Genotype": 0.579,
+            "STD_Genotype_SE": 0.6318,
+            "p_value": 0.3594
+          }
+        ]
+      },
+      "Female_M1_exploratory": {
+        "ok": true,
+        "label": "Female_M1_one_factor_EXPLORATORY",
+        "modelfit": {
+          "chisq": 920.0984,
+          "df": 14,
+          "p_chisq": 2.1298e-187,
+          "AIC": 948.0984,
+          "CFI": 0.9622,
+          "SRMR": 0.1016
+        },
+        "regressions": [
+          {
+            "lhs": "AF_F",
+            "rhs": "Adiposity",
+            "STD_Genotype": 0.1474,
+            "STD_Genotype_SE": 0.0435,
+            "p_value": 0.0007
+          }
+        ]
+      },
+      "Female_M2a_exploratory": {
+        "ok": true,
+        "label": "Female_M2a_central_vs_subcut_EXPLORATORY",
+        "modelfit": {
+          "chisq": 1048.657,
+          "df": 12,
+          "p_chisq": 6.4568e-217,
+          "AIC": 1080.657,
+          "CFI": 0.9567,
+          "SRMR": 0.0986
+        },
+        "regressions": [
+          {
+            "lhs": "AF_F",
+            "rhs": "Central",
+            "STD_Genotype": -0.189,
+            "STD_Genotype_SE": 0.1922,
+            "p_value": 0.3256
+          },
+          {
+            "lhs": "AF_F",
+            "rhs": "Subcut",
+            "STD_Genotype": 0.3379,
+            "STD_Genotype_SE": 0.1947,
+            "p_value": 0.0827
+          }
+        ]
+      }
+    }
+  },
+  "phase2b_pathway_and_druggability": {
+    "pathway_counts_fdr005": {
+      "Intrinsic_AF_LAA_PC": 0,
+      "Purely_Intrinsic_AF_Leads": 852,
+      "Adiposity_Mediated_AF": 0,
+      "Dual_Concordant_AF": 0,
+      "Discordant_Antagonistic_AF": 30,
+      "Adiposity_Factor_Leads": 923
+    },
+    "top_pathways_by_set": {
+      "Intrinsic_AF_LAA_PC": [],
+      "Purely_Intrinsic_AF_Leads": [
+        {
+          "source": "GO:BP",
+          "term_name": "animal organ development",
+          "p_adj_fdr": 5.852906124954931e-19,
+          "intersection_size": 97
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "heart development",
+          "p_adj_fdr": 6.341504773840803e-18,
+          "intersection_size": 42
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "anatomical structure development",
+          "p_adj_fdr": 7.939879851017983e-18,
+          "intersection_size": 139
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "circulatory system development",
+          "p_adj_fdr": 5.85982870824064e-17,
+          "intersection_size": 55
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "tissue development",
+          "p_adj_fdr": 5.85982870824064e-17,
+          "intersection_size": 74
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "muscle tissue development",
+          "p_adj_fdr": 3.540284077786663e-16,
+          "intersection_size": 34
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "striated muscle tissue development",
+          "p_adj_fdr": 5.072050432903978e-16,
+          "intersection_size": 33
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "multicellular organism development",
+          "p_adj_fdr": 1.456530112112326e-15,
+          "intersection_size": 116
+        }
+      ],
+      "Adiposity_Mediated_AF": [],
+      "Dual_Concordant_AF": [],
+      "Discordant_Antagonistic_AF": [
+        {
+          "source": "GO:MF",
+          "term_name": "ADP-specific glucokinase activity",
+          "p_adj_fdr": 0.028948931116388743,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:MF",
+          "term_name": "P-type calcium transporter activity involved in regulation of cardiac muscle cell membrane potential",
+          "p_adj_fdr": 0.028948931116388743,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:CC",
+          "term_name": "calcium ion-transporting ATPase complex",
+          "p_adj_fdr": 0.03127397318296693,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:CC",
+          "term_name": "longitudinal sarcoplasmic reticulum",
+          "p_adj_fdr": 0.03127397318296693,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "cell morphogenesis",
+          "p_adj_fdr": 0.04024611696798183,
+          "intersection_size": 4
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "regulation of Schwann cell differentiation",
+          "p_adj_fdr": 0.04024611696798183,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "rhombomere 3 development",
+          "p_adj_fdr": 0.04024611696798183,
+          "intersection_size": 1
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "positive regulation of Schwann cell differentiation",
+          "p_adj_fdr": 0.04024611696798183,
+          "intersection_size": 1
+        }
+      ],
+      "Adiposity_Factor_Leads": [
+        {
+          "source": "GO:BP",
+          "term_name": "nervous system development",
+          "p_adj_fdr": 6.845931928072317e-22,
+          "intersection_size": 150
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "system development",
+          "p_adj_fdr": 7.99333402737112e-21,
+          "intersection_size": 194
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "multicellular organism development",
+          "p_adj_fdr": 7.763517282986458e-19,
+          "intersection_size": 209
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "neurogenesis",
+          "p_adj_fdr": 1.2657160111359228e-18,
+          "intersection_size": 112
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "neuron differentiation",
+          "p_adj_fdr": 1.4384909579961844e-18,
+          "intersection_size": 99
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "generation of neurons",
+          "p_adj_fdr": 1.448216283350169e-18,
+          "intersection_size": 102
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "anatomical structure development",
+          "p_adj_fdr": 4.335074580972432e-18,
+          "intersection_size": 242
+        },
+        {
+          "source": "GO:BP",
+          "term_name": "developmental process",
+          "p_adj_fdr": 8.73806462608461e-18,
+          "intersection_size": 257
+        }
+      ]
+    },
+    "tractability_counts_by_group": {
+      "Intrinsic_AF_LAA_PC": {
+        "No_Evidence": 15,
+        "Discovery_Precedence": 8,
+        "Approved_Drug": 1,
+        "Predicted_Tractable": 4
+      },
+      "Adiposity_Mediated_AF": {
+        "Clinical_Precedence": 1,
+        "Predicted_Tractable": 2,
+        "Discovery_Precedence": 2,
+        "No_Evidence": 8
+      },
+      "Adiposity_Mediated_Sentinel": {
+        "Approved_Drug": 1
+      }
+    },
+    "clinical_or_approved_targets": [
+      {
+        "gene_group": "Intrinsic_AF_LAA_PC",
+        "gene": "IGF1R",
+        "best_tractability": "Approved_Drug",
+        "max_phase": 4,
+        "n_unique_drugs": 20,
+        "n_cv_metab_drugs": 2,
+        "top_drugs": "TEPROTUMUMAB (Ph4; Insulin-like growth factor I receptor antagonist; Graves ophthalmopathy) | MECASERMIN (Ph4; Insulin-like growth factor I receptor agonist; Growth delay) | MASOPROCOL (Ph4; Insulin-like growth factor I receptor inhibitor; Receptor protein-tyrosine kinase erbB-2 inhibitor; prostate cancer) | VELIGROTUG (Ph3; Insulin-like growth factor I receptor antagonist; breast cancer) | LINSITINIB (Ph3; Insulin receptor inhibitor; Insulin-like growth factor I receptor inhibitor; adrenal cortex carcinoma) | GANITUMAB (Ph3; Insulin-like growth factor I receptor antagonist; pancreatic adenocarcinoma)",
+        "cv_metab_drugs": "TEPROTUMUMAB (Ph4; Insulin-like growth factor I receptor antagonist; diabetic macular edema) | MECASERMIN (Ph4; Insulin-like growth factor I receptor agonist; type 2 diabetes mellitus)"
+      },
+      {
+        "gene_group": "Adiposity_Mediated_AF",
+        "gene": "FTO",
+        "best_tractability": "Clinical_Precedence",
+        "max_phase": 2,
+        "n_unique_drugs": 1,
+        "n_cv_metab_drugs": 0,
+        "top_drugs": "BISANTRENE (Ph2; Alpha-ketoglutarate-dependent dioxygenase FTO inhibitor; acute myeloid leukemia)",
+        "cv_metab_drugs": ""
+      },
+      {
+        "gene_group": "Adiposity_Mediated_Sentinel",
+        "gene": "PPARG",
+        "best_tractability": "Approved_Drug",
+        "max_phase": 4,
+        "n_unique_drugs": 40,
+        "n_cv_metab_drugs": 29,
+        "top_drugs": "SAROGLITAZAR (Ph4; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; inherited lipid metabolism disorder) | PIOGLITAZONE HYDROCHLORIDE (Ph4; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | OLSALAZINE SODIUM (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | OLSALAZINE (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | MESALAMINE (Ph4; Arachidonate 5-lipoxygenase inhibitor; Cyclooxygenase inhibitor; Peroxisome proliferator-activated receptor gamma agonist; ulcerative colitis) | BEZAFIBRATE (Ph4; Peroxisome proliferator-activated receptor agonist; cardiovascular disorder)",
+        "cv_metab_drugs": "SAROGLITAZAR (Ph4; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; inherited lipid metabolism disorder) | PIOGLITAZONE HYDROCHLORIDE (Ph4; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | BEZAFIBRATE (Ph4; Peroxisome proliferator-activated receptor agonist; cardiovascular disorder) | TESAGLITAZAR (Ph3; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; type 1 diabetes mellitus) | RIVOGLITAZONE (Ph3; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus) | MURAGLITAZAR (Ph3; Peroxisome proliferator-activated receptor alpha agonist; Peroxisome proliferator-activated receptor gamma agonist; type 2 diabetes mellitus)"
+      }
+    ]
+  },
+  "phase3_figures": {
+    "Fig1_LDSC_Genetic_Architecture": {
+      "pdf": "/workspace/af_adiposity_gsem/figures/Fig1_LDSC_Genetic_Architecture.pdf",
+      "png": "/workspace/af_adiposity_gsem/figures/Fig1_LDSC_Genetic_Architecture.png",
+      "pdf_bytes": 43279,
+      "png_bytes": 375640
+    },
+    "Fig2_GenomicSEM_Depot_Decomposition": {
+      "pdf": "/workspace/af_adiposity_gsem/figures/Fig2_GenomicSEM_Depot_Decomposition.pdf",
+      "png": "/workspace/af_adiposity_gsem/figures/Fig2_GenomicSEM_Depot_Decomposition.png",
+      "pdf_bytes": 34328,
+      "png_bytes": 282739
+    },
+    "Fig3_GWAS_by_Subtraction_Miami": {
+      "pdf": "/workspace/af_adiposity_gsem/figures/Fig3_GWAS_by_Subtraction_Miami.pdf",
+      "png": "/workspace/af_adiposity_gsem/figures/Fig3_GWAS_by_Subtraction_Miami.png",
+      "pdf_bytes": 9726839,
+      "png_bytes": 1277264
+    },
+    "Fig4_Variant_Mediation_Landscape": {
+      "pdf": "/workspace/af_adiposity_gsem/figures/Fig4_Variant_Mediation_Landscape.pdf",
+      "png": "/workspace/af_adiposity_gsem/figures/Fig4_Variant_Mediation_Landscape.png",
+      "pdf_bytes": 65024,
+      "png_bytes": 481131
+    },
+    "Fig5_LAA_eQTL_Coloc_Druggability": {
+      "pdf": "/workspace/af_adiposity_gsem/figures/Fig5_LAA_eQTL_Coloc_Druggability.pdf",
+      "png": "/workspace/af_adiposity_gsem/figures/Fig5_LAA_eQTL_Coloc_Druggability.png",
+      "pdf_bytes": 236771,
+      "png_bytes": 706815
+    }
+  }
+}

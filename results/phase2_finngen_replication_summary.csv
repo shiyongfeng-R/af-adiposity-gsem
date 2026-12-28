@@ -1,0 +1,4 @@
+locus_set,n_leads,n_in_finngen,n_same_sign,pct_same_sign,n_rep_p05,pct_rep_p05,n_rep_bonf,pct_rep_bonf
+AF_Yuan_leads,427,425,424,99.76,378,88.94,199,46.82
+Intrinsic_AF_leads,266,265,265,100,250,94.34,161,60.75
+Adiposity_Factor_leads,605,597,453,75.88,135,22.61,11,1.84
