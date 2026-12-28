@@ -1,11 +1,15 @@
 #!/usr/bin/env Rscript
-# Phase 1B: GenomicSEM munge + multivariable LDSC (8 traits) + adiposity CFA (1 vs 2 factors)
-# + structural preview of adiposity factor(s) -> AF (Yuan 2025 GCST90624413; FinnGen R13)
-# Inputs: prepped/hm3_*.tsv.gz with columns SNP, A1 (=effect allele), A2, BETA, SE, P, EAF, N, INFO
+# Phase 1B (Major Revision): GenomicSEM munge + multivariable LDSC (9 traits) + adiposity CFA (1 vs 2 factors)
+# + structural models of adiposity factor(s) -> AF across:
+#   - Discovery: AF_Yuan (Yuan 2025 GCST90624413, EUR excl. UKB, includes FinnGen R12)
+#   - Primary Independent Replication (0% sample overlap): AF_UKB (Yuan 2025 GCST90624414, UKB EUR)
+#   - Non-independent Single-Biobank Sensitivity: AF_FinnGen (FinnGen R13, overlaps FinnGen R12 in AF_Yuan)
+# + Formal depot specificity equality tests (M2a: beta_central == beta_subcutaneous; nested Delta chi2 [1 df] & Wald diff)
 
 .libPaths(c("/workspace/af_adiposity_gsem/rlib", .libPaths()))
 suppressMessages({library(GenomicSEM); library(data.table); library(jsonlite)})
 
+t0 <- proc.time()
 BASE <- "/workspace/af_adiposity_gsem"
 PREP <- file.path(BASE, "prepped")
 MUNGED <- file.path(BASE, "munged")
@@ -14,23 +18,26 @@ HM3 <- "/workspace/afdep_mr/gwas/LDSC_eur_w_ld_chr_1000G/eur_w_ld_chr/w_hm3.snpl
 LDREF <- "/workspace/afdep_mr/gwas/LDSC_eur_w_ld_chr_1000G/eur_w_ld_chr/"
 dir.create(MUNGED, showWarnings = FALSE); dir.create(RES, showWarnings = FALSE)
 
-traits <- c("BMI", "WHR", "BFpct", "VAT", "ASAT", "GFAT", "AF_Yuan", "AF_FinnGen")
+traits <- c("BMI", "WHR", "BFpct", "VAT", "ASAT", "GFAT", "AF_Yuan", "AF_UKB", "AF_FinnGen")
 adip <- traits[1:6]
-afs <- traits[7:8]
+afs <- traits[7:9]
 files <- file.path(PREP, paste0("hm3_", traits, ".tsv.gz"))
 stopifnot(all(file.exists(files)))
 
 # Binary AF: N column is effective N, N_eff = 4/(1/N_cases + 1/N_controls).
 # GenomicSEM convention: effective N -> sample.prev = 0.5; population.prev converts to liability.
 AF_POP_PREV <- 0.02
-sample.prev <- c(rep(NA, 6), 0.5, 0.5)
-population.prev <- c(rep(NA, 6), AF_POP_PREV, AF_POP_PREV)
+sample.prev <- c(rep(NA, 6), 0.5, 0.5, 0.5)
+population.prev <- c(rep(NA, 6), AF_POP_PREV, AF_POP_PREV, AF_POP_PREV)
 
 # ---- 1. munge ---------------------------------------------------------------------------
 setwd(MUNGED)
-munge(files = files, hm3 = HM3, trait.names = traits, info.filter = 0.9, maf.filter = 0.01,
-      log.name = "phase1b", parallel = FALSE)
 munged_files <- file.path(MUNGED, paste0(traits, ".sumstats.gz"))
+need_munge <- !file.exists(munged_files) | file.info(munged_files)$size < 1000000
+if (any(need_munge)) {
+  munge(files = files[need_munge], hm3 = HM3, trait.names = traits[need_munge], info.filter = 0.9, maf.filter = 0.01,
+        log.name = "phase1b_9traits", parallel = FALSE)
+}
 stopifnot(all(file.exists(munged_files)))
 munge_counts <- sapply(munged_files, function(f) nrow(fread(f)))
 print(munge_counts)
@@ -42,17 +49,17 @@ mz <- rbindlist(mz)
 write.csv(mz, file.path(RES, "phase1b_munged_sentinel_Z.csv"), row.names = FALSE)
 print(dcast(mz, SNP + A1 + A2 ~ trait, value.var = "Z"))
 
-# ---- 2. LDSC ----------------------------------------------------------------------------
+# ---- 2. LDSC (9 traits) -----------------------------------------------------------------
 setwd(RES)
 LDSCoutput <- ldsc(traits = munged_files, sample.prev = sample.prev, population.prev = population.prev,
-                   ld = LDREF, wld = LDREF, trait.names = traits, ldsc.log = "phase1b_ldsc", stand = TRUE)
-saveRDS(LDSCoutput, file.path(RES, "ldsc_primary_8traits.rds"))
+                   ld = LDREF, wld = LDREF, trait.names = traits, ldsc.log = "phase1b_ldsc_9traits", stand = TRUE)
+saveRDS(LDSCoutput, file.path(RES, "ldsc_primary_9traits.rds"))
 
 S <- LDSCoutput$S; V <- LDSCoutput$V
 k <- length(traits)
 dimnames(S) <- list(traits, traits)
 
-lg <- readLines(file.path(RES, "phase1b_ldsc_ldsc.log"))
+lg <- readLines(file.path(RES, "phase1b_ldsc_9traits_ldsc.log"))
 num <- function(x) as.numeric(sub("^\\s*([-+0-9.eE]+).*$", "\\1", x))
 block_for <- function(trait) {
   i <- grep(paste0("^Heritability Results for trait: ", trait, "\\s*$"), lg)
@@ -110,14 +117,10 @@ Scov <- data.frame(trait = traits, S, check.names = FALSE)
 write.csv(Scov, file.path(RES, "phase1_ldsc_S_genetic_covariance.csv"), row.names = FALSE)
 print(round(Rg, 3))
 
-# ---- 3. CFA of the 6 adiposity traits ---------------------------------------------------
+# ---- 3. Helper to subset LDSC covariance structure --------------------------------------
 sub_cov <- function(covstruc, keep) {
   kk <- ncol(covstruc$S)
   idx <- matrix(0L, kk, kk)
-  idx[lower.tri(idx, diag = TRUE)] <- seq_len(kk * (kk + 1) / 2)
-  idx[upper.tri(idx)] <- t(idx)[upper.tri(idx)]
-  sel <- idx[keep, keep][lower.tri(idx[keep, keep], diag = TRUE)]
-  # order of V follows column-major lower triangle including diagonal, matching lavaan vech
   lt <- which(lower.tri(idx, diag = TRUE), arr.ind = TRUE)
   lt <- lt[order(lt[, 2], lt[, 1]), ]
   pos <- matrix(0L, kk, kk)
@@ -129,11 +132,11 @@ sub_cov <- function(covstruc, keep) {
   out$S <- covstruc$S[keep, keep, drop = FALSE]
   out$V <- covstruc$V[sel, sel, drop = FALSE]
   if (!is.null(covstruc$I)) out$I <- covstruc$I[keep, keep, drop = FALSE]
+  if (!is.null(covstruc$N)) out$N <- covstruc$N[sel]
   if (!is.null(covstruc$S_Stand)) out$S_Stand <- covstruc$S_Stand[keep, keep, drop = FALSE]
   if (!is.null(covstruc$V_Stand)) out$V_Stand <- covstruc$V_Stand[sel, sel, drop = FALSE]
   out
 }
-ad <- sub_cov(LDSCoutput, 1:6)
 
 fit_model <- function(model, covstruc) {
   warns <- character()
@@ -143,6 +146,8 @@ fit_model <- function(model, covstruc) {
   list(fit = fit, warnings = warns)
 }
 
+# ---- 4. CFA of the 6 adiposity traits ---------------------------------------------------
+ad <- sub_cov(LDSCoutput, 1:6)
 m1 <- "Adiposity =~ BMI + WHR + BFpct + VAT + ASAT + GFAT"
 models2 <- list(
   M2a_central_vs_subcut    = "Central =~ BMI + WHR + VAT\nSubcut =~ BFpct + ASAT + GFAT\nCentral ~~ Subcut",
@@ -157,7 +162,6 @@ efa <- tryCatch(round(unclass(factanal(covmat = R6, factors = 2, rotation = "var
 if (!is.null(efa)) { print(efa); write.csv(efa, file.path(RES, "phase1_efa_2factor_varimax_loadings.csv")) }
 ev <- eigen(R6)$values
 write.csv(data.frame(component = 1:6, eigenvalue = ev), file.path(RES, "phase1_rg6_eigenvalues.csv"), row.names = FALSE)
-print(ev)
 
 fits <- list(M1_one_factor = tryCatch(fit_model(m1, ad), error = function(e) { message("M1 failed: ", conditionMessage(e)); NULL }))
 for (nm in names(models2)) {
@@ -188,60 +192,166 @@ print(cmp)
 for (nm in names(fs)) {
   if (is.null(fs[[nm]])) next
   write.csv(fs[[nm]]$results, file.path(RES, paste0("phase1_cfa_results_", nm, ".csv")), row.names = FALSE)
-  cat("\n=====", nm, "=====\n")
-  print(fs[[nm]]$loadings[, intersect(c("lhs", "op", "rhs", "Unstand_Est", "Unstand_SE", "STD_Genotype", "STD_Genotype_SE", "STD_All", "p_value"), names(fs[[nm]]$loadings))])
-  print(fs[[nm]]$resid[, intersect(c("lhs", "Unstand_Est", "Unstand_SE", "STD_All", "p_value"), names(fs[[nm]]$resid))])
-  print(fs[[nm]]$factor_cor[, intersect(c("lhs", "op", "rhs", "Unstand_Est", "STD_Genotype", "STD_All", "p_value"), names(fs[[nm]]$factor_cor))])
-  if (length(fs[[nm]]$warnings)) cat("warnings:", fs[[nm]]$warnings, sep = "\n")
 }
 
-# ---- 4. structural preview --------------------------------------------------------------
-latents_of <- function(model) unique(trimws(sub("=~.*", "", grep("=~", strsplit(model, "\n")[[1]], value = TRUE))))
-run_struct <- function(meas, label) {
-  lat <- latents_of(meas)
-  regs <- c(paste("AF_Yuan ~", paste(lat, collapse = " + ")), paste("AF_FinnGen ~", paste(lat, collapse = " + ")))
-  model <- paste(c(meas, regs, "AF_Yuan ~~ AF_FinnGen"), collapse = "\n")
-  x <- tryCatch(fit_model(model, LDSCoutput), error = function(e) { message(label, " failed: ", conditionMessage(e)); NULL })
-  if (is.null(x)) return(NULL)
-  res <- x$fit$results
-  paths <- res[res$op == "~", ]
-  rv <- res[res$op == "~~" & res$lhs == res$rhs & res$lhs %in% c(afs, adip, lat), ]
-  af_rv <- rv[rv$lhs %in% afs, ]
-  r2 <- data.frame(outcome = af_rv$lhs, resid_std_all = af_rv$STD_All, R2 = 1 - af_rv$STD_All)
-  write.csv(res, file.path(RES, paste0("phase1_struct_results_", label, ".csv")), row.names = FALSE)
-  list(label = label, model = model, modelfit = x$fit$modelfit, paths = paths, r2 = r2, resid = rv, warnings = x$warnings)
-}
-struct <- list(S3_M1_one_factor = run_struct(m1, "S3_M1_one_factor"))
-for (nm in names(models2)) if (!is.null(fits[[nm]])) struct[[paste0("S3_", nm)]] <- run_struct(models2[[nm]], paste0("S3_", nm))
+# ---- 5. Structural Models (per-outcome 7-trait for exact clean inference & 1-df tests) --
+# Each AF cohort is modelled cleanly with the 6 adiposity traits:
+#   - AF_Yuan (Discovery, GCST90624413)
+#   - AF_UKB (Primary Independent Replication, GCST90624414, 0% overlap with AF_Yuan)
+#   - AF_FinnGen (Non-independent Single-Biobank Sensitivity, FinnGen R13)
 
+run_single_outcome_struct <- function(af_trait, af_idx, role_label) {
+  cov7 <- sub_cov(LDSCoutput, c(1:6, af_idx))
+
+  # M1: One-factor Common Adiposity -> AF
+  m1_str <- paste0(m1, "\n", af_trait, " ~ Adiposity")
+  f_m1 <- fit_model(m1_str, cov7)
+  r_m1 <- f_m1$fit$results
+  p_m1 <- r_m1[r_m1$op == "~" & r_m1$lhs == af_trait, ]
+  rv_m1 <- r_m1[r_m1$op == "~~" & r_m1$lhs == af_trait & r_m1$rhs == af_trait, ]
+  r2_m1 <- 1 - rv_m1$STD_All[1]
+
+  # M2a: Two-factor Central + Subcut -> AF with defined difference parameter (Wald test)
+  m2a_str <- paste0(
+    "Central =~ BMI + WHR + VAT\n",
+    "Subcut =~ BFpct + ASAT + GFAT\n",
+    "Central ~~ Subcut\n",
+    af_trait, " ~ bc*Central + bs*Subcut\n",
+    "diff_c_minus_s := bc - bs"
+  )
+  f_m2a <- fit_model(m2a_str, cov7)
+  r_m2a <- f_m2a$fit$results
+  p_m2a <- r_m2a[r_m2a$op == "~" & r_m2a$lhs == af_trait, ]
+  d_m2a <- r_m2a[r_m2a$op == ":=" & r_m2a$lhs == "diff_c_minus_s", ]
+  rv_m2a <- r_m2a[r_m2a$op == "~~" & r_m2a$lhs == af_trait & r_m2a$rhs == af_trait, ]
+  r2_m2a <- 1 - rv_m2a$STD_All[1]
+  fcor_m2a <- r_m2a[r_m2a$op == "~~" & ((r_m2a$lhs == "Central" & r_m2a$rhs == "Subcut") | (r_m2a$lhs == "Subcut" & r_m2a$rhs == "Central")), ]
+
+  # M2a_eq: Constrained equality model (beta_central == beta_subcut) for 1-df nested Delta chi2
+  m2a_eq_str <- paste0(
+    "Central =~ BMI + WHR + VAT\n",
+    "Subcut =~ BFpct + ASAT + GFAT\n",
+    "Central ~~ Subcut\n",
+    af_trait, " ~ b_eq*Central + b_eq*Subcut"
+  )
+  f_m2a_eq <- fit_model(m2a_eq_str, cov7)
+  r_m2a_eq <- f_m2a_eq$fit$results
+
+  delta_chisq <- f_m2a_eq$fit$modelfit$chisq - f_m2a$fit$modelfit$chisq
+  delta_df    <- f_m2a_eq$fit$modelfit$df - f_m2a$fit$modelfit$df
+  p_chisq_diff <- pchisq(max(delta_chisq, 0), df = delta_df, lower.tail = FALSE)
+
+  # Wald test from standardized diff_c_minus_s := bc - bs
+  diff_std <- as.numeric(d_m2a$STD_Genotype[1])
+  diff_std_se <- as.numeric(d_m2a$STD_Genotype_SE[1])
+  diff_unstd <- as.numeric(d_m2a$Unstand_Est[1])
+  diff_unstd_se <- as.numeric(d_m2a$Unstand_SE[1])
+  z_wald <- diff_unstd / diff_unstd_se
+  p_wald <- 2 * pnorm(-abs(z_wald))
+  z_wald_std <- diff_std / diff_std_se
+  p_wald_std <- 2 * pnorm(-abs(z_wald_std))
+
+  write.csv(r_m1, file.path(RES, paste0("phase1_struct_7t_M1_", af_trait, ".csv")), row.names = FALSE)
+  write.csv(r_m2a, file.path(RES, paste0("phase1_struct_7t_M2a_", af_trait, ".csv")), row.names = FALSE)
+  write.csv(r_m2a_eq, file.path(RES, paste0("phase1_struct_7t_M2a_eq_", af_trait, ".csv")), row.names = FALSE)
+
+  list(
+    outcome = af_trait,
+    role = role_label,
+    M1 = list(
+      modelfit = f_m1$fit$modelfit,
+      beta_unstd = as.numeric(p_m1$Unstand_Est[1]),
+      se_unstd = as.numeric(p_m1$Unstand_SE[1]),
+      beta_std = as.numeric(p_m1$STD_Genotype[1]),
+      se_std = as.numeric(p_m1$STD_Genotype_SE[1]),
+      p = as.numeric(p_m1$p_value[1]),
+      R2 = as.numeric(r2_m1),
+      pct_h2_explained = as.numeric(100 * r2_m1)
+    ),
+    M2a = list(
+      modelfit = f_m2a$fit$modelfit,
+      factor_cor = as.numeric(fcor_m2a$STD_Genotype[1]),
+      factor_cor_se = as.numeric(fcor_m2a$STD_Genotype_SE[1]),
+      beta_central_unstd = as.numeric(p_m2a$Unstand_Est[p_m2a$rhs == "Central"]),
+      se_central_unstd = as.numeric(p_m2a$Unstand_SE[p_m2a$rhs == "Central"]),
+      beta_central_std = as.numeric(p_m2a$STD_Genotype[p_m2a$rhs == "Central"]),
+      se_central_std = as.numeric(p_m2a$STD_Genotype_SE[p_m2a$rhs == "Central"]),
+      p_central = as.numeric(p_m2a$p_value[p_m2a$rhs == "Central"]),
+      beta_subcut_unstd = as.numeric(p_m2a$Unstand_Est[p_m2a$rhs == "Subcut"]),
+      se_subcut_unstd = as.numeric(p_m2a$Unstand_SE[p_m2a$rhs == "Subcut"]),
+      beta_subcut_std = as.numeric(p_m2a$STD_Genotype[p_m2a$rhs == "Subcut"]),
+      se_subcut_std = as.numeric(p_m2a$STD_Genotype_SE[p_m2a$rhs == "Subcut"]),
+      p_subcut = as.numeric(p_m2a$p_value[p_m2a$rhs == "Subcut"]),
+      R2 = as.numeric(r2_m2a),
+      pct_h2_explained = as.numeric(100 * r2_m2a)
+    ),
+    M2a_equality_test = list(
+      chisq_free = as.numeric(f_m2a$fit$modelfit$chisq),
+      df_free = as.integer(f_m2a$fit$modelfit$df),
+      chisq_eq = as.numeric(f_m2a_eq$fit$modelfit$chisq),
+      df_eq = as.integer(f_m2a_eq$fit$modelfit$df),
+      delta_chisq = as.numeric(delta_chisq),
+      delta_df = as.integer(delta_df),
+      p_chisq_diff = as.numeric(p_chisq_diff),
+      diff_unstd = diff_unstd,
+      diff_unstd_se = diff_unstd_se,
+      z_wald_unstd = z_wald,
+      p_wald_unstd = p_wald,
+      diff_std = diff_std,
+      diff_std_se = diff_std_se,
+      diff_std_ci_lo = diff_std - 1.96 * diff_std_se,
+      diff_std_ci_hi = diff_std + 1.96 * diff_std_se,
+      z_wald_std = z_wald_std,
+      p_wald_std = p_wald_std
+    )
+  )
+}
+
+s7_yuan <- run_single_outcome_struct("AF_Yuan",    7L, "Discovery (EUR excl. UKB, includes FinnGen R12)")
+s7_ukb  <- run_single_outcome_struct("AF_UKB",     8L, "Primary Independent Replication (UKB EUR, 0% overlap with AF_Yuan)")
+s7_fg   <- run_single_outcome_struct("AF_FinnGen", 9L, "Non-independent Single-Biobank Sensitivity (FinnGen R13, overlaps FinnGen R12)")
+
+# Also save flat CSV summary of structural models across all 3 cohorts
 struct_rows <- list()
-for (nm in names(struct)) {
-  x <- struct[[nm]]; if (is.null(x)) next
-  cat("\n=====", nm, "=====\n"); cat(x$model, "\n"); print(x$modelfit)
-  print(x$paths[, intersect(c("lhs", "op", "rhs", "Unstand_Est", "Unstand_SE", "STD_Genotype", "STD_Genotype_SE", "STD_All", "p_value"), names(x$paths))])
-  print(x$r2)
-  neg <- x$resid[x$resid$Unstand_Est < 0, ]
-  cat("negative residual variances:", nrow(neg), "\n")
-  p <- x$paths
-  if (is.null(p) || nrow(p) == 0) { message(nm, ": no structural paths returned (model improper or failed)"); next }
-  for (i in seq_len(nrow(p))) {
-    rr <- x$r2[x$r2$outcome == p$lhs[i], ]
-    struct_rows[[length(struct_rows) + 1]] <- data.frame(model = nm, outcome = p$lhs[i], predictor = p$rhs[i],
-      beta_std = p$STD_Genotype[i], se = if ("STD_Genotype_SE" %in% names(p)) p$STD_Genotype_SE[i] else p$Unstand_SE[i],
-      p = p$p_value[i], R2_outcome = if (nrow(rr)) rr$R2 else NA, pct_AF_h2_explained = if (nrow(rr)) 100 * rr$R2 else NA,
-      negative_resid_var = nrow(neg) > 0)
-  }
+for (obj in list(s7_yuan, s7_ukb, s7_fg)) {
+  struct_rows[[length(struct_rows) + 1]] <- data.frame(
+    model = "M1_one_factor", outcome = obj$outcome, role = obj$role, predictor = "Adiposity",
+    beta_unstd = obj$M1$beta_unstd, se_unstd = obj$M1$se_unstd,
+    beta_std = obj$M1$beta_std, se_std = obj$M1$se_std, p = obj$M1$p,
+    R2_outcome = obj$M1$R2, pct_AF_h2_explained = obj$M1$pct_h2_explained
+  )
+  struct_rows[[length(struct_rows) + 1]] <- data.frame(
+    model = "M2a_central_vs_subcut", outcome = obj$outcome, role = obj$role, predictor = "Central",
+    beta_unstd = obj$M2a$beta_central_unstd, se_unstd = obj$M2a$se_central_unstd,
+    beta_std = obj$M2a$beta_central_std, se_std = obj$M2a$se_central_std, p = obj$M2a$p_central,
+    R2_outcome = obj$M2a$R2, pct_AF_h2_explained = obj$M2a$pct_h2_explained
+  )
+  struct_rows[[length(struct_rows) + 1]] <- data.frame(
+    model = "M2a_central_vs_subcut", outcome = obj$outcome, role = obj$role, predictor = "Subcut",
+    beta_unstd = obj$M2a$beta_subcut_unstd, se_unstd = obj$M2a$se_subcut_unstd,
+    beta_std = obj$M2a$beta_subcut_std, se_std = obj$M2a$se_subcut_std, p = obj$M2a$p_subcut,
+    R2_outcome = obj$M2a$R2, pct_AF_h2_explained = obj$M2a$pct_h2_explained
+  )
 }
 struct_tab <- do.call(rbind, struct_rows)
-write.csv(struct_tab, file.path(RES, "phase1_structural_preview.csv"), row.names = FALSE)
-print(struct_tab)
+write.csv(struct_tab, file.path(RES, "phase1_structural_summary_9traits.csv"), row.names = FALSE)
+cat("\n=== STRUCTURAL MODELS (7-trait per-outcome) ===\n")
+print(struct_tab[, c("model", "outcome", "predictor", "beta_std", "se_std", "p", "pct_AF_h2_explained")])
 
-# ---- 5. metrics json --------------------------------------------------------------------
+cat("\n=== M2a FORMAL EQUALITY TESTS (beta_central == beta_subcutaneous) ===\n")
+for (obj in list(s7_yuan, s7_ukb, s7_fg)) {
+  eq <- obj$M2a_equality_test
+  cat(sprintf("%s: Delta_chisq=%.4f (df=%d, P=%.4g) | Wald diff_std=%.4f (SE=%.4f, 95%% CI %.4f to %.4f, Z=%.3f, P=%.4g)\n",
+              obj$outcome, eq$delta_chisq, eq$delta_df, eq$p_chisq_diff,
+              eq$diff_std, eq$diff_std_se, eq$diff_std_ci_lo, eq$diff_std_ci_hi, eq$z_wald_std, eq$p_wald_std))
+}
+
+# ---- 6. metrics json --------------------------------------------------------------------
 metrics <- list(
   settings = list(GenomicSEM = as.character(packageVersion("GenomicSEM")),
                   sample_prev = setNames(as.list(sample.prev), traits),
                   population_prev = setNames(as.list(population.prev), traits),
-                  AF_N_definition = "N_eff = 4/(1/N_cases + 1/N_controls); Yuan per-SNP total N scaled by N_eff/1,432,392; FinnGen constant N_eff",
+                  AF_N_definition = "N_eff = 4/(1/N_cases + 1/N_controls); Yuan (192,851/1,239,541) & UKB (36,075/371,874) per-SNP N scaled by N_eff/N_total; FinnGen constant N_eff",
                   ld_reference = LDREF, info_filter = 0.9, maf_filter = 0.01),
   h2 = h2_tab,
   rg_pairs = rg_long,
@@ -252,12 +362,17 @@ metrics <- list(
   rg6_eigenvalues = ev,
   cfa_comparison = cmp,
   cfa_loadings = lapply(fs, function(x) if (is.null(x)) NULL else x$loadings),
-  structural_preview = struct_tab
+  structural_per_outcome = list(
+    AF_Yuan = s7_yuan,
+    AF_UKB = s7_ukb,
+    AF_FinnGen = s7_fg
+  )
 )
 write_json(metrics, file.path(RES, "phase1_ldsc_metrics.json"), pretty = TRUE, auto_unbox = TRUE, digits = 8, na = "null")
-cat("PHASE1B_DONE\n")
+cat(sprintf("PHASE1B_9TRAITS_DONE in %.1fs\n", (proc.time() - t0)[3]))
 
-stopifnot(exists("LDSC_out"), nrow(LDSC_out$S) == 8L, ncol(LDSC_out$S) == 8L)
+stopifnot(exists("LDSCoutput"), nrow(LDSCoutput$S) == 9L, ncol(LDSCoutput$S) == 9L)
+stopifnot(s7_yuan$M2a_equality_test$delta_df == 1L, s7_ukb$M2a_equality_test$delta_df == 1L)
 
 # --- Pipeline integrity & warning capture ---
 w_list <- warnings()

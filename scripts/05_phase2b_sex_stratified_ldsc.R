@@ -197,7 +197,7 @@ cat("\nFemale M1 (EXPLORATORY):\n"); print(sem_m1_F$regressions); print(sem_m1_F
 cat("\nFemale M2a (EXPLORATORY):\n"); print(sem_m2a_F$regressions); print(sem_m2a_F$modelfit)
 cat("STEP24_COMPLETE\n")
 
-stopifnot(exists("sex_ldsc_dt"), nrow(sex_ldsc_dt) == 14L)
+stopifnot(exists("tab_all"), nrow(tab_all) == 14L)
 
 # --- Pipeline integrity & warning capture ---
 w_list <- warnings()

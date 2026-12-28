@@ -1,4 +1,4 @@
-locus_set,n_leads,n_in_finngen,n_same_sign,pct_same_sign,n_rep_p05,pct_rep_p05,n_rep_bonf,pct_rep_bonf
-AF_Yuan_leads,427,425,424,99.76,378,88.94,199,46.82
-Intrinsic_AF_leads,266,265,265,100,250,94.34,161,60.75
-Adiposity_Factor_leads,605,597,453,75.88,135,22.61,11,1.84
+cohort,locus_set,n_leads,n_matched,n_same_sign,pct_same_sign,sign_binom_p,n_rep_p05,pct_rep_p05,n_rep_bonf,pct_rep_bonf,pearson_r_beta
+FinnGen_R13_non_independent_sensitivity,AF_Yuan_leads,427,425,424,99.76,9.83312222794171e-126,378,88.94,199,46.82,0.9568
+FinnGen_R13_non_independent_sensitivity,Adiposity_independent_AF_leads,266,265,265,100,3.37350334183382e-80,250,94.34,161,60.75,0.9633
+FinnGen_R13_non_independent_sensitivity,Adiposity_Factor_leads,605,597,453,75.88,3.73561311166951e-38,135,22.61,11,1.84,0.537

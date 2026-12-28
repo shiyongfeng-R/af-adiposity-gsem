@@ -1,52 +1,36 @@
-# Depot-Specific Genomic Decomposition of Adiposity and Atrial Fibrillation
+# Genomic Decomposition of Adiposity-Related and Adiposity-Independent Genetic Architecture in Atrial Fibrillation
 
-Analysis and figure-generation code accompanying the manuscript:
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Depot-specific genomic decomposition separates central adiposity from intrinsic left atrial appendage genetics in atrial fibrillation**  
-> Zhao Z, Liu M, Song Y, Zheng X, Shi Y*  
-> *Department of Cardiology & Department of Ultrasound, The Second Hospital of Jilin University, Changchun, China*
+Reproducible analysis scripts, figure-generation code, and aggregate summary tables accompanying:
 
-## Overview
+> **Genomic decomposition of adiposity-related and adiposity-independent genetic architecture in atrial fibrillation**  
+> Zhuo Zhao, Meijia Liu, Yihang Song, Xin Zheng, Yongfeng Shi*  
+> Department of Cardiology & Department of Ultrasound, The Second Hospital of Jilin University, Changchun, China.  
+> *Correspondence: Yongfeng Shi, MD, PhD (shiyf@jlu.edu.cn; ORCID: 0000-0002-0963-4443)
 
-This repository provides the reproducible R and Python pipeline integrating six European anthropometric and MRI-quantified regional adipose depot GWAS with two non-overlapping European atrial fibrillation (AF) cohorts (Primary AF: Yuan et al. 2025, EUR excluding UK Biobank, `GCST90624413`; Replication AF: FinnGen Release 13 `I9_AF`) and two human left atrial appendage (LAA) cis-eQTL cohorts (CTSN EUR and Harbin EAS; Leblanc et al. 2024).
+## Version 2.0 (Major Revision) Highlights
+- **0%-Sample-Overlap Primary Independent Replication**: Discovery AF uses Yuan et al. (2025) European AF excluding UK Biobank (`GCST90624413`, 192,851 cases / 1,239,541 controls); primary independent replication uses UK Biobank EUR AF (`GCST90624414`, 36,075 cases / 371,874 controls, strictly 0% sample overlap). FinnGen Release 13 (`I9_AF`, 67,783 cases / 241,269 controls) is retained strictly as a non-independent single-biobank sensitivity analysis (noting FinnGen R12 overlap in `GCST90624413`).
+- **Formal Depot-Equality Testing & BMI-Adjusted MRI Sensitivity**: Formal 1-df nested $\chi^2$ and Wald path-equality tests in M2a (`P_Wald = 0.155` discovery; `0.656` UKB) and Agrawal et al. (2022) BMI+height-adjusted MRI fat-depot sensitivity (`VATadj`, `ASATadj`, `GFATadj`; joint $R^2 = 0.48\%$ discovery / $0.76\%$ UKB) establish that shared AF–adiposity genetic liability reflects common overall adiposity ($6.87\%$ discovery / $6.55\%$ UKB) rather than BMI-independent fat-depot partitioning.
+- **427-Locus Statistical Decomposition Strata & $Q_{\mathrm{SNP}}$ Heterogeneity**: Transparent 5-stratum classification separating 3 substantial (>50%: *FTO*, *GNPDA2*, *TMEM18*) from 10 partial (20–50%) adiposity-associated AF loci, with full $Q_{\mathrm{SNP}}$ heterogeneity and 0%-overlap UKB replication.
+- **Strict $\ge 20$-SNP Human LAA cis-eQTL Colocalisation & Raw AF Benchmark**: Uniform $\ge 20$ overlapping SNPs across CTSN EUR ($n = 62$: 46 strong hits / 45 unique genes vs 51 hits / 49 genes in raw AF; 43 shared, 2 newly unmasked [*FAM13B*, *HIVEP3*], 6 attenuated) and Harbin EAS ($n = 65$: 31 strong hits / 30 unique genes; 6 cross-ancestry LAA eQTL replicated genes with 100% directional concordance).
 
 ## Repository Structure
+- `scripts/`: Complete R and Python pipeline scripts (`00` through `07`), verified in fresh `Rscript --vanilla` sessions.
+  - `00_harmonize_phase1b.py`, `00b_sentinel_check.py`, `00c_harmonize_major_revision.py`: GRCh38 HapMap3 harmonisation and sentinel polarity QC.
+  - `01_phase1_ldsc_cfa.R`: 9-trait multivariate LDSC, CFA (M1, M2a), structural Genomic SEM, and formal M2a path-equality tests.
+  - `01b_phase1_adjbmi_sensitivity.R`: Agrawal 2022 `VATadj`/`ASATadj`/`GFATadj` 5-trait LDSC and multivariable Genomic SEM.
+  - `02_phase2_gwas_by_subtraction.R`: Genome-wide GWAS-by-subtraction across 1,127,630 HapMap3 SNPs with 500-SNP `userGWAS()` verification.
+  - `03_phase2_variant_mediation_replication.R`: 427-locus statistical decomposition, $Q_{\mathrm{SNP}}$ heterogeneity, UKB EUR 0%-overlap replication, and FinnGen R13 sensitivity.
+  - `04_phase2_laa_coloc.R`: Strict $\ge 20$-SNP Bayesian cis-eQTL colocalisation (CTSN EUR & Harbin EAS) and raw AF incremental benchmark.
+  - `05a_harmonize_sex_strat.py`, `05_phase2b_sex_stratified_ldsc.R`: Exploratory sex-stratified UKB LDSC & Genomic SEM.
+  - `06_phase2b_pathway_druggability.py`, `06b_build_master_metrics.py`: g:Profiler enrichment, Open Targets v4 druggability, and single locked `master_metrics.json` builder (18/18 consistency checks PASS).
+  - `07_phase3_figures.R`: Pure R (`ggplot2` + `patchwork` + `ggrepel`) generation of Main Figures 1–5.
+- `results/`: Aggregate summary statistics and locked verification JSON/CSV/TSV tables (zero individual-level data).
+- `figures/`: High-resolution 300-dpi PNG renderings of Main Figures 1–5.
 
-```
-scripts/
-  00_harmonize_phase1b.py                   # Harmonise 8 primary EUR GWAS to GRCh38 HapMap3 SNPs
-  00b_sentinel_check.py                     # Verify effect-allele orientation on canonical sentinels
-  01_phase1_ldsc_cfa.R                      # Multivariable LDSC, CFA (M1/M2a), and structural SEM
-  02_phase2_gwas_by_subtraction.R           # Genome-wide GWAS-by-subtraction + 500-SNP userGWAS check
-  03_phase2_variant_mediation_replication.R # 427-locus mediation decomposition & FinnGen R13 replication
-  04_phase2_laa_coloc.R                     # CTSN (EUR) & Harbin (EAS) LAA cis-eQTL coloc.abf (±500/±100 kb)
-  05a_harmonize_sex_strat.py                # Harmonise 14 UKB sex-stratified GWAS
-  05_phase2b_sex_stratified_ldsc.R          # Exploratory sex-stratified LDSC & Genomic SEM
-  06_phase2b_pathway_druggability.py        # g:Profiler GO enrichment & Open Targets v4 GraphQL druggability
-  06b_build_master_metrics.py               # Build locked master_metrics.json with 16 consistency assertions
-  07_phase3_figures.R                       # Publication-grade R figures (Figs. 1–5)
-results/
-  master_metrics.json                       # Single-source locked summary metrics
-  reference_verification.json               # Bibliographic verification log
-  *.csv                                     # Aggregate summary tables (no individual-level data)
-figures/
-  Fig1–Fig5 (.png)                          # Rendered main figures
-```
+## Data Privacy
+This repository contains **only** reproducible scripts and aggregate summary-level tables derived from publicly available GWAS and cis-eQTL summary statistics. Zero individual-level participant data are included.
 
-## Software Requirements
-
-- **R (>= 4.3)**: `GenomicSEM`, `data.table`, `coloc`, `ggplot2`, `patchwork`, `ggrepel`, `scales`, `RColorBrewer`, `jsonlite`
-- **Python (>= 3.10)**: `pandas`, `numpy`
-- **PLINK v1.9**: LD clumping against 1000 Genomes Phase 3 EUR reference
-
-## Reproduction Order
-
-1. Download public GWAS summary statistics listed in the manuscript Data Availability section into `raw/`.
-2. Run `scripts/00_harmonize_phase1b.py` and `scripts/00b_sentinel_check.py`.
-3. Run `scripts/01_phase1_ldsc_cfa.R` through `scripts/04_phase2_laa_coloc.R`.
-4. Run `scripts/05a_harmonize_sex_strat.py`, `scripts/05_phase2b_sex_stratified_ldsc.R`, and `scripts/06_phase2b_pathway_druggability.py`.
-5. Run `scripts/06b_build_master_metrics.py` and `scripts/07_phase3_figures.R`.
-
-## Data Privacy & Licence
-
-No individual-level data or raw GWAS files are included in this repository. All code is released under the MIT Licence (see `LICENSE`).
+## License
+Released under the [MIT License](LICENSE).

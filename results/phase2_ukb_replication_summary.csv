@@ -1,0 +1,4 @@
+cohort,locus_set,n_leads,n_matched,n_same_sign,pct_same_sign,sign_binom_p,n_rep_p05,pct_rep_p05,n_rep_bonf,pct_rep_bonf,pearson_r_beta
+UKB_EUR_GCST90624414_0pct_overlap,AF_Yuan_leads,427,425,415,97.65,1.12620644872959e-108,322,75.76,138,32.47,0.9488
+UKB_EUR_GCST90624414_0pct_overlap,Adiposity_independent_AF_leads,266,266,263,98.87,5.29146143778652e-74,226,84.96,126,47.37,0.9591
+UKB_EUR_GCST90624414_0pct_overlap,Adiposity_Factor_leads,605,601,418,69.55,3.98974398920842e-22,87,14.48,7,1.16,0.4044

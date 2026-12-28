@@ -1,0 +1,184 @@
+{
+  "min_snps_enforced": 20,
+  "summary_table": [
+    {
+      "cohort": "CTSN_EUR",
+      "trait": "AF_Yuan",
+      "n_tested": 3971,
+      "n_pph4_ge80": 51,
+      "n_pph4_50_80": 53,
+      "n_genes_ge80": 49,
+      "n_pc_genes_ge80": 33,
+      "min_n_snps": 21
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "trait": "Adiposity_AF",
+      "n_tested": 584,
+      "n_pph4_ge80": 0,
+      "n_pph4_50_80": 6,
+      "n_genes_ge80": 0,
+      "n_pc_genes_ge80": 0,
+      "min_n_snps": 23
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "trait": "Adiposity_independent_AF",
+      "n_tested": 3697,
+      "n_pph4_ge80": 46,
+      "n_pph4_50_80": 45,
+      "n_genes_ge80": 45,
+      "n_pc_genes_ge80": 29,
+      "min_n_snps": 21
+    },
+    {
+      "cohort": "Harbin_EAS",
+      "trait": "AF_Yuan",
+      "n_tested": 2946,
+      "n_pph4_ge80": 35,
+      "n_pph4_50_80": 57,
+      "n_genes_ge80": 33,
+      "n_pc_genes_ge80": 17,
+      "min_n_snps": 20
+    },
+    {
+      "cohort": "Harbin_EAS",
+      "trait": "Adiposity_AF",
+      "n_tested": 425,
+      "n_pph4_ge80": 4,
+      "n_pph4_50_80": 6,
+      "n_genes_ge80": 4,
+      "n_pc_genes_ge80": 3,
+      "min_n_snps": 24
+    },
+    {
+      "cohort": "Harbin_EAS",
+      "trait": "Adiposity_independent_AF",
+      "n_tested": 2731,
+      "n_pph4_ge80": 31,
+      "n_pph4_50_80": 55,
+      "n_genes_ge80": 30,
+      "n_pc_genes_ge80": 17,
+      "min_n_snps": 20
+    }
+  ],
+  "ctsn_benchmark_counts": {
+    "Attenuated_after_adiposity_subtraction": 6,
+    "Newly_unmasked_in_Adiposity_independent_AF": 2,
+    "Shared_both_strong": 43
+  },
+  "ctsn_newly_unmasked": [
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000031003",
+      "gene_name": "FAM13B",
+      "gene_type": "protein_coding",
+      "status": "Newly_unmasked_in_Adiposity_independent_AF",
+      "raw_max_PPH4": 0.168928,
+      "raw_n_snps": 105,
+      "raw_lead": "rs9327807",
+      "sub_max_PPH4": 0.998447,
+      "sub_n_snps": 105,
+      "sub_lead": "rs9327807"
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000127124",
+      "gene_name": "HIVEP3",
+      "gene_type": "protein_coding",
+      "status": "Newly_unmasked_in_Adiposity_independent_AF",
+      "raw_max_PPH4": 0.3186,
+      "raw_n_snps": 146,
+      "raw_lead": "rs6678816",
+      "sub_max_PPH4": 0.840157,
+      "sub_n_snps": 146,
+      "sub_lead": "rs12035913"
+    }
+  ],
+  "ctsn_attenuated": [
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000114054",
+      "gene_name": "PCCB",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.987492,
+      "raw_n_snps": 81,
+      "raw_lead": "rs1279831",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000185651",
+      "gene_name": "UBE2L3",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.945369,
+      "raw_n_snps": 96,
+      "raw_lead": "rs2266959",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000233954",
+      "gene_name": "UQCRHL",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.912965,
+      "raw_n_snps": 148,
+      "raw_lead": "rs848200",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000126218",
+      "gene_name": "F10",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.903814,
+      "raw_n_snps": 161,
+      "raw_lead": "rs9549695",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000161180",
+      "gene_name": "CCDC116",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.82976,
+      "raw_n_snps": 96,
+      "raw_lead": "rs2266959",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000231925",
+      "gene_name": "TAPBP",
+      "gene_type": "protein_coding",
+      "status": "Attenuated_after_adiposity_subtraction",
+      "raw_max_PPH4": 0.817037,
+      "raw_n_snps": 100,
+      "raw_lead": "rs7742369",
+      "sub_max_PPH4": 0.79785,
+      "sub_n_snps": 100,
+      "sub_lead": "rs7742369"
+    }
+  ],
+  "harbin_benchmark_counts": {
+    "Attenuated_after_adiposity_subtraction": 5,
+    "Newly_unmasked_in_Adiposity_independent_AF": 2,
+    "Shared_both_strong": 28
+  },
+  "cross_ancestry_laa_eqtl_replicated_genes": ["GNB4", "LINC01629", "MYOZ1", "RP11-7F17.1", "SPATS2L", "SPON1"]
+}
