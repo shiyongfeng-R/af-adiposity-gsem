@@ -9,7 +9,7 @@ Reproducible analysis scripts, figure-generation code, and aggregate summary tab
 > Department of Cardiology & Department of Ultrasound, The Second Hospital of Jilin University, Changchun, China.  
 > *Correspondence: Yongfeng Shi, MD, PhD (shiyf@jlu.edu.cn; ORCID: 0000-0002-0963-4443)
 
-## Version 2.0 (Major Revision) Highlights
+## Key Study Highlights
 - **0%-Sample-Overlap Primary Independent Replication**: Discovery AF uses Yuan et al. (2025) European AF excluding UK Biobank (`GCST90624413`, 192,851 cases / 1,239,541 controls); primary independent replication uses UK Biobank EUR AF (`GCST90624414`, 36,075 cases / 371,874 controls, strictly 0% sample overlap). FinnGen Release 13 (`I9_AF`, 67,783 cases / 241,269 controls) is retained strictly as a non-independent single-biobank sensitivity analysis (noting FinnGen R12 overlap in `GCST90624413`).
 - **Formal Depot-Equality Testing & BMI-Adjusted MRI Sensitivity**: Formal 1-df nested $\chi^2$ and Wald path-equality tests in M2a (`P_Wald = 0.155` discovery; `0.656` UKB) and Agrawal et al. (2022) BMI+height-adjusted MRI fat-depot sensitivity (`VATadj`, `ASATadj`, `GFATadj`; joint $R^2 = 0.48\%$ discovery / $0.76\%$ UKB) establish that shared AF–adiposity genetic liability reflects common overall adiposity ($6.87\%$ discovery / $6.55\%$ UKB) rather than BMI-independent fat-depot partitioning.
 - **427-Locus Statistical Decomposition Strata & $Q_{\mathrm{SNP}}$ Heterogeneity**: Transparent 5-stratum classification separating 3 substantial (>50%: *FTO*, *GNPDA2*, *TMEM18*) from 10 partial (20–50%) adiposity-associated AF loci, with full $Q_{\mathrm{SNP}}$ heterogeneity and 0%-overlap UKB replication.

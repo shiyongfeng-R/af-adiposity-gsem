@@ -171,7 +171,7 @@ cfa_m2a <- fread(file.path(RES, "phase1_cfa_results_M2a_central_vs_subcut.csv"))
 reg_m12 <- struct9[, .(
   model = fifelse(model == "M1_one_factor",
                   "M1: Common adiposity (R² = 6.87% disc. / 6.55% UKB)",
-                  "M2a: Unadjusted depots (r = 0.926; P_Wald = 0.155 / 0.656)"),
+                  "M2a: Unadjusted depots (r = 0.926; Wald P = 0.155 / 0.656)"),
   predictor = fifelse(predictor == "Adiposity", "Common adiposity",
                fifelse(predictor == "Central", "Central / visceral", "Subcutaneous / peripheral")),
   outcome = outcome,
@@ -204,7 +204,7 @@ reg_adj <- rbind(
 reg_df <- rbind(reg_m12, reg_adj)
 reg_df[, model := factor(model, levels = c(
   "M1: Common adiposity (R² = 6.87% disc. / 6.55% UKB)",
-  "M2a: Unadjusted depots (r = 0.926; P_Wald = 0.155 / 0.656)",
+  "M2a: Unadjusted depots (r = 0.926; Wald P = 0.155 / 0.656)",
   "Agrawal 2022 BMI+height-adjusted MRI (R² = 0.48% / 0.76%)"
 ))]
 reg_df[, outcome_lbl := factor(
@@ -593,7 +593,7 @@ p4b <- ggplot(lolli, aes(x = pct, y = locus_lbl, colour = rep_lbl)) +
   scale_x_continuous(limits = c(0, 82), breaks = seq(0, 80, 20), labels = function(x) paste0(x, "%")) +
   labs(
     title = "Adiposity-associated component across 13 leads + PPARG*",
-    subtitle = "3 substantial (>50%), 10 partial (20-50%); † = Q_SNP < 5e-8 heterogeneity",
+    subtitle = expression("3 substantial (>50%), 10 partial (20–50%); † = " * italic(Q)[SNP] * " < 5×10"^{-8} * " heterogeneity"),
     x = "Adiposity-associated component (%)",
     y = NULL
   ) +
