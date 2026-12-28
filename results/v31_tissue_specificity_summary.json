@@ -1,0 +1,227 @@
+{
+  "n_matched_loci_input": 44,
+  "n_ld_independent_loci": 43,
+  "n_unified_paired_gene_tissue_tuples": 5458,
+  "contrast_PP_H4_080": {
+    "threshold": 0.8,
+    "n_ld_independent_loci": 43,
+    "n_resamples": 10000,
+    "per_stream": {
+      "Raw_AF": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 17,
+        "n_loci_metabolic_neural_hit": 10,
+        "cardiac_locus_rate": 0.395349,
+        "metabolic_neural_locus_rate": 0.232558,
+        "cardiac_share_of_domain_hits": 0.62963,
+        "n_gene_tissue_cardiac_hits": 26,
+        "n_gene_tissue_metab_hits": 15
+      },
+      "Common_Adiposity": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 12,
+        "n_loci_metabolic_neural_hit": 8,
+        "cardiac_locus_rate": 0.27907,
+        "metabolic_neural_locus_rate": 0.186047,
+        "cardiac_share_of_domain_hits": 0.6,
+        "n_gene_tissue_cardiac_hits": 20,
+        "n_gene_tissue_metab_hits": 18
+      },
+      "Residual_AF": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 14,
+        "n_loci_metabolic_neural_hit": 8,
+        "cardiac_locus_rate": 0.325581,
+        "metabolic_neural_locus_rate": 0.186047,
+        "cardiac_share_of_domain_hits": 0.636364,
+        "n_gene_tissue_cardiac_hits": 24,
+        "n_gene_tissue_metab_hits": 12
+      }
+    },
+    "residual_vs_adiposity": {
+      "locus_DiD_obs": 0.046512,
+      "locus_DiD_boot_ci95": [-0.162791, 0.255814],
+      "locus_DiD_perm_p_twosided": 0.822518,
+      "locus_DiD_perm_p_onesided": 0.40376,
+      "locus_cardiac_share_diff_obs": 0.036364,
+      "locus_cardiac_share_diff_boot_ci95": [-0.1875, 0.241668],
+      "gene_tissue_cardiac_share_res": 0.666667,
+      "gene_tissue_cardiac_share_adip": 0.526316,
+      "gene_tissue_cardiac_share_diff_obs": 0.140351,
+      "gene_tissue_cardiac_share_diff_boot_ci95": [-0.120166, 0.335484]
+    },
+    "residual_vs_raw": {
+      "locus_DiD_obs": -0.023256,
+      "locus_DiD_boot_ci95": [-0.116279, 0.069767],
+      "locus_DiD_perm_p_twosided": 1
+    }
+  },
+  "contrast_PP_H4_050": {
+    "threshold": 0.5,
+    "n_ld_independent_loci": 43,
+    "n_resamples": 10000,
+    "per_stream": {
+      "Raw_AF": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 20,
+        "n_loci_metabolic_neural_hit": 20,
+        "cardiac_locus_rate": 0.465116,
+        "metabolic_neural_locus_rate": 0.465116,
+        "cardiac_share_of_domain_hits": 0.5,
+        "n_gene_tissue_cardiac_hits": 41,
+        "n_gene_tissue_metab_hits": 38
+      },
+      "Common_Adiposity": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 14,
+        "n_loci_metabolic_neural_hit": 16,
+        "cardiac_locus_rate": 0.325581,
+        "metabolic_neural_locus_rate": 0.372093,
+        "cardiac_share_of_domain_hits": 0.466667,
+        "n_gene_tissue_cardiac_hits": 34,
+        "n_gene_tissue_metab_hits": 48
+      },
+      "Residual_AF": {
+        "n_ld_loci_tested": 43,
+        "n_loci_cardiac_hit": 16,
+        "n_loci_metabolic_neural_hit": 13,
+        "cardiac_locus_rate": 0.372093,
+        "metabolic_neural_locus_rate": 0.302326,
+        "cardiac_share_of_domain_hits": 0.551724,
+        "n_gene_tissue_cardiac_hits": 34,
+        "n_gene_tissue_metab_hits": 24
+      }
+    },
+    "residual_vs_adiposity": {
+      "locus_DiD_obs": 0.116279,
+      "locus_DiD_boot_ci95": [-0.046512, 0.27907],
+      "locus_DiD_perm_p_twosided": 0.29627,
+      "locus_DiD_perm_p_onesided": 0.147685,
+      "locus_cardiac_share_diff_obs": 0.085057,
+      "locus_cardiac_share_diff_boot_ci95": [-0.042528, 0.230773],
+      "gene_tissue_cardiac_share_res": 0.586207,
+      "gene_tissue_cardiac_share_adip": 0.414634,
+      "gene_tissue_cardiac_share_diff_obs": 0.171573,
+      "gene_tissue_cardiac_share_diff_boot_ci95": [0.032891, 0.304683]
+    },
+    "residual_vs_raw": {
+      "locus_DiD_obs": 0.069767,
+      "locus_DiD_boot_ci95": [0, 0.162791],
+      "locus_DiD_perm_p_twosided": 0.247275
+    }
+  },
+  "per_tissue_unified": [
+    {
+      "tissue": "Heart_Atrial_Appendage",
+      "domain": "Cardiac",
+      "tissue_n": 372,
+      "n_pairs_tested": 775,
+      "n_ld_loci_tested": 43,
+      "raw_hits_080": 12,
+      "raw_loci_080": 8,
+      "adip_hits_080": 10,
+      "adip_loci_080": 9,
+      "res_hits_080": 11,
+      "res_loci_080": 7,
+      "raw_hits_050": 17,
+      "adip_hits_050": 19,
+      "res_hits_050": 15
+    },
+    {
+      "tissue": "Heart_Left_Ventricle",
+      "domain": "Cardiac",
+      "tissue_n": 382,
+      "n_pairs_tested": 800,
+      "n_ld_loci_tested": 42,
+      "raw_hits_080": 14,
+      "raw_loci_080": 12,
+      "adip_hits_080": 10,
+      "adip_loci_080": 8,
+      "res_hits_080": 13,
+      "res_loci_080": 11,
+      "raw_hits_050": 24,
+      "adip_hits_050": 15,
+      "res_hits_050": 19
+    },
+    {
+      "tissue": "Adipose_Subcutaneous",
+      "domain": "Metabolic_Neural",
+      "tissue_n": 581,
+      "n_pairs_tested": 798,
+      "n_ld_loci_tested": 43,
+      "raw_hits_080": 5,
+      "raw_loci_080": 5,
+      "adip_hits_080": 8,
+      "adip_loci_080": 5,
+      "res_hits_080": 4,
+      "res_loci_080": 4,
+      "raw_hits_050": 12,
+      "adip_hits_050": 16,
+      "res_hits_050": 7
+    },
+    {
+      "tissue": "Adipose_Visceral_Omentum",
+      "domain": "Metabolic_Neural",
+      "tissue_n": 469,
+      "n_pairs_tested": 807,
+      "n_ld_loci_tested": 43,
+      "raw_hits_080": 7,
+      "raw_loci_080": 7,
+      "adip_hits_080": 7,
+      "adip_loci_080": 4,
+      "res_hits_080": 5,
+      "res_loci_080": 5,
+      "raw_hits_050": 15,
+      "adip_hits_050": 18,
+      "res_hits_050": 9
+    },
+    {
+      "tissue": "Brain_Hypothalamus",
+      "domain": "Metabolic_Neural",
+      "tissue_n": 170,
+      "n_pairs_tested": 776,
+      "n_ld_loci_tested": 43,
+      "raw_hits_080": 3,
+      "raw_loci_080": 2,
+      "adip_hits_080": 3,
+      "adip_loci_080": 2,
+      "res_hits_080": 3,
+      "res_loci_080": 2,
+      "raw_hits_050": 11,
+      "adip_hits_050": 14,
+      "res_hits_050": 8
+    },
+    {
+      "tissue": "Artery_Aorta",
+      "domain": "Other_Somatic",
+      "tissue_n": 387,
+      "n_pairs_tested": 752,
+      "n_ld_loci_tested": 43,
+      "raw_hits_080": 8,
+      "raw_loci_080": 7,
+      "adip_hits_080": 6,
+      "adip_loci_080": 5,
+      "res_hits_080": 6,
+      "res_loci_080": 6,
+      "raw_hits_050": 12,
+      "adip_hits_050": 17,
+      "res_hits_050": 9
+    },
+    {
+      "tissue": "Muscle_Skeletal",
+      "domain": "Other_Somatic",
+      "tissue_n": 702,
+      "n_pairs_tested": 750,
+      "n_ld_loci_tested": 42,
+      "raw_hits_080": 7,
+      "raw_loci_080": 6,
+      "adip_hits_080": 9,
+      "adip_loci_080": 6,
+      "res_hits_080": 6,
+      "res_loci_080": 6,
+      "raw_hits_050": 13,
+      "adip_hits_050": 14,
+      "res_hits_050": 10
+    }
+  ]
+}

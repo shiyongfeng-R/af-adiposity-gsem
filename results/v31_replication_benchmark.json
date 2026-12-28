@@ -1,0 +1,63 @@
+{
+  "note": "Discovery and UKB decompositions share the same 6 adiposity GWAS; indirect-effect concordance (13/13, r~1) is expected by construction and is not independent evidence.",
+  "discovery_425_loci": {
+    "raw_AF": {
+      "label": "425_discovery_AF_loci_Raw_AF",
+      "n_testable": 425,
+      "n_same_sign": 415,
+      "pct_same_sign": 97.647059,
+      "binom_p": 5.631032e-109,
+      "n_nominal_same_sign": 322,
+      "pct_nominal": 75.764706,
+      "n_bonf_same_sign": 138,
+      "pct_bonf": 32.470588,
+      "bonf_alpha": 0.000118,
+      "pearson_r": 0.944938,
+      "spearman_rho": 0.919097
+    },
+    "residual_AF": {
+      "label": "425_discovery_AF_loci_Residual_AF",
+      "n_testable": 425,
+      "n_same_sign": 404,
+      "pct_same_sign": 95.058824,
+      "binom_p": 2.264677e-93,
+      "n_nominal_same_sign": 306,
+      "pct_nominal": 72,
+      "n_bonf_same_sign": 130,
+      "pct_bonf": 30.588235,
+      "bonf_alpha": 0.000118,
+      "pearson_r": 0.944457,
+      "spearman_rho": 0.927873
+    }
+  },
+  "residual_266_leads": {
+    "raw_AF": {
+      "label": "266_residual_AF_leads_Raw_AF",
+      "n_testable": 266,
+      "n_same_sign": 263,
+      "pct_same_sign": 98.87218,
+      "binom_p": 2.645731e-74,
+      "n_nominal_same_sign": 226,
+      "pct_nominal": 84.962406,
+      "n_bonf_same_sign": 126,
+      "pct_bonf": 47.368421,
+      "bonf_alpha": 0.000188,
+      "pearson_r": 0.957182,
+      "spearman_rho": 0.934484
+    },
+    "residual_AF": {
+      "label": "266_residual_AF_leads_Residual_AF",
+      "n_testable": 266,
+      "n_same_sign": 262,
+      "pct_same_sign": 98.496241,
+      "binom_p": 1.746333e-72,
+      "n_nominal_same_sign": 224,
+      "pct_nominal": 84.210526,
+      "n_bonf_same_sign": 131,
+      "pct_bonf": 49.24812,
+      "bonf_alpha": 0.000188,
+      "pearson_r": 0.958176,
+      "spearman_rho": 0.936228
+    }
+  }
+}

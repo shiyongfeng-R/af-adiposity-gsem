@@ -443,12 +443,22 @@ p3b <- ggplot(rep_df, aes(x = beta_direct, y = ukb_beta_aligned, colour = rep_ti
     box.padding = 0.55, point.padding = 0.35, nudge_y = 0.004, min.segment.length = 0,
     segment.colour = "#666666", segment.size = 0.3, max.overlaps = Inf, seed = 42
   ) +
-  annotate("label", x = min(rep_df$beta_direct) * 0.96, y = max(rep_df$ukb_beta_aligned) * 0.95,
-           label = sprintf("UKB internal residual AF replication\nSign concordance: %d/%d (%.1f%%)\nP < 0.05: %d/%d (%.1f%%)\nBonferroni: %d/%d (%.1f%%)\nPearson r = %.3f",
-                           n_same, n_rep_tot, 100 * n_same / n_rep_tot,
-                           n_p05, n_rep_tot, 100 * n_p05 / n_rep_tot,
-                           n_bonf, n_rep_tot, 100 * n_bonf / n_rep_tot, r_val),
-           hjust = 0, vjust = 1, size = 2.6, fill = "#F8F9FA", colour = "#111111") +
+  annotate("label", x = min(rep_df$beta_direct) * 0.96, y = max(rep_df$ukb_beta_aligned) * 0.97,
+           label = {
+             rb <- fromJSON(file.path(RES, "v31_replication_benchmark.json"))
+             r266_res <- rb$residual_266_leads$residual_AF
+             r266_raw <- rb$residual_266_leads$raw_AF
+             r425_res <- rb$discovery_425_loci$residual_AF
+             r425_raw <- rb$discovery_425_loci$raw_AF
+             sprintf(
+               "266 residual leads (UKB):\n  Residual: r = %.3f (%.1f%% conc., %.1f%% Bonf.)\n  Raw AF:   r = %.3f (%.1f%% conc., %.1f%% Bonf.)\nAll 425 AF loci (UKB):\n  Residual: r = %.3f (%.1f%% conc.)\n  Raw AF:   r = %.3f (%.1f%% conc.)",
+               r266_res$pearson_r, r266_res$pct_same_sign, r266_res$pct_bonf,
+               r266_raw$pearson_r, r266_raw$pct_same_sign, r266_raw$pct_bonf,
+               r425_res$pearson_r, r425_res$pct_same_sign,
+               r425_raw$pearson_r, r425_raw$pct_same_sign
+             )
+           },
+           hjust = 0, vjust = 1, size = 2.35, fill = "#F8F9FA", colour = "#111111") +
   scale_colour_manual(values = setNames(c("#1B365D", "#008080", "#95A5A6"), tier_lvls), name = "UKB internal residual AF replication") +
   labs(
     title = "Replication of residual AF loci via UK Biobank internal decomposition",
@@ -471,8 +481,8 @@ save_fig(fig3, "Fig3_GWAS_by_Subtraction_Miami", 11.4, 8.8)
 # FIGURE 4: Variant Decomposition (427 Loci + Bootstrap CIs + 6-Trait Q_SNP Forest)
 # ==============================================================================
 cat("Building Fig 4...\n")
-loci_ci <- fread(file.path(RES, "v3_427_loci_with_ci.tsv"))
-qsnp3   <- fread(file.path(RES, "v3_qsnp_multimodel_sensitivity.tsv"))
+loci_ci <- fread(file.path(RES, "v31_427_loci_master.tsv"))
+qsnp3   <- fread(file.path(RES, "v31_qsnp_multimodel_sensitivity.tsv"))
 
 loci_ci[, sgn := ifelse(beta_total >= 0, 1, -1)]
 loci_ci[, b_dir_or := beta_direct * sgn]
@@ -481,8 +491,8 @@ loci_ci[, b_ind_or := beta_indirect * sgn]
 cat_map <- c(
   "Substantial adiposity-associated (>50%)" = "Substantial adiposity-associated (>50%, n = 3)",
   "Partial adiposity-associated (20-50%)"   = "Partial adiposity-associated (20–50%, n = 10)",
-  "Shared concordant"                       = "Modest adiposity-associated (<20%, n = 26)",
-  "Adiposity-independent"                   = "No detectable adiposity component (n = 378)",
+  "Shared concordant"                       = "Shared concordant (n = 26; 6 ≥20%)",
+  "Adiposity-independent"                   = "Not meeting adiposity criteria (n = 378)",
   "Discordant / antagonistic"               = "Discordant / antagonistic (n = 10)"
 )
 loci_ci[, cat_lbl := factor(cat_map[stat_stratum], levels = unname(cat_map))]
@@ -490,8 +500,8 @@ loci_ci[, cat_lbl := factor(cat_map[stat_stratum], levels = unname(cat_map))]
 cat_cols <- c(
   "Substantial adiposity-associated (>50%, n = 3)"  = "#C83E37",
   "Partial adiposity-associated (20–50%, n = 10)"   = "#D9822B",
-  "Modest adiposity-associated (<20%, n = 26)"      = "#008080",
-  "No detectable adiposity component (n = 378)"     = "#9AA5B1",
+  "Shared concordant (n = 26; 6 ≥20%)"              = "#008080",
+  "Not meeting adiposity criteria (n = 378)"        = "#9AA5B1",
   "Discordant / antagonistic (n = 10)"              = "#8E44AD"
 )
 
@@ -513,7 +523,7 @@ p4a <- ggplot(loci_ci, aes(x = b_dir_or, y = b_ind_or, colour = cat_lbl)) +
   scale_colour_manual(values = cat_cols, name = "Decomposition stratum") +
   labs(
     title = "Direct vs adiposity-associated effects across 427 AF lead loci",
-    subtitle = "Oriented to AF risk-increasing allele; 378 loci without detectable adiposity component",
+    subtitle = "Oriented to AF risk allele; among 378 not meeting Bonferroni criteria: 111 P < 0.05, 75 BH-FDR < 0.05",
     x = expression("Direct residual AF effect (" * beta[" direct"] * ")"),
     y = expression("Adiposity-associated AF effect (" * beta[" indirect"] * ")")
   ) +
@@ -543,7 +553,7 @@ p4b <- ggplot(top13, aes(x = prop_adip_component * 100, y = gene_lbl, colour = s
   scale_x_continuous(limits = c(0, 125), breaks = seq(0, 100, 20)) +
   labs(
     title = "Adiposity-associated proportion (95% bootstrap CI)",
-    subtitle = expression("13/13 replicate directionally in UKB internal decomposition; " * "† " * italic(Q)[SNP] * " " * italic(P) * " < 5 × 10"^{-8}),
+    subtitle = expression("Bonferroni indirect & non-Bonferroni direct " * italic(P) * "; † official userGWAS " * italic(Q)[SNP] * " " * italic(P) * " < 5 × 10"^{-8} * " (4/13)"),
     x = "Adiposity-associated AF proportion (%)",
     y = NULL
   ) +
@@ -580,11 +590,11 @@ p4c <- ggplot(qs_long, aes(x = beta, y = trait, colour = sig)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "#666666", linewidth = 0.45) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0.22, linewidth = 0.55) +
   geom_point(size = 2.4) +
-  facet_wrap(~ gene, ncol = 3) +
+  facet_wrap(~ gene, ncol = 4) +
   scale_colour_manual(values = c("P < 5 × 10⁻⁸" = "#C83E37", "P < 0.05" = "#008080", "P ≥ 0.05" = "#95A5A6"),
                       name = "Single-trait GWAS significance") +
   labs(
-    title = expression("Six-trait adiposity effect profiles of " * italic(Q)[SNP] * "-heterogeneous loci (four-model sensitivity)"),
+    title = expression("Six-trait adiposity effect profiles of all four official " * italic(Q)[SNP] * "-heterogeneous loci (four-model sensitivity)"),
     subtitle = "Facet headers show adiposity-associated proportion range across M1, M2a, 5-trait (excl. WHR), and BMI-only models",
     x = expression("Standardised effect on adiposity trait (" * beta * " ± 95% CI)"),
     y = NULL
@@ -604,7 +614,13 @@ save_fig(fig4, "Fig4_Variant_Mediation_Landscape", 13.0, 9.8)
 # FIGURE 5: 7-Tissue GTEx Cross-Tissue Coloc Heatmap + Cross-Ancestry + Drug + Pathway
 # ==============================================================================
 cat("Building Fig 5...\n")
-ct_enr   <- fread(file.path(RES, "v3_ld_aware_enrichment.tsv"))
+ts_v31 <- fromJSON(file.path(RES, "v31_tissue_specificity_summary.json"))
+pt_dt  <- as.data.table(ts_v31$per_tissue_unified)
+ct_enr <- rbind(
+  pt_dt[, .(tissue, domain, gwas_stream = "Raw_AF",           n_coloc_080 = raw_hits_080,  n_pairs = n_pairs_tested, rate_coloc_080_pct = 100 * raw_hits_080  / n_pairs_tested)],
+  pt_dt[, .(tissue, domain, gwas_stream = "Residual_AF",      n_coloc_080 = res_hits_080,  n_pairs = n_pairs_tested, rate_coloc_080_pct = 100 * res_hits_080  / n_pairs_tested)],
+  pt_dt[, .(tissue, domain, gwas_stream = "Common_Adiposity", n_coloc_080 = adip_hits_080, n_pairs = n_pairs_tested, rate_coloc_080_pct = 100 * adip_hits_080 / n_pairs_tested)]
+)
 coloc_all <- fread(file.path(RES, "phase2_laa_coloc_all_500kb.csv"))
 setnames(coloc_all, "PP.H4", "PPH4")
 coloc_all <- coloc_all[n_snps >= 20]
@@ -631,13 +647,17 @@ ct_enr[, cell_txt := sprintf("%d\n(%.2f%%)", n_coloc_080, rate_coloc_080_pct)]
 
 p5a <- ggplot(ct_enr, aes(x = s_lbl, y = t_lbl, fill = rate_coloc_080_pct)) +
   geom_tile(colour = "white", linewidth = 0.8) +
-  geom_text(aes(label = cell_txt, colour = rate_coloc_080_pct > 1.55), size = 2.65, fontface = "bold") +
+  geom_text(aes(label = cell_txt, colour = rate_coloc_080_pct > 1.25), size = 2.65, fontface = "bold") +
   scale_colour_manual(values = c("FALSE" = "#111111", "TRUE" = "white"), guide = "none") +
   scale_fill_gradient(low = "#F4F6F9", high = "#1B4F72", name = "eGene coloc rate (%, PP.H4 ≥ 0.80)") +
   geom_hline(yintercept = c(2.5, 5.5), colour = "#222222", linewidth = 0.6, linetype = "dashed") +
   labs(
-    title = "Seven-tissue GTEx v8 colocalisation across 44 matched loci",
-    subtitle = "Cardiac vs metabolic/neural (PP.H4 ≥ 0.80): 25 vs 13 (65.8%)\nvs 20 vs 18 (52.6%); Fisher OR = 1.72, P = 0.351",
+    title = "Seven-tissue GTEx v8 colocalisation (43 LD-independent loci)",
+    subtitle = sprintf("Unified paired denominator (5,458 tuples; PP.H4 ≥ 0.80):\nLocus-clustered DiD = %+.3f (95%% boot CI [%+.3f, %+.3f]), perm P = %.3f",
+                       ts_v31$contrast_PP_H4_080$residual_vs_adiposity$locus_DiD_obs,
+                       ts_v31$contrast_PP_H4_080$residual_vs_adiposity$locus_DiD_boot_ci95[1],
+                       ts_v31$contrast_PP_H4_080$residual_vs_adiposity$locus_DiD_boot_ci95[2],
+                       ts_v31$contrast_PP_H4_080$residual_vs_adiposity$locus_DiD_perm_p_twosided),
     x = NULL, y = NULL
   ) +
   theme_nat(9) +
@@ -794,33 +814,37 @@ fig5 <- ((p5a | p5b) / (p5c | p5d)) +
 save_fig(fig5, "Fig5_Cross_Tissue_Coloc_Druggability", 13.0, 9.8)
 
 # ==============================================================================
-# FIGURE 6: FAM13B (Lead Finding) & HIVEP3 (Suggestive) Regional Colocalisation
+# FIGURE 6: FAM13B & HIVEP3 Unified-SNP-Set Cross-Cohort Regional Colocalisation
 # ==============================================================================
-cat("Building Fig 6...\n")
-fam_reg <- fread(file.path(RES, "v3_region_FAM13B.tsv"))
-hiv_reg <- fread(file.path(RES, "v3_region_HIVEP3.tsv"))
+cat("Building Fig 6 (v3.1 unified SNP set with UKB raw & residual tracks)...\n")
+fam_uni <- fread(file.path(RES, "v31_region_FAM13B_unified.tsv"))
+hiv_uni <- fread(file.path(RES, "v31_region_HIVEP3_unified.tsv"))
+col_uni <- fread(file.path(RES, "v31_fam13b_unified_coloc.tsv"))
 
-make_regional_tracks <- function(dt, gene_sym, chr_lbl, subtitle_txt, lead_snps_hl) {
+make_unified_tracks <- function(dt, gene_sym, chr_lbl, subtitle_txt, lead_snps_hl) {
   d <- copy(dt)
   d[, mb := BP / 1e6]
-  d[, r2_bin := cut(pmin(1, pmax(0, ifelse(is.na(r2_to_lead), 0, r2_to_lead))),
+  d[, r2_bin := cut(pmin(1, pmax(0, ifelse(is.na(r2_to_disc_res_lead), 0, r2_to_disc_res_lead))),
                     breaks = c(-0.01, 0.2, 0.4, 0.6, 0.8, 1.01),
                     labels = c("0.0–0.2", "0.2–0.4", "0.4–0.6", "0.6–0.8", "0.8–1.0"))]
+  trk_lvls <- c("Discovery Raw AF", "Discovery Residual AF", "UKB Raw AF", "UKB Residual AF", "CTSN LAA cis-eQTL", "GTEx v8 HAA cis-eQTL")
   tracks <- rbind(
-    d[!is.na(p_raw),      .(SNP, mb, r2_bin, track = "Raw AF GWAS",           mlogp = -log10(pmax(p_raw, 1e-300)))],
-    d[!is.na(p_res),      .(SNP, mb, r2_bin, track = "Residual AF GWAS",      mlogp = -log10(pmax(p_res, 1e-300)))],
-    d[!is.na(eqtl_ctsn_p),.(SNP, mb, r2_bin, track = "CTSN LAA cis-eQTL",     mlogp = -log10(pmax(eqtl_ctsn_p, 1e-300)))],
-    d[!is.na(eqtl_gtex_p),.(SNP, mb, r2_bin, track = "GTEx v8 HAA cis-eQTL",  mlogp = -log10(pmax(eqtl_gtex_p, 1e-300)))]
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[1], mlogp = -log10(pmax(p_disc_raw,  1e-300)))],
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[2], mlogp = -log10(pmax(p_disc_res,  1e-300)))],
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[3], mlogp = -log10(pmax(p_ukb_raw,   1e-300)))],
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[4], mlogp = -log10(pmax(p_ukb_res,   1e-300)))],
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[5], mlogp = -log10(pmax(eqtl_ctsn_p, 1e-300)))],
+    d[, .(SNP, mb, r2_bin, track = trk_lvls[6], mlogp = -log10(pmax(eqtl_gtex_p, 1e-300)))]
   )
-  tracks[, track := factor(track, levels = c("Raw AF GWAS", "Residual AF GWAS", "CTSN LAA cis-eQTL", "GTEx v8 HAA cis-eQTL"))]
+  tracks[, track := factor(track, levels = trk_lvls)]
   hl <- tracks[SNP %in% lead_snps_hl]
 
   ggplot(tracks, aes(x = mb, y = mlogp, colour = r2_bin)) +
-    geom_point(size = 1.4, alpha = 0.85) +
-    geom_point(data = hl, shape = 18, size = 3.0, colour = "#8B008B") +
+    geom_point(size = 1.35, alpha = 0.88) +
+    geom_point(data = hl, shape = 18, size = 2.8, colour = "#8B008B") +
     geom_text_repel(
-      data = hl, aes(label = SNP), colour = "#111111", size = 2.35, fontface = "bold",
-      box.padding = 0.25, point.padding = 0.2, min.segment.length = 0,
+      data = hl, aes(label = SNP), colour = "#111111", size = 2.2, fontface = "bold",
+      box.padding = 0.22, point.padding = 0.18, min.segment.length = 0,
       segment.colour = "#555555", segment.size = 0.25, max.overlaps = Inf, seed = 10
     ) +
     facet_wrap(~ track, ncol = 1, scales = "free_y") +
@@ -830,82 +854,64 @@ make_regional_tracks <- function(dt, gene_sym, chr_lbl, subtitle_txt, lead_snps_
       "0.4–0.6" = "#52BE80",
       "0.6–0.8" = "#F39C12",
       "0.8–1.0" = "#C83E37"
-    ), name = expression("LD " * italic(r)^2 * " to lead")) +
+    ), name = expression("LD " * italic(r)^2 * " to discovery residual lead")) +
     labs(
-      title = bquote(italic(.(gene_sym)) ~ "regional association & LAA eQTL (" * .(chr_lbl) * ")"),
+      title = bquote(italic(.(gene_sym)) ~ "unified-SNP-set cross-cohort tracks (" * .(chr_lbl) * ")"),
       subtitle = subtitle_txt,
       x = paste0("Position on ", chr_lbl, " (Mb, GRCh38)"),
       y = expression("−log"[10] * "(" * italic(P) * ")")
     ) +
-    theme_nat(8.8) +
+    theme_nat(8.4) +
+    theme(
+      legend.position = "bottom",
+      strip.text = element_text(size = 7.6, face = "bold"),
+      panel.grid.major.y = element_line(colour = "#F0F0F0", linewidth = 0.3)
+    )
+}
+
+make_unified_bar <- function(gene_sym, n_snps_lbl) {
+  sub <- copy(col_uni[gene == gene_sym])
+  g_lvls <- c("Discovery_Raw", "Discovery_Residual", "UKB_Raw", "UKB_Residual")
+  g_lbls <- c("Discovery\nRaw AF", "Discovery\nResidual AF", "UKB\nRaw AF", "UKB\nResidual AF")
+  sub[, gwas_f := factor(gwas_stream, levels = g_lvls, labels = g_lbls)]
+  sub[, eqtl_f := factor(eqtl_dataset, levels = c("CTSN_LAA", "GTEx_HAA"), labels = c("CTSN LAA eQTL", "GTEx v8 HAA eQTL"))]
+
+  ggplot(sub, aes(x = gwas_f, y = PP_H4_p12_1e5, fill = eqtl_f)) +
+    geom_hline(yintercept = 0.80, linetype = "dashed", colour = "#C83E37", linewidth = 0.45) +
+    geom_col(position = position_dodge(width = 0.72), width = 0.65, colour = "white", linewidth = 0.3) +
+    geom_text(aes(label = sprintf("%.3f", PP_H4_p12_1e5)),
+              position = position_dodge(width = 0.72), vjust = -0.35, size = 2.4, fontface = "bold", colour = "#111111") +
+    scale_fill_manual(values = c("CTSN LAA eQTL" = "#1B4F72", "GTEx v8 HAA eQTL" = "#008080"), name = "Atrial eQTL dataset") +
+    scale_y_continuous(limits = c(0, 1.14), breaks = seq(0, 1, 0.2)) +
+    labs(
+      title = bquote(italic(.(gene_sym)) ~ "unified-set PP.H4 (" * .(n_snps_lbl) * "; p12 = 10"^{-5} * ")"),
+      subtitle = "Identical SNP set across Discovery, UKB, CTSN, and GTEx HAA",
+      x = NULL,
+      y = "Colocalisation PP.H4"
+    ) +
+    theme_nat(8.4) +
     theme(
       legend.position = "bottom",
       panel.grid.major.y = element_line(colour = "#F0F0F0", linewidth = 0.3)
     )
 }
 
-make_locus_compare <- function(dt, gene_sym, eqtl_col, eqtl_lbl, annot_txt, lead_snps_hl, box_pos = "topleft") {
-  d <- copy(dt[!is.na(p_res) & !is.na(get(eqtl_col))])
-  d[, mlogp_res := -log10(pmax(p_res, 1e-300))]
-  d[, mlogp_eq  := -log10(pmax(get(eqtl_col), 1e-300))]
-  d[, r2_bin := cut(pmin(1, pmax(0, ifelse(is.na(r2_to_lead), 0, r2_to_lead))),
-                    breaks = c(-0.01, 0.2, 0.4, 0.6, 0.8, 1.01),
-                    labels = c("0.0–0.2", "0.2–0.4", "0.4–0.6", "0.6–0.8", "0.8–1.0"))]
-  hl <- d[SNP %in% lead_snps_hl]
-
-  ggplot(d, aes(x = mlogp_eq, y = mlogp_res, colour = r2_bin)) +
-    geom_point(size = 1.85, alpha = 0.85) +
-    geom_point(data = hl, shape = 18, size = 3.2, colour = "#8B008B") +
-    geom_text_repel(
-      data = hl, aes(label = SNP), colour = "#111111", size = 2.4, fontface = "bold",
-      box.padding = 0.3, point.padding = 0.2, min.segment.length = 0,
-      segment.colour = "#555555", segment.size = 0.28, max.overlaps = Inf, seed = 15
-    ) +
-    annotate("label", x = if (box_pos == "topleft") max(d$mlogp_eq) * 0.02 else max(d$mlogp_eq) * 0.98,
-             y = if (box_pos == "topleft") max(d$mlogp_res) * 0.98 else max(d$mlogp_res) * 0.04,
-             label = annot_txt, hjust = if (box_pos == "topleft") 0 else 1, vjust = if (box_pos == "topleft") 1 else 0,
-             size = 2.35, fill = "#F8F9FA", colour = "#111111") +
-    scale_colour_manual(values = c(
-      "0.0–0.2" = "#355C7D",
-      "0.2–0.4" = "#5DADE2",
-      "0.4–0.6" = "#52BE80",
-      "0.6–0.8" = "#F39C12",
-      "0.8–1.0" = "#C83E37"
-    ), guide = "none") +
-    labs(
-      title = bquote(italic(.(gene_sym)) ~ "locus-compare: Residual AF vs" ~ .(eqtl_lbl)),
-      x = paste0(eqtl_lbl, " −log₁₀(P)"),
-      y = expression("Residual AF −log"[10] * "(" * italic(P) * ")")
-    ) +
-    theme_nat(8.8) +
-    theme(panel.grid.major = element_line(colour = "#F0F0F0", linewidth = 0.3))
-}
-
-p6a <- make_regional_tracks(
-  fam_reg, "FAM13B", "chr5q31",
-  "Lead finding: CTSN PP.H4 0.169 → 0.998 (SuSiE 0.996); GTEx HAA 0.991 → 0.995 (SuSiE 0.994)",
-  c("rs9327807", "rs3756687", "rs7722600", "rs2040862")
+p6a <- make_unified_tracks(
+  fam_uni, "FAM13B", "chr5q31",
+  "104 unified SNPs: Discovery flips rs6864727 → rs3756687 (r² = 0.41); UKB retains rs6864727 (Z = 10.84 vs 9.73)",
+  c("rs6864727", "rs3756687", "rs7722600")
 )
-p6c <- make_regional_tracks(
-  hiv_reg, "HIVEP3", "chr1p34",
-  "Suggestive CTSN-specific signal: CTSN PP.H4 0.319 → 0.840 (p12=10⁻⁶: 0.345); GTEx HAA 0.045",
-  c("rs12035913", "rs6678816")
+p6c <- make_unified_tracks(
+  hiv_uni, "HIVEP3", "chr1p34",
+  "68 unified SNPs: Discovery CTSN 0.470 → 0.871; GTEx HAA 0.048; UKB underpowered (0.9% power at 5 × 10⁻⁸, PP.H4 ≤ 0.002)",
+  c("rs2154319", "rs12035913", "rs2363810")
 )
-p6b <- make_locus_compare(
-  fam_reg, "FAM13B", "eqtl_ctsn_p", "CTSN LAA eQTL",
-  "CTSN LAA (n = 105 SNPs)\ncoloc.abf: 0.1689 → 0.9984\np12=1e-6: 0.0199 → 0.9847\ncoloc.susie: 0.3266 → 0.9956\nGTEx HAA: 0.9906 → 0.9947",
-  c("rs9327807", "rs3756687", "rs7722600")
-)
-p6d <- make_locus_compare(
-  hiv_reg, "HIVEP3", "eqtl_ctsn_p", "CTSN LAA eQTL",
-  "CTSN LAA (n = 146 SNPs)\ncoloc.abf: 0.3186 → 0.8402\np12=1e-6: 0.0447 → 0.3445\ncoloc.susie: 0 eQTL CS\nGTEx HAA: 0.0452 (not rep.)",
-  c("rs12035913", "rs6678816")
-)
+p6b <- make_unified_bar("FAM13B", "n = 104 SNPs")
+p6d <- make_unified_bar("HIVEP3", "n = 68 SNPs")
 
 fig6 <- ((p6a | p6c) / (p6b | p6d)) +
-  plot_layout(heights = c(1.65, 0.95), guides = "collect") +
-  plot_annotation(tag_levels = "a") &
-  theme(legend.position = "bottom")
-save_fig(fig6, "Fig6_FAM13B_HIVEP3_Regional_Coloc", 13.0, 10.6)
+  plot_layout(heights = c(2.15, 0.85)) +
+  plot_annotation(tag_levels = "a")
+save_fig(fig6, "Fig6_FAM13B_HIVEP3_Regional_Coloc", 13.4, 12.2)
 
-cat("ALL_6_FIGURES_V3_SUCCESS\n")
+cat("ALL_6_FIGURES_V31_SUCCESS\n")

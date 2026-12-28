@@ -461,11 +461,17 @@ hiv_ctsn_1e5 = next(x for x in v_fm["HIVEP3"]["ctsn_p12_sensitivity"]["grid"] if
 hiv_ctsn_1e6 = next(x for x in v_fm["HIVEP3"]["ctsn_p12_sensitivity"]["grid"] if abs(x["p12"] - 1e-6) < 1e-9)
 hiv_gtex_1e5 = next(x for x in v_fm["HIVEP3"]["gtex_haa_p12_sensitivity"]["grid"] if abs(x["p12"] - 1e-5) < 1e-9)
 
-loci_ci_df = pd.read_csv(RES / "v3_427_loci_with_ci.tsv", sep="\t")
+loci_ci_df = pd.read_csv(RES / "v31_427_loci_master.tsv", sep="\t")
 ukb_decomp_df = pd.read_csv(RES / "v3_ukb_internal_decomposition.tsv", sep="\t")
-thresh_df = pd.read_csv(RES / "v3_threshold_sensitivity.tsv", sep="\t")
-qsnp3_df = pd.read_csv(RES / "v3_qsnp_multimodel_sensitivity.tsv", sep="\t")
+thresh_df = pd.read_csv(RES / "v31_threshold_sensitivity.tsv", sep="\t")
+qsnp3_df = pd.read_csv(RES / "v31_qsnp_multimodel_sensitivity.tsv", sep="\t")
 ld_enr_df = pd.read_csv(RES / "v3_ld_aware_enrichment.tsv", sep="\t")
+v31 = M["v31_updates"]
+v31_fam = v31["fam13b_hivep3_unified_coloc"]
+v31_rep = v31["replication_benchmark"]
+v31_cls = v31["classification_and_qsnp"]
+v31_ts  = v31["tissue_specificity_unified"]
+fam_uni_df = pd.read_csv(RES / "v31_fam13b_unified_coloc.tsv", sep="\t")
 int9_df = pd.read_csv(RES / "v3_ldsc_intercept_9x9.tsv", sep="\t")
 ug427_df = pd.read_csv(RES / "v3_usergwas_validation_427.tsv", sep="\t")
 raw_vs_sub_df = pd.read_csv(RES / "step23_laa_coloc_raw_vs_subtracted.tsv", sep="\t")
@@ -513,21 +519,20 @@ add_rich_para(
 
 add_heading(doc, "Abstract", level=1)
 ABSTRACT_TEXT = (
-    "Excess adiposity increases atrial fibrillation (AF) risk, but how genetic liability to AF partitions "
-    "between shared adiposity and adiposity-independent pathways remains unclear. Integrating six European "
-    "anthropometric and MRI fat-depot GWAS with non-overlapping AF discovery (192,851 cases) and UK Biobank "
-    "replication (36,075 cases) cohorts via Genomic Structural Equation Modelling and GWAS-by-subtraction, we "
-    f"find that a common adiposity factor explains {fmt_num(sp_yuan['M1']['pct_h2_explained'], 2)}% of AF SNP "
-    f"heritability (UK Biobank: {fmt_num(sp_ukb['M1']['pct_h2_explained'], 2)}%), with no detectable difference "
-    "between central and subcutaneous depots. Residual AF independent of modelled common adiposity retains "
-    f"{fmt_num(h2_rec['ratio_h2_res_over_total']*100, 2)}% of AF heritability and replicates across "
-    f"{ukb_266['same_dir_n']}/266 loci ({fmt_num(ukb_266['same_dir_pct'], 1)}%) in UK Biobank internal "
-    "decomposition. Subtracting common adiposity unmasks cardiac-specific left atrial appendage cis-eQTL "
-    f"colocalisation at *FAM13B* (PP.H4 {fmt_num(fam_ctsn_1e5['raw_PP_H4'], 3)} to "
-    f"{fmt_num(fam_ctsn_1e5['res_PP_H4'], 3)}; GTEx v8 atrial appendage PP.H4 "
-    f"{fmt_num(fam_gtex_1e5['res_PP_H4'], 3)}), while seven-tissue profiling shows broad tissue sharing "
-    "alongside a cardiac-leaning residual AF architecture. Separating metabolic and atrial genetic axes "
-    "provides a framework for mechanism-informed AF research."
+    "Excess adiposity increases atrial fibrillation (AF) risk, yet how much AF genetic liability is shared "
+    "with common adiposity remains unclear. Integrating six European anthropometric and MRI fat-depot GWAS "
+    "with non-overlapping AF discovery (192,851 cases) and UK Biobank (36,075 cases) cohorts via Genomic SEM "
+    "and GWAS-by-subtraction, we find that common adiposity explains "
+    f"{fmt_num(sp_yuan['M1']['pct_h2_explained'], 2)}% of AF SNP heritability (UK Biobank: "
+    f"{fmt_num(sp_ukb['M1']['pct_h2_explained'], 2)}%), without detectable central-versus-subcutaneous "
+    f"differences. Residual AF retains {fmt_num(h2_rec['ratio_h2_res_over_total']*100, 2)}% of AF heritability "
+    "unexplained by modelled common adiposity and replicates comparably to raw AF in UK Biobank "
+    f"(*r* = {fmt_num(v31_rep['residual_266_leads']['residual_AF']['pearson_r'], 3)} vs "
+    f"{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pearson_r'], 3)}). Across 427 AF loci, 13 meet "
+    "Bonferroni adiposity-associated criteria (four *Q*_{SNP}-heterogeneous). Discovery *FAM13B* atrial eQTL "
+    "colocalisation shifts after subtraction (PP.H4 0.169 to 0.998) but does not replicate in UK Biobank "
+    "(0.054 to 0.056) due to allelic heterogeneity, and seven-tissue profiling shows no cardiac enrichment "
+    "(*P* = 0.823). These results quantify shared metabolic and residual AF genetic architecture."
 )
 abs_plain = re.sub(r"[*{}^_]", "", ABSTRACT_TEXT)
 abs_wc = len(abs_plain.split())
@@ -691,171 +696,201 @@ add_main_para(
     f"across AF population prevalence assumptions of 1%, 2%, 3%, and 5% (Supplementary Table 5)."
 )
 add_main_para(
-    f"To test replication of the decomposition itself rather than total AF alone, we repeated the complete "
-    f"genome-wide GWAS-by-subtraction internally using UK Biobank EUR AF (non-overlapping AF replication cohort; "
-    f"1,114,315 HapMap3 SNPs; M1 *R*^(2) = {fmt_num(v_ukb['ukb_m1_model']['r2_pct'], 2)}%). Across all 266 "
-    f"discovery residual AF lead loci, UK Biobank internal residual AF effects replicated with "
-    f"{ukb_266['same_dir_n']}/266 ({fmt_num(ukb_266['same_dir_pct'], 1)}%) directional concordance "
-    f"(binomial *P* = {fmt_p(ukb_266['binom_p'])}), {ukb_266['nominal_p05_n']}/266 "
-    f"({fmt_num(ukb_266['nominal_p05_pct'], 1)}%) at nominal *P* < 0.05, {ukb_266['bonf_n']}/266 "
-    f"({fmt_num(ukb_266['bonf_pct'], 1)}%) at Bonferroni *P* < 1.9 × 10^(−4), and Pearson *r* = "
-    f"{fmt_num(ukb_266['pearson_r'], 3)} (**Fig. 3b**). Across all 425 matched discovery AF lead SNPs, "
-    f"direct residual effects showed {ukb_425['same_dir_n']}/425 ({fmt_num(ukb_425['same_dir_pct'], 1)}%) "
-    f"directional concordance and *r* = {fmt_num(ukb_425['pearson_r'], 3)} against UK Biobank internal residual AF."
+    f"To benchmark replication of the decomposition against total AF, we repeated the complete genome-wide "
+    f"GWAS-by-subtraction internally using UK Biobank EUR AF (non-overlapping AF cohort; 1,114,315 HapMap3 SNPs; "
+    f"M1 *R*^(2) = {fmt_num(v_ukb['ukb_m1_model']['r2_pct'], 2)}%). Across all 266 discovery residual AF lead "
+    f"loci, UK Biobank internal residual AF effects replicated with "
+    f"{v31_rep['residual_266_leads']['residual_AF']['n_same_sign']}/266 "
+    f"({fmt_num(v31_rep['residual_266_leads']['residual_AF']['pct_same_sign'], 1)}%) directional concordance "
+    f"(binomial *P* = {fmt_p(v31_rep['residual_266_leads']['residual_AF']['binom_p'])}), "
+    f"{v31_rep['residual_266_leads']['residual_AF']['n_nominal_same_sign']}/266 "
+    f"({fmt_num(v31_rep['residual_266_leads']['residual_AF']['pct_nominal'], 1)}%) at nominal *P* < 0.05, "
+    f"{v31_rep['residual_266_leads']['residual_AF']['n_bonf_same_sign']}/266 "
+    f"({fmt_num(v31_rep['residual_266_leads']['residual_AF']['pct_bonf'], 1)}%) at Bonferroni "
+    f"*P* < 1.9 × 10^(−4), and Pearson *r* = {fmt_num(v31_rep['residual_266_leads']['residual_AF']['pearson_r'], 3)}; "
+    f"side-by-side raw AF benchmarking on the same 266 loci yielded virtually identical replication "
+    f"({v31_rep['residual_266_leads']['raw_AF']['n_same_sign']}/266 "
+    f"[{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pct_same_sign'], 1)}%] directional concordance, "
+    f"{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pct_nominal'], 1)}% nominal, "
+    f"{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pct_bonf'], 1)}% Bonferroni, "
+    f"*r* = {fmt_num(v31_rep['residual_266_leads']['raw_AF']['pearson_r'], 3)}; **Fig. 3b**). Across all 425 "
+    f"testable discovery AF lead loci, residual AF replication "
+    f"({v31_rep['discovery_425_loci']['residual_AF']['n_same_sign']}/425 "
+    f"[{fmt_num(v31_rep['discovery_425_loci']['residual_AF']['pct_same_sign'], 1)}%] concordant, "
+    f"{fmt_num(v31_rep['discovery_425_loci']['residual_AF']['pct_nominal'], 1)}% nominal, "
+    f"{fmt_num(v31_rep['discovery_425_loci']['residual_AF']['pct_bonf'], 1)}% Bonferroni, "
+    f"*r* = {fmt_num(v31_rep['discovery_425_loci']['residual_AF']['pearson_r'], 5)}) closely tracked the raw AF "
+    f"benchmark ({v31_rep['discovery_425_loci']['raw_AF']['n_same_sign']}/425 "
+    f"[{fmt_num(v31_rep['discovery_425_loci']['raw_AF']['pct_same_sign'], 1)}%] concordant, "
+    f"{fmt_num(v31_rep['discovery_425_loci']['raw_AF']['pct_nominal'], 1)}% nominal, "
+    f"{fmt_num(v31_rep['discovery_425_loci']['raw_AF']['pct_bonf'], 1)}% Bonferroni, "
+    f"*r* = {fmt_num(v31_rep['discovery_425_loci']['raw_AF']['pearson_r'], 5)}), showing that residual "
+    f"decomposition preserves cross-cohort replicability without conferring an incremental replication advantage over raw AF."
 )
 
 add_heading(doc, "Variant-level decomposition, uncertainty quantification, and heterogeneity", level=2)
 add_main_para(
     f"Decomposition of all 427 genome-wide significant discovery AF lead loci separated variants across a "
-    f"continuous spectrum of adiposity-associated statistical proportions (**Fig. 4a**). Under our primary "
-    f"stratification, 3 loci exhibited >50% adiposity-associated proportions (*FTO* "
+    f"continuous spectrum of adiposity-associated statistical proportions under Bonferroni-adjusted criteria "
+    f"(*α* = 0.05 / 427 = 1.17 × 10^(−4); **Fig. 4a**). Thirteen loci met primary adiposity-associated criteria "
+    f"(Bonferroni-significant indirect effect and non-Bonferroni direct effect; point estimates 24.1–68.9%): "
+    f"3 exceeded 50% (*FTO* "
     f"{fmt_num(v_sen['top13_with_ci'][0]['prop_adip_component']*100, 1)}% [95% bootstrap CI "
     f"{fmt_num(v_sen['top13_with_ci'][0]['prop_ci95_lo_boot']*100, 1)}–{fmt_num(v_sen['top13_with_ci'][0]['prop_ci95_hi_boot']*100, 1)}%], "
     f"*GNPDA2* {fmt_num(v_sen['top13_with_ci'][1]['prop_adip_component']*100, 1)}% [95% CI "
     f"{fmt_num(v_sen['top13_with_ci'][1]['prop_ci95_lo_boot']*100, 1)}–{fmt_num(v_sen['top13_with_ci'][1]['prop_ci95_hi_boot']*100, 1)}%], "
     f"and *TMEM18* {fmt_num(v_sen['top13_with_ci'][2]['prop_adip_component']*100, 1)}% [95% CI "
-    f"{fmt_num(v_sen['top13_with_ci'][2]['prop_ci95_lo_boot']*100, 1)}–{fmt_num(v_sen['top13_with_ci'][2]['prop_ci95_hi_boot']*100, 1)}%]), "
-    f"10 loci showed partial (20–50%) proportions (*NRXN3*, *CCDC171*, *SNRPC*, *FANCL*, *CCDC146*, *UBE2E3*, "
-    f"*TNRC6A*, *ZRANB3*, *BTBD7*, and *ZZEF1*), 26 showed modest (<20%) concordant effects, 10 showed "
-    f"discordant/antagonistic effects, and 378 loci were without statistically detectable common-adiposity-associated "
-    f"effects (**Table 2**, **Fig. 4b**). Twelve of the 13 loci with ≥20% adiposity-associated proportions "
-    f"retained nominal direct AF effects (*P* < 0.05; only *GNPDA2* attenuated to *P* = {fmt_p(loci_ci_df.loc[loci_ci_df['SNP']=='rs13130484', 'p_direct'].iloc[0])}). Threshold "
-    f"sensitivity at 10%, 20%, 30%, and 50% (Benjamini–Hochberg FDR < 0.05) yielded 63, 19, 9, and 3 loci, "
-    f"confirming that the count of adiposity-linked loci scales smoothly with the chosen cutoff (Supplementary Table 6)."
+    f"{fmt_num(v_sen['top13_with_ci'][2]['prop_ci95_lo_boot']*100, 1)}–{fmt_num(v_sen['top13_with_ci'][2]['prop_ci95_hi_boot']*100, 1)}%]) "
+    f"and 10 fell between 20% and 50% (*NRXN3*, *CCDC171*, *SNRPC*, *FANCL*, *CCDC146*, *UBE2E3*, *TNRC6A*, "
+    f"*ZRANB3*, *BTBD7*, and *ZZEF1*; **Table 2**, **Fig. 4b**). Twenty-six loci showed shared concordant effects "
+    f"(both indirect and direct *P* < 1.17 × 10^(−4), same direction), of which {v31_cls['strata_counts']['shared_concordant_ge20']} "
+    f"had adiposity-associated proportions ≥20%; 10 loci showed discordant/antagonistic effects; and 378 loci "
+    f"did not meet Bonferroni adiposity-associated criteria (direct *P* < 1.17 × 10^(−4) and indirect "
+    f"*P* ≥ 1.17 × 10^(−4)), although {v31_cls['strata_counts']['not_meeting_nominal_p_ind_lt005']}/378 had nominal "
+    f"indirect *P* < 0.05 and {v31_cls['strata_counts']['not_meeting_bh_fdr_lt005']}/378 reached Benjamini–Hochberg "
+    f"FDR < 0.05. Twelve of the 13 primary adiposity-associated loci retained nominal direct AF effects (*P* < 0.05; "
+    f"only *GNPDA2* attenuated to *P* = {fmt_p(loci_ci_df.loc[loci_ci_df['SNP']=='rs13130484', 'p_direct'].iloc[0])}). "
+    f"Proportion-threshold sensitivity across 10%, 20%, 30%, and 50% yielded 63, 19, 9, and 3 concordant loci at "
+    f"BH-FDR < 0.05 (39, 19, 9, and 3 at Bonferroni *P* < 1.17 × 10^(−4); Supplementary Table 6), confirming that "
+    f"the 13-locus stratum reflects the joint Bonferroni indirect and non-Bonferroni direct rule rather than a pure 20% cutoff."
 )
 add_main_para(
-    f"In UK Biobank internal decomposition, all 13 primary adiposity-associated loci showed concordant "
-    f"indirect effect directions (13/13; indirect *β* *r* = {fmt_num(ukb_13['indirect_beta_pearson_r'], 4)}), "
-    f"all 13 yielded UK Biobank adiposity-associated proportions ≥20%, and locus-level proportions correlated "
-    f"with discovery (Spearman *ρ* = {fmt_num(ukb_13['prop_adip_spearman_rho'], 3)}, *P* = "
-    f"{fmt_p(ukb_13['prop_adip_spearman_p'])}; across all 322 UK Biobank nominally significant AF leads, "
-    f"*ρ* = {fmt_num(ukb_13['all_427_nominal_prop_spearman_rho'], 3)}). Because the ratio *β*_{{indirect}} / "
-    f"*β*_{{total}} becomes unstable when the denominator *β*_{{total}} is close to zero in the smaller UK "
-    f"Biobank cohort, point estimates exceeded 100% at *FTO* (148.0%; UKB total *β* = +0.0075, residual *β* = "
-    f"−0.0036, *P* = 0.269) and *GNPDA2* (154.2%; UKB total *β* = +0.0035, residual *β* = −0.0019, *P* = 0.562); "
-    f"these ratios reflect attenuation of the residual UK Biobank AF signal rather than a literal proportion "
-    f"above 100% (**Table 2**)."
+    f"In UK Biobank internal decomposition, indirect-effect concordance across the 13 loci (13/13 same direction) "
+    f"is structurally expected because discovery and UK Biobank decompositions share the same six adiposity GWAS "
+    f"inputs and therefore does not constitute independent replication of indirect effects. Evaluating the "
+    f"non-overlapping UK Biobank AF component directly, residual AF signals attenuated to *P* > 0.05 at *FTO* "
+    f"(*β*_{{res}} = −0.0036, *P* = 0.269), *GNPDA2* (*β*_{{res}} = −0.0019, *P* = 0.562), and *TMEM18* "
+    f"(*β*_{{res}} = +0.0012, *P* = 0.781). Because the ratio *β*_{{indirect}} / *β*_{{total}} becomes unstable "
+    f"when the denominator *β*_{{total}} is near zero in the smaller UK Biobank cohort, point ratios exceeded 100% "
+    f"at *FTO* (148.0%) and *GNPDA2* (154.2%), reflecting attenuation of residual UK Biobank AF rather than a "
+    f"literal proportion above 100% (**Table 2**)."
 )
 add_main_para(
-    f"Three of the 13 adiposity-associated loci (*FTO* rs1421085, *TMEM18* rs13012571, and *SNRPC* rs9462007) "
-    f"exhibited genome-wide significant *Q*_{{SNP}} heterogeneity (*P* < 5 × 10^(−8), df = 5), indicating that "
-    f"their effects do not scale proportionally across all six adiposity indicators (**Fig. 4c**). Trait-by-trait "
-    f"profiles showed that *FTO* acts across all six indicators (strongest on ASAT and BMI), whereas *TMEM18* "
-    f"and *SNRPC* act predominantly on BMI, BF%, and subcutaneous depots with near-null VAT effects. Four-model "
-    f"sensitivity (primary M1, two-factor M2a, five-trait excluding WHR, and BMI-only) yielded consistent "
-    f"adiposity-associated proportions across specifications: *FTO* 62.4–73.7%, *TMEM18* 58.4–66.7%, and "
-    f"*SNRPC* 33.0–44.8% (Supplementary Table 7)."
+    f"Using authoritative GenomicSEM userGWAS() estimates, {v31_cls['official_qsnp']['n_gws_all_427_official']}/427 "
+    f"AF lead loci (compared with {v31_cls['official_qsnp']['n_gws_all_427_analytic']}/427 under the analytical "
+    f"approximation) showed genome-wide significant *Q*_{{SNP}} heterogeneity (*P* < 5 × 10^(−8), df = 5), "
+    f"including four of the 13 primary adiposity-associated loci: *FTO* rs1421085 (*P* = 1.12 × 10^(−21)), "
+    f"*GNPDA2* rs13130484 (*P* = 1.90 × 10^(−8)), *TMEM18* rs13012571 (*P* = 9.04 × 10^(−36)), and *SNRPC* "
+    f"rs9462007 (*P* = 1.64 × 10^(−11); **Fig. 4c**). Trait-by-trait profiles showed that *FTO* acts across all "
+    f"six indicators (strongest on ASAT and BMI), whereas *GNPDA2*, *TMEM18*, and *SNRPC* act predominantly on "
+    f"BMI, BF%, and subcutaneous depots with weaker or null VAT effects. Four-model sensitivity (primary M1, "
+    f"two-factor M2a, five-trait excluding WHR, and BMI-only) yielded stable adiposity-associated proportions "
+    f"across specifications: *FTO* 62.4–73.7%, *GNPDA2* 61.5–66.4%, *TMEM18* 58.4–66.7%, and *SNRPC* 33.0–44.8% "
+    f"(Supplementary Table 7)."
 )
 
-add_heading(doc, "FAM13B LAA cis-eQTL unmasking, fine-mapping, and seven-tissue colocalisation", level=2)
+add_heading(doc, "Atrial cis-eQTL colocalisation, cross-cohort FAM13B diagnostics, and unified seven-tissue profiling", level=2)
 add_main_para(
-    f"To test how subtracting common adiposity alters atrial regulatory mapping, we benchmarked residual AF "
+    f"To examine how subtracting common adiposity affects atrial regulatory mapping, we benchmarked residual AF "
     f"against raw AF in human LAA cis-eQTL cohorts (≥20 overlapping SNPs)^[{cite('leblanc2024')}]. In European "
-    f"CTSN LAA tissue (*n* = 62), residual AF produced 46 strong colocalisations (45 genes; PP.H4 ≥ 0.80): "
-    f"43 shared with raw AF, 6 attenuated relative to raw AF, and 2 newly unmasked above PP.H4 = 0.80 "
-    f"(*FAM13B* and *HIVEP3*). Six residual AF LAA effector genes (*MYOZ1*, *SPON1*, *GNB4*, *SPATS2L*, "
-    f"*LINC01629*, and *RP11-7F17.1*) replicated across ancestry in East Asian Harbin LAA tissue (*n* = 65; "
-    f"79–227 SNPs) with concordant expression directions (**Fig. 5b**)."
+    f"CTSN LAA tissue (*n* = 62), residual AF yielded 46 colocalisations (45 genes; PP.H4 ≥ 0.80): 43 shared "
+    f"with raw AF, 6 attenuated relative to raw AF, and 2 shifted above PP.H4 = 0.80 (*FAM13B* and *HIVEP3*). "
+    f"Six residual AF LAA effector genes (*MYOZ1*, *SPON1*, *GNB4*, *SPATS2L*, *LINC01629*, and *RP11-7F17.1*) "
+    f"replicated across ancestry in East Asian Harbin LAA tissue (*n* = 65; 79–227 SNPs) with concordant "
+    f"expression directions (**Fig. 5b**)."
 )
 add_main_para(
-    f"Fine-mapping with SuSiE^[{cite('wang2020')}], multi-signal coloc.susie^[{cite('wallace2021')}], "
-    f"*p*_{{12}} prior sensitivity, and independent GTEx v8 Heart Atrial Appendage replication (*n* = 372)^[{cite('gtex2020','kerimov2021')}] "
-    f"clearly separated the two unmasked loci (**Fig. 6**). At *FAM13B* (chr5q31, lead finding), "
-    f"subtracting common adiposity increased CTSN LAA coloc.abf PP.H4 from {fmt_num(fam_ctsn_1e5['raw_PP_H4'], 4)} "
-    f"to {fmt_num(fam_ctsn_1e5['res_PP_H4'], 4)} (*n* = 105 SNPs; verified under full userGWAS() at "
-    f"{fmt_num(v_ug['coloc_usergwas_verification']['FAM13B']['usergwas_PP_H4'], 4)}), and this elevation held "
-    f"under a tenfold stricter prior (*p*_{{12}} = 10^(−6): {fmt_num(fam_ctsn_1e6['raw_PP_H4'], 4)} to "
-    f"{fmt_num(fam_ctsn_1e6['res_PP_H4'], 4)}). Multi-signal coloc.susie confirmed the unmasking in CTSN "
-    f"(max PP.H4 {fmt_num(v_fm['FAM13B']['ctsn_susie']['coloc_susie_raw']['max_PP_H4'], 4)} to "
-    f"{fmt_num(v_fm['FAM13B']['ctsn_susie']['coloc_susie_res']['max_PP_H4'], 4)}, credible-set pair "
-    f"rs3756687/rs7722600). *FAM13B* replicated in GTEx v8 Heart Atrial Appendage (*n* = 302 SNPs; "
-    f"coloc.abf {fmt_num(fam_gtex_1e5['raw_PP_H4'], 4)} to {fmt_num(fam_gtex_1e5['res_PP_H4'], 4)}; "
-    f"coloc.susie {fmt_num(v_fm['FAM13B']['gtex_haa_susie']['coloc_susie_raw']['max_PP_H4'], 4)} to "
-    f"{fmt_num(v_fm['FAM13B']['gtex_haa_susie']['coloc_susie_res']['max_PP_H4'], 4)}, pair rs9327807/rs2040862) "
-    f"and was cardiac-specific across seven GTEx tissues (Heart Atrial Appendage PP.H4 = "
-    f"{fmt_num(fam_gtex_1e5['res_PP_H4'], 4)}, Heart Left Ventricle = 0.9303, Artery Aorta = 0.1405, "
-    f"Subcutaneous Adipose = 0.0370, Skeletal Muscle = 0.0363; **Fig. 6a,c**). By contrast, *HIVEP3* (chr1p34) "
-    f"was a suggestive, CTSN-specific, prior-sensitive signal: CTSN coloc.abf rose from "
-    f"{fmt_num(hiv_ctsn_1e5['raw_PP_H4'], 4)} to {fmt_num(hiv_ctsn_1e5['res_PP_H4'], 4)} at *p*_{{12}} = 10^(−5) "
-    f"(*n* = 146 SNPs) but dropped to {fmt_num(hiv_ctsn_1e6['res_PP_H4'], 4)} at *p*_{{12}} = 10^(−6), yielded "
-    f"zero SuSiE eQTL credible sets, and did not replicate in GTEx v8 Heart Atrial Appendage (PP.H4 = "
-    f"{fmt_num(hiv_gtex_1e5['res_PP_H4'], 4)}; **Fig. 6b,d**, Supplementary Table 8)."
+    f"To evaluate cross-cohort consistency at *FAM13B* (chr5q31) and *HIVEP3* (chr1p34) without SNP-set "
+    f"differences, we constructed a single unified SNP set present across discovery raw AF, discovery residual "
+    f"AF, UK Biobank raw AF, UK Biobank residual AF, CTSN LAA eQTL, GTEx v8 Heart Atrial Appendage eQTL "
+    f"(*n* = 372)^[{cite('gtex2020','kerimov2021')}], and 1000 Genomes European LD (*n* = 104 SNPs at *FAM13B*; "
+    f"*n* = 68 SNPs at *HIVEP3*; **Fig. 6**, Supplementary Table 8). At *FAM13B*, discovery subtraction increased "
+    f"coloc.abf PP.H4 from 0.1689 to 0.9984 in CTSN (*p*_{{12}} = 10^(−6): 0.0199 to 0.9847; coloc.susie "
+    f"0.3266 to 0.9956) and from 0.2801 to 0.9945 in GTEx v8 Heart Atrial Appendage (coloc.susie 0.1333 to "
+    f"0.9746; note that on the broader 302-SNP GTEx window, raw AF already reached PP.H4 = 0.9906, so subtraction "
+    f"did not discover *FAM13B* de novo). Crucially, this colocalisation shift did not replicate in UK Biobank: "
+    f"UKB raw versus residual AF yielded PP.H4 = 0.0539 versus 0.0555 in CTSN (coloc.susie 0.5917 vs 0.5823) and "
+    f"0.2836 versus 0.2854 in GTEx (coloc.susie 0.1204 vs 0.1220). Power diagnostics ruled out underpowering in "
+    f"UK Biobank (*N*_{{eff}} = 131,540; 100.0% power at *P* < 5 × 10^(−8); observed UKB residual *Z* = 9.73, "
+    f"*P* = 2.2 × 10^(−22) at eQTL lead rs3756687 and *Z* = 10.84, *P* = 2.3 × 10^(−27) at rs6864727). Instead, "
+    f"LD and approximate conditional analysis revealed allelic heterogeneity between two correlated haplotypes "
+    f"(rs6864727 and the CTSN/GTEx eQTL haplotype rs3756687/rs7722600; *r*^(2) = 0.410): in discovery, subtraction "
+    f"nudged the regional lead by Δ*Z* = 0.06 (*Z* = 18.32 vs 18.26) onto rs3756687 (and conditioning discovery "
+    f"raw AF on the regional adiposity lead rs4835662 similarly raised PP.H4 to 0.9942 in CTSN and 0.9841 in "
+    f"GTEx), whereas in UK Biobank rs6864727 remained dominant before and after subtraction, and conditioning on "
+    f"the eQTL lead left substantial secondary AF signals in both discovery (*P* = 1.0 × 10^(−17)) and UK Biobank "
+    f"(*P* = 1.7 × 10^(−9)). Thus, *FAM13B* represents a cohort-sensitive colocalisation shift at an allelically "
+    f"heterogeneous locus with prior experimental AF evidence^[{cite('tchou2023')}] that awaits independent "
+    f"fine-mapping validation. At *HIVEP3*, discovery CTSN PP.H4 rose from 0.4701 to 0.8709 (0.4028 at "
+    f"*p*_{{12}} = 10^(−6)) with zero SuSiE eQTL credible sets, did not replicate in GTEx (PP.H4 = 0.0476), and "
+    f"was underpowered in UK Biobank (0.9% power at *P* < 5 × 10^(−8); UKB PP.H4 ≤ 0.0021)."
 )
 add_main_para(
-    f"To place LAA colocalisation in a multi-tissue context without relying on a single cardiac tissue, we "
-    f"evaluated matched-locus colocalisation across 44 LD-independent AF/adiposity loci and seven GTEx v8 "
-    f"tissues (Heart Atrial Appendage, Heart Left Ventricle, Subcutaneous Adipose, Visceral Omentum Adipose, "
-    f"Brain Hypothalamus, Artery Aorta, and Skeletal Muscle; **Fig. 5a**, Supplementary Table 9). Across "
-    f"cardiac versus metabolic/neural tissues at PP.H4 ≥ 0.80, residual AF yielded {ct_80['Residual_Cardiac']} "
-    f"cardiac versus {ct_80['Residual_MetabolicNeural']} metabolic/neural colocalisations (65.8% cardiac), "
-    f"compared with {ct_80['Adiposity_Cardiac']} versus {ct_80['Adiposity_MetabolicNeural']} (52.6% cardiac) "
-    f"for common adiposity (Fisher exact OR = {fmt_num(ct_80['odds_ratio'], 2)}, *P* = {fmt_p(ct_80['p_value'])}; "
-    f"at PP.H4 ≥ 0.50: {ct_50['Residual_Cardiac']} vs {ct_50['Residual_MetabolicNeural']} compared with "
-    f"{ct_50['Adiposity_Cardiac']} vs {ct_50['Adiposity_MetabolicNeural']}, OR = {fmt_num(ct_50['odds_ratio'], 2)}, "
-    f"*P* = {fmt_p(ct_50['p_value'])}). While residual AF showed a cardiac-leaning trend, the tissue "
-    f"contrast did not reach statistical significance, and common-adiposity variants exhibited substantial "
-    f"multi-tissue cis-regulatory sharing across both adipose and cardiac tissues. Pathway enrichment "
-    f"(g:Profiler GO:BP) separated residual AF lead genes (cardiac muscle development, myofibril "
-    f"assembly) from common adiposity lead genes (nervous system development, neurogenesis; **Fig. 5d**), "
-    f"and Open Targets v4 tractability queries highlighted hypothesis-generating candidates across both axes, "
-    f"including atrial *IGF1R* and metabolic *PPARG* and *FTO* (**Fig. 5c**)."
+    f"To test multi-tissue specificity without denominator bias across GWAS streams, we collapsed the 44 matched "
+    f"loci into 43 LD-independent loci (*r*^(2) < 0.1, >500 kb; merging rs4578216/*PMVK* and rs34201109/*ASH1L*) "
+    f"and evaluated all three GWAS streams on an identical paired denominator of 5,458 (LD-locus × tissue × gene) "
+    f"tuples across seven GTEx v8 tissues (≥20 common SNPs, stream-agnostic eQTL *P* < 0.01; **Fig. 5a**, "
+    f"Supplementary Table 9). At PP.H4 ≥ 0.80, residual AF colocalised at 14/43 cardiac versus 8/43 "
+    f"metabolic/neural LD-independent loci (63.6% cardiac; 24 vs 12 gene-tissue pairs), compared with 12/43 "
+    f"versus 8/43 (60.0% cardiac; 20 vs 18 gene-tissue pairs) for common adiposity and 17/43 versus 10/43 (63.0%) "
+    f"for raw AF. Locus-clustered resampling (10,000 bootstrap draws and 10,000 paired locus permutations) "
+    f"confirmed no statistically significant cardiac enrichment for residual AF over common adiposity "
+    f"(locus-level difference-in-differences = +0.047, 95% bootstrap CI −0.163 to +0.256, two-sided permutation "
+    f"*P* = 0.823; at PP.H4 ≥ 0.50: difference-in-differences = +0.116, 95% CI −0.047 to +0.279, permutation "
+    f"*P* = 0.296). Descriptively, *FAM13B* colocalised in cardiac tissues in discovery but not non-cardiac "
+    f"tissues; overall, however, seven-tissue profiling supports only a modest, non-significant cardiac-leaning "
+    f"trend alongside broad multi-tissue regulatory sharing. Pathway enrichment (g:Profiler GO:BP) separated "
+    f"residual AF lead genes (cardiac muscle development, myofibril assembly) from common adiposity lead genes "
+    f"(nervous system development, neurogenesis; **Fig. 5d**), and Open Targets v4 tractability queries "
+    f"highlighted hypothesis-generating candidates across both axes (*IGF1R*, *PPARG*, *FTO*; **Fig. 5c**)."
 )
 
 add_heading(doc, "Discussion", level=1)
 add_main_para(
-    f"Three findings emerge from this genomic decomposition of AF and adiposity. First, shared genetic risk "
-    f"between adiposity and AF is captured primarily by a common adiposity factor explaining "
-    f"{fmt_num(sp_yuan['M1']['pct_h2_explained'], 2)}% of AF SNP heritability in discovery and "
+    f"This summary-statistic genomic decomposition provides a quantitative account of how European genetic "
+    f"liability to AF partitions relative to adiposity. First, a common adiposity factor explains "
+    f"{fmt_num(sp_yuan['M1']['pct_h2_explained'], 2)}% of discovery AF SNP heritability and "
     f"{fmt_num(sp_ukb['M1']['pct_h2_explained'], 2)}% in UK Biobank, consistent with zero-UK Biobank BMI "
-    f"sensitivity analyses^[{cite('locke2015')}] and a randomised trial^[{cite('abed2013')}] and prospective cohort follow-up^[{cite('pathak2015')}] showing that overall weight reduction "
-    f"reduces AF burden. Although central/visceral and subcutaneous/peripheral "
-    f"factors showed no detectable difference in discovery or UK Biobank, high inter-factor collinearity "
-    f"(*r* = 0.926) limited statistical power to exclude differences smaller than 0.504–0.666 SD. The "
-    f"significant central-over-subcutaneous point estimate observed in FinnGen R13 warrants caution: it did "
-    f"not replicate in UK Biobank and may reflect cohort-specific ascertainment, Finnish population structure, "
-    f"or collinearity instability. Likewise, near-null effects of BMI- and height-adjusted MRI depots (<0.8% "
-    f"joint *R*^(2)) should be interpreted with awareness of potential collider bias induced by conditioning "
-    f"heritable imaging traits on BMI^[{cite('aschard2015')}]. Whole-body MRI traits also do not directly "
-    f"measure epicardial adipose tissue (EAT), a local cardiac fat depot implicated in paracrine atrial "
-    f"fibrosis and conduction slowing^[{cite('wong2017_eat')}]; large-scale EAT GWAS will be required to test "
-    f"whether local cardiac fat carries adiposity-independent genetic effects."
+    f"sensitivity ({fmt_num(nonukb['AF_UKB']['r2_pct'], 2)}%). In contrast, unadjusted central/visceral and "
+    f"subcutaneous/peripheral factors were tightly correlated (*r* = {fmt_num(m2a_cor_val, 3)}) and showed no "
+    f"detectable difference in discovery or UK Biobank, although equivalence testing showed that our 80%-power "
+    f"minimum detectable difference was {fmt_num(pow_yuan['mdd_80pct_power_std'], 3)} SD in discovery "
+    f"({fmt_num(pow_ukb['mdd_80pct_power_std'], 3)} SD in UK Biobank), meaning modest depot-specific effects "
+    f"cannot be excluded. BMI- and height-adjusted MRI depots jointly explained only "
+    f"{fmt_num(adj_ci_yuan['joint_R2_pct'], 2)}% (95% CI {fmt_num(adj_ci_yuan['ci95_lo_pct'], 2)}–"
+    f"{fmt_num(adj_ci_yuan['ci95_hi_pct'], 2)}%) of AF heritability, while epicardial adipose tissue (EAT)—which "
+    f"cannot be resolved from abdominal MRI—remains an important unmeasured local depot^[{cite('wong2017_eat')}]. "
+    f"The modest FinnGen R13 central-versus-subcutaneous difference (*P* = 0.014) should be viewed cautiously "
+    f"because FinnGen R12 contributed to discovery AF and cohort-specific ascertainment or collider effects "
+    f"cannot be excluded."
 )
 add_main_para(
-    f"Second, {fmt_num(h2_rec['ratio_h2_res_over_total']*100, 2)}% of AF SNP heritability operates "
-    f"independently of the modelled common adiposity factor, closely matching the structural expectation "
-    f"1 − *R*^(2) = {fmt_num(h2_rec['one_minus_M1_R2']*100, 2)}% and replicating across 98.5% of lead loci "
-    f"in UK Biobank internal decomposition. At the locus level, 378 of 427 AF leads had no statistically "
-    f"detectable common-adiposity-associated component, whereas 13 loci carried ≥20% adiposity-associated "
-    f"proportions (led by *FTO*, *GNPDA2*, and *TMEM18*). Twelve of those 13 loci retained nominal direct AF "
-    f"associations, and *FTO*, *TMEM18*, and *SNRPC* showed significant *Q*_{{SNP}} heterogeneity across the "
-    f"six adiposity traits, showing that pleiotropic loci rarely fit a single-mediator model^[{cite('claussnitzer2015')}]. "
-    f"In UK Biobank internal decomposition, unstable ratios >100% at *FTO* and *GNPDA2* illustrate why "
-    f"locus-level mediation ratios should be interpreted alongside residual effect attenuation and bootstrap "
-    f"confidence intervals rather than as literal percentages."
+    f"Second, the remaining {fmt_num(h2_rec['ratio_h2_res_over_total']*100, 2)}% of AF SNP heritability "
+    f"represents genetic variance not explained by the modelled common adiposity factor. This residual quantity "
+    f"should not be equated with atrial-intrinsic biology alone, as it also encompasses unmodelled metabolic, "
+    f"haemodynamic, inflammatory, and structural pathways. At the variant level, 13 of 427 AF lead loci met "
+    f"Bonferroni adiposity-associated criteria (*FTO*, *GNPDA2*, and *TMEM18* exceeding 50%), while 111 of the "
+    f"378 loci not meeting Bonferroni criteria still showed nominal indirect effects (*P* < 0.05; 75 at "
+    f"BH-FDR < 0.05), underscoring a continuous rather than binary architecture. Four of the 13 primary loci "
+    f"(*FTO*, *GNPDA2*, *TMEM18*, and *SNRPC*) displayed official *Q*_{{SNP}} heterogeneity, confirming that "
+    f"their adiposity effects are trait-specific yet their AF proportions remain stable across four model "
+    f"specifications."
 )
 add_main_para(
-    f"Third, subtracting common adiposity unmasked a cardiac-specific LAA cis-eQTL colocalisation at *FAM13B* "
-    f"that withstood conservative prior sensitivity, multi-signal coloc.susie fine-mapping, and independent "
-    f"GTEx v8 Heart Atrial Appendage replication. Experimental work has shown that reduced *FAM13B* expression "
-    f"alters late sodium current and cardiomyocyte calcium handling and increases pacing-induced arrhythmia "
-    f"susceptibility in *Fam13b* knockout mice^[{cite('tchou2023')}], providing direct biological support for "
-    f"this human genetic prioritisation. Conversely, *HIVEP3* was sensitive to prior specification and did not "
-    f"replicate in GTEx v8, so it should be regarded as a suggestive CTSN-specific candidate pending larger "
-    f"atrial eQTL cohorts. Across seven GTEx tissues, the absence of a statistically significant cardiac "
-    f"versus metabolic/neural enrichment contrast (OR = 1.72, *P* = 0.351) corrects an oversimplified "
-    f"tissue-dichotomy view: common-adiposity variants share cis-regulatory effects across adipose and "
-    f"cardiac tissues alike. Open Targets annotations (*IGF1R*, *PPARG*, *FTO*) serve for hypothesis "
-    f"generation only and require dedicated mechanistic and clinical validation^[{cite('buniello2025','lotta2017_pparg','igf1_af')}]."
+    f"Third, our unified-SNP-set cross-cohort colocalisation analysis tempers over-interpretation of genetic "
+    f"subtraction for eQTL unmasking. Although *FAM13B* is an established experimental AF effector gene whose "
+    f"knockout alters late sodium current and cardiomyocyte calcium handling in mice^[{cite('tchou2023')}], "
+    f"the sharp discovery colocalisation jump (0.1689 to 0.9984 in CTSN) did not replicate in fully powered "
+    f"UK Biobank internal decomposition (0.0539 to 0.0555) and instead reflected a small lead-SNP shift between "
+    f"two correlated haplotypes (*r*^(2) = 0.410) in an allelically heterogeneous region. Together with the "
+    f"non-significant unified seven-tissue cardiac enrichment contrast (locus-clustered permutation *P* = 0.823) "
+    f"and the non-replicated *HIVEP3* signal, these results show that *FAM13B* should be viewed as a "
+    f"cohort-sensitive colocalisation change awaiting independent fine-mapping validation rather than a "
+    f"subtraction-discovered cardiac-specific mechanism. Open Targets annotations (*IGF1R*, *PPARG*, *FTO*) "
+    f"likewise serve strictly for hypothesis generation^[{cite('buniello2025','lotta2017_pparg','igf1_af')}]."
 )
 add_main_para(
-    f"Several limitations merit consideration. Our primary GWAS analyses are restricted to European-ancestry "
-    f"cohorts (with East Asian replication limited to Harbin LAA eQTLs), so trans-ancestry Genomic SEM "
-    f"decompositions are needed as non-European MRI adiposity GWAS mature. Sample overlap between UK Biobank "
-    f"adiposity GWAS and UK Biobank AF was modelled via LDSC intercepts and checked with zero-UK Biobank BMI, "
-    f"yet subtle residual bias from unmeasured shared phenotypes cannot be excluded. Combining Genomic SEM, "
-    f"internal decomposition replication, and multi-tissue fine-mapping clarifies how systemic adiposity and "
-    f"intrinsic atrial pathways jointly shape AF risk and nominates *FAM13B* as a high-confidence atrial "
-    f"effector gene for translational follow-up."
+    f"Several limitations warrant emphasis. First, all analyses are secondary reanalyses of publicly available "
+    f"summary-level GWAS and eQTL statistics without individual-level clinical data or new experimental "
+    f"validation, and primary GWAS cohorts are restricted to European ancestry (with East Asian replication "
+    f"limited to Harbin LAA eQTLs). Second, discovery and UK Biobank internal decompositions share the same six "
+    f"adiposity GWAS inputs, so indirect-effect concordance is partly structural rather than independent. "
+    f"Third, the cross-cohort discrepancy at *FAM13B* demonstrates that single-causal colocalisation can be "
+    f"highly sensitive to small Z-score differences in allelically heterogeneous regions. Fourth, LDSC "
+    f"intercepts and zero-UK Biobank BMI sensitivity mitigate but cannot completely eliminate subtle bias from "
+    f"sample overlap or unmeasured confounders. Within these bounds, quantifying the ~7% common-adiposity "
+    f"share of AF heritability and mapping variant-level heterogeneity across 427 loci provides a transparent "
+    f"statistical foundation for future multi-ancestry and mechanistic AF studies."
 )
 
 t1_rows = [
@@ -885,7 +920,7 @@ for r in v_sen["top13_with_ci"]:
     snp = r["SNP"]
     u = ukb_by_snp[snp]
     l = loci_by_snp[snp]
-    q_flag = "†" if float(r.get("Q_SNP_P", 1.0)) < 5e-8 else ""
+    q_flag = "†" if float(l["Q_SNP_P"]) < 5e-8 else ""
     ukb_prop = f"{fmt_num(u['prop_adip_UKB']*100, 1)}%"
     if u["prop_adip_UKB"] > 1.0:
         ukb_prop += "‡"
@@ -900,10 +935,10 @@ for r in v_sen["top13_with_ci"]:
     ])
 add_sci_three_line_table(
     doc,
-    "Table 2 | Variant-level decomposition of the 13 atrial fibrillation lead loci with ≥20% common-adiposity-associated proportions, 95% bootstrap confidence intervals, and UK Biobank internal decomposition replication.",
+    "Table 2 | Variant-level decomposition of the 13 atrial fibrillation lead loci meeting Bonferroni adiposity-associated criteria, 95% bootstrap confidence intervals, and UK Biobank internal decomposition.",
     ["Locus (lead SNP)", "Discovery *β*_{total}", "Discovery *β*_{direct}", "Direct *P*", "Adiposity prop. (95% CI)", "UKB *β*_{res} (*P*)", "UKB prop."],
     t2_rows,
-    footnote="All effects are oriented to the harmonised effect allele (A1); adiposity-associated proportions and *P* values are invariant to allele orientation. †Genome-wide significant *Q*_{SNP} heterogeneity across the six adiposity traits (*P* < 5 × 10^(−8), df = 5). ‡Ratios >100% in UK Biobank arise when the denominator *β*_{total,UKB} is close to zero and indicate attenuation of the residual UK Biobank AF effect rather than a literal proportion >100%. All 13 loci show concordant indirect effect directions in UK Biobank (13/13).",
+    footnote="All effects are oriented to the harmonised effect allele (A1); adiposity-associated proportions and *P* values are invariant to allele orientation. †Genome-wide significant *Q*_{SNP} heterogeneity across the six adiposity traits (*P* < 5 × 10^(−8), df = 5). ‡Ratios >100% in UK Biobank arise when the denominator *β*_{total,UKB} is close to zero and indicate attenuation of the residual UK Biobank AF effect rather than a literal proportion >100%. †Authoritative GenomicSEM userGWAS() *Q*_{SNP} *P* < 5 × 10^(−8) (df = 5; 4/13 loci: *FTO*, *GNPDA2*, *TMEM18*, *SNRPC*). Because discovery and UK Biobank decompositions share the same six adiposity GWAS inputs, indirect-effect directional concordance (13/13) is structurally expected and is not treated as independent replication.",
     col_widths=[1.35, 0.78, 0.78, 0.78, 1.35, 1.12, 0.74], font_size=7.6, keep_table_together=True
 )
 
@@ -944,37 +979,48 @@ add_rich_para(
 add_heading(doc, "GWAS-by-subtraction, UK Biobank internal decomposition, and variant-level uncertainty", level=2)
 add_rich_para(
     doc,
+    f"All analyses were conducted exclusively on publicly available summary-level GWAS and eQTL statistics. "
     f"Genome-wide GWAS-by-subtraction^[{cite('demange2021')}] decomposed each HapMap3 variant's discovery AF "
     f"effect into a common-adiposity-associated indirect component (*β*_{{indirect}} = *γ* × *β*_{{adip}}) and "
-    f"a residual AF direct component (*β*_{{direct}} = *β*_{{total}} − *β*_{{indirect}}) independent of the "
-    f"modelled common adiposity factor. Analytical SNP-level estimates and *Q*_{{SNP}} heterogeneity statistics "
-    f"(df = 5) were verified against full GenomicSEM userGWAS() across all 427 discovery AF lead SNPs and "
-    f"723 regional SNPs around *FAM13B* and *HIVEP3*. Independent lead loci were clumped in PLINK 1.9 "
-    f"(*r*^(2) < 0.1, 500 kb)^[{cite('chang2015')}]. To replicate the decomposition directly, the identical "
-    f"M1 GWAS-by-subtraction pipeline was executed internally on UK Biobank EUR AF (1,114,315 SNPs). For all "
-    f"427 AF lead loci, 95% confidence intervals for the adiposity-associated proportion (*β*_{{indirect}} / "
-    f"*β*_{{total}}) were estimated via both delta-method and parametric bootstrap resampling (5,000 draws), "
-    f"accompanied by threshold sensitivity (10%, 20%, 30%, 50% at FDR < 0.05) and four-model sensitivity "
-    f"(M1, M2a, five-trait excluding WHR, and BMI-only) for the three *Q*_{{SNP}}-heterogeneous loci."
+    f"a residual AF direct component (*β*_{{direct}} = *β*_{{total}} − *β*_{{indirect}}) not explained by the "
+    f"modelled common adiposity factor. Analytical SNP-level estimates were verified against full GenomicSEM "
+    f"userGWAS() across all 427 discovery AF lead SNPs and 723 regional SNPs around *FAM13B* and *HIVEP3*; "
+    f"official GenomicSEM userGWAS() *Q*_{{SNP}} statistics (df = 5) were used as authoritative throughout "
+    f"(33/427 genome-wide significant at *P* < 5 × 10^(−8), including 4/13 primary adiposity-associated loci). "
+    f"Independent lead loci were clumped in PLINK 1.9 (*r*^(2) < 0.1, 500 kb)^[{cite('chang2015')}]. Loci were "
+    f"stratified strictly by Bonferroni-adjusted criteria (*α* = 0.05 / 427 = 1.17 × 10^(−4)): adiposity-associated "
+    f"(*P*_{{indirect}} < *α* and *P*_{{direct}} ≥ *α*, *n* = 13), shared concordant (*P*_{{indirect}} < *α*, "
+    f"*P*_{{direct}} < *α*, same sign, *n* = 26), discordant/antagonistic (*P*_{{indirect}} < *α*, "
+    f"*P*_{{direct}} < *α*, opposite sign, *n* = 10), and not meeting Bonferroni adiposity-associated criteria "
+    f"(*P*_{{direct}} < *α* and *P*_{{indirect}} ≥ *α*, *n* = 378). To benchmark replication, the identical "
+    f"M1 GWAS-by-subtraction pipeline was executed internally on UK Biobank EUR AF (1,114,315 SNPs; *N*_{{eff}} = "
+    f"131,540) and compared side-by-side against raw AF replication across all 425 testable discovery AF loci "
+    f"and 266 residual AF leads. For all 427 AF lead loci, 95% confidence intervals for *β*_{{indirect}} / "
+    f"*β*_{{total}} were computed via delta-method and parametric bootstrap resampling (10,000 draws), "
+    f"accompanied by proportion-threshold sensitivity (10%, 20%, 30%, 50%) and four-model sensitivity (M1, M2a, "
+    f"five-trait excluding WHR, and BMI-only) for all four official *Q*_{{SNP}}-heterogeneous loci (*FTO*, "
+    f"*GNPDA2*, *TMEM18*, and *SNRPC*)."
 )
 
-add_heading(doc, "LAA cis-eQTL colocalisation, SuSiE fine-mapping, and seven-tissue profiling", level=2)
+add_heading(doc, "LAA cis-eQTL colocalisation, unified-SNP-set conditional diagnostics, and seven-tissue profiling", level=2)
 add_rich_para(
     doc,
     f"Bayesian colocalisation (coloc.abf, default priors *p*_{{1}} = 10^(−4), *p*_{{2}} = 10^(−4), "
     f"*p*_{{12}} = 10^(−5))^[{cite('giambartolomei2014')}] was performed between raw AF, residual AF, and "
     f"common adiposity against European CTSN (*n* = 62) and East Asian Harbin (*n* = 65) human LAA cis-eQTL "
-    f"cohorts^[{cite('leblanc2024')}] (±500 kb windows, ≥20 overlapping SNPs; ±100 kb sensitivity). For the "
-    f"two unmasked loci (*FAM13B* and *HIVEP3*), we performed *p*_{{12}} sensitivity "
-    f"(10^(−6), 10^(−5), 5 × 10^(−5), 10^(−4)), SuSiE fine-mapping^[{cite('wang2020')}] using 1000 Genomes "
-    f"European LD matrices, multi-signal coloc.susie^[{cite('wallace2021')}], and replication in GTEx v8 "
-    f"Heart Atrial Appendage (*n* = 372) from the EBI eQTL Catalogue^[{cite('gtex2020','kerimov2021')}]. "
-    f"Cross-tissue specificity was evaluated across 44 matched LD-independent loci and seven GTEx v8 tissues "
-    f"(Heart Atrial Appendage, Heart Left Ventricle, Subcutaneous Adipose, Visceral Omentum Adipose, Brain "
-    f"Hypothalamus, Artery Aorta, and Skeletal Muscle) using two-sided Fisher's exact tests comparing cardiac "
-    f"versus metabolic/neural domains at PP.H4 ≥ 0.80 and ≥ 0.50. Functional enrichment used g:Profiler "
-    f"(GO:BP, Benjamini–Hochberg FDR < 0.05)^[{cite('kolberg2023')}], and hypothesis-generating tractability "
-    f"annotations were queried via Open Targets Platform v4^[{cite('buniello2025')}]."
+    f"cohorts^[{cite('leblanc2024')}] (±500 kb windows, ≥20 overlapping SNPs). For *FAM13B* and *HIVEP3*, we "
+    f"constructed a single unified SNP set present in all six datasets (discovery raw/residual AF, UK Biobank "
+    f"raw/residual AF, CTSN LAA, GTEx v8 Heart Atrial Appendage *n* = 372^[{cite('gtex2020','kerimov2021')}]) "
+    f"and 1000 Genomes European LD (*n* = 104 and 68 SNPs), and ran coloc.abf (*p*_{{12}} = 10^(−5) and 10^(−6)), "
+    f"SuSiE^[{cite('wang2020')}]/coloc.susie^[{cite('wallace2021')}], approximate single-SNP conditional "
+    f"colocalisation using 1000 Genomes European LD, and UK Biobank statistical power diagnostics. For "
+    f"cross-tissue profiling, the 44 matched loci were collapsed to 43 LD-independent loci (*r*^(2) < 0.1, >500 kb) "
+    f"and evaluated across seven GTEx v8 tissues on an identical paired denominator (5,458 LD-locus × tissue × "
+    f"gene tuples with ≥20 common SNPs across all three GWAS streams and stream-agnostic eQTL *P* < 0.01). "
+    f"Cardiac versus metabolic/neural domain contrasts were tested via locus-clustered bootstrap (10,000 resamples) "
+    f"and paired locus-level permutation (10,000 permutations) at PP.H4 ≥ 0.80 and ≥ 0.50. Functional enrichment "
+    f"used g:Profiler (GO:BP, Benjamini–Hochberg FDR < 0.05)^[{cite('kolberg2023')}], and hypothesis-generating "
+    f"tractability annotations were queried via Open Targets Platform v4^[{cite('buniello2025')}]."
 )
 
 add_heading(doc, "Ethics, reporting, and use of artificial intelligence", level=2)
@@ -1001,7 +1047,7 @@ add_rich_para(
     "Biobank EUR replication AF (GCST90624414), FinnGen Release 13 (I9_AF, https://www.finngen.fi/en/access_results), "
     "CTSN and Harbin LAA cis-eQTL summary statistics (Leblanc et al., 2024), and GTEx v8 tissue cis-eQTLs "
     "(EBI eQTL Catalogue, GRCh38). All aggregate summary tables generated in this study are provided in "
-    "Supplementary Data 1–10 and in the public code repository."
+    "Supplementary Data 1–11 and in the public code repository."
 )
 
 add_heading(doc, "Code availability", level=1)
@@ -1051,32 +1097,34 @@ fig_legends = [
     "(showing no detectable difference in discovery or UK Biobank; 80%-power MDD = 0.504 and 0.666 SD), and "
     "Agrawal et al. BMI- and height-adjusted MRI fat depots. **b**, Standardised CFA factor loadings "
     "(*λ*_{STD} ± 95% CI) for M1 and M2a (*r* = 0.925, SE = 0.014).",
-    "**Figure 3 | Genome-wide GWAS-by-subtraction and UK Biobank internal decomposition replication.** "
-    "**a**, Mirrored Miami plot across 1,127,630 HapMap3 SNPs separating residual AF independent of modelled "
+    "**Figure 3 | Genome-wide GWAS-by-subtraction and UK Biobank internal decomposition benchmarking.** "
+    "**a**, Mirrored Miami plot across 1,127,630 HapMap3 SNPs separating residual AF not explained by modelled "
     "common adiposity (top; 266 lead loci, 92.94% *h*^(2) retained) from the common adiposity factor (bottom; "
-    "605 lead loci). **b**, Replication of all 266 discovery residual AF lead loci against UK Biobank internal "
-    "residual AF (*r* = 0.958; 262/266 same direction, 224/266 *P* < 0.05, 131/266 Bonferroni).",
-    "**Figure 4 | Variant-level decomposition, uncertainty intervals, and *Q*_{SNP} heterogeneity.** "
+    "605 lead loci). **b**, UK Biobank internal residual AF replication of all 266 discovery residual AF lead "
+    "loci (*r* = 0.958, 98.5% concordant) benchmarked side-by-side against raw AF replication (266 leads: "
+    "*r* = 0.957, 98.9% concordant; all 425 testable discovery AF loci: residual *r* = 0.944 vs raw *r* = 0.945).",
+    "**Figure 4 | Variant-level decomposition, uncertainty intervals, and official *Q*_{SNP} heterogeneity.** "
     "**a**, Direct residual AF versus adiposity-associated indirect effects across 427 discovery AF lead loci "
-    "(378 without statistically detectable common-adiposity-associated effects). **b**, Adiposity-associated "
-    "proportions with 95% bootstrap confidence intervals across the 13 loci with ≥20% components (†*Q*_{SNP} "
-    "*P* < 5 × 10^(−8); 13/13 directionally concordant in UK Biobank). **c**, Six-trait adiposity effect "
-    "profiles (*β* ± 95% CI) and four-model proportion ranges for the three *Q*_{SNP}-heterogeneous loci "
-    "(*FTO*, *SNRPC*, and *TMEM18*).",
-    "**Figure 5 | Multi-tissue GTEx v8 colocalisation, cross-ancestry LAA replication, tractability, and pathways.** "
-    "**a**, Seven-tissue GTEx v8 cis-eQTL colocalisation across 44 matched LD-independent loci for raw AF, "
-    "residual AF, and common adiposity (counts and eGene rates at PP.H4 ≥ 0.80; cardiac vs metabolic/neural "
-    "Fisher OR = 1.72, *P* = 0.351). **b**, Cross-ancestry LAA cis-eQTL replication between European CTSN "
-    "(*n* = 62) and East Asian Harbin (*n* = 65) cohorts (6/6 replicated genes with concordant direction). "
-    "**c**, Hypothesis-generating Open Targets v4 target tractability. **d**, g:Profiler GO:BP pathway "
-    "enrichment separating cardiac structural pathways (residual AF) from neurodevelopmental pathways (common adiposity).",
-    "**Figure 6 | Regional association, fine-mapping, and locus-compare colocalisation at *FAM13B* and *HIVEP3*.** "
-    "**a,b**, Stacked regional −log_{10}(*P*) tracks for raw AF, residual AF, European CTSN LAA cis-eQTL, and "
-    "GTEx v8 Heart Atrial Appendage cis-eQTL at **a**, *FAM13B* (chr5q31, lead finding) and **b**, *HIVEP3* "
-    "(chr1p34, suggestive CTSN-specific signal), coloured by 1000 Genomes European LD *r*^(2) to the regional "
-    "lead variant. **c,d**, Locus-compare scatter plots of residual AF versus CTSN LAA cis-eQTL −log_{10}(*P*) "
-    "for **c**, *FAM13B* and **d**, *HIVEP3*, annotated with coloc.abf, conservative *p*_{12} = 10^(−6), "
-    "coloc.susie, and GTEx v8 Heart Atrial Appendage PP.H4 values."
+    "(13 meeting Bonferroni adiposity-associated criteria, 26 shared concordant [6 ≥20%], 10 discordant, and "
+    "378 not meeting Bonferroni adiposity criteria [111 nominal *P* < 0.05, 75 BH-FDR < 0.05]). **b**, "
+    "Adiposity-associated proportions with 95% parametric bootstrap confidence intervals (10,000 draws) across "
+    "the 13 primary adiposity-associated loci (†authoritative GenomicSEM userGWAS() *Q*_{SNP} *P* < 5 × 10^(−8); "
+    "4/13). **c**, Six-trait adiposity effect profiles (*β* ± 95% CI) and four-model proportion ranges for all "
+    "four official *Q*_{SNP}-heterogeneous loci (*FTO*, *GNPDA2*, *SNRPC*, and *TMEM18*).",
+    "**Figure 5 | Unified seven-tissue GTEx v8 colocalisation, cross-ancestry LAA replication, tractability, and pathways.** "
+    "**a**, Seven-tissue GTEx v8 cis-eQTL colocalisation across 43 LD-independent loci on an identical paired "
+    "denominator (5,458 tuples; PP.H4 ≥ 0.80; residual AF vs common adiposity locus-clustered DiD = +0.047, "
+    "95% bootstrap CI −0.163 to +0.256, permutation *P* = 0.823). **b**, Cross-ancestry LAA cis-eQTL replication "
+    "between European CTSN (*n* = 62) and East Asian Harbin (*n* = 65) cohorts (6/6 replicated genes with "
+    "concordant direction). **c**, Hypothesis-generating Open Targets v4 target tractability. **d**, g:Profiler "
+    "GO:BP pathway enrichment.",
+    "**Figure 6 | Unified-SNP-set cross-cohort regional colocalisation at *FAM13B* and *HIVEP3*.** "
+    "**a,b**, Six stacked regional −log_{10}(*P*) tracks (Discovery Raw AF, Discovery Residual AF, UK Biobank "
+    "Raw AF, UK Biobank Residual AF, CTSN LAA cis-eQTL, and GTEx v8 Heart Atrial Appendage cis-eQTL) on the "
+    "identical unified SNP set for **a**, *FAM13B* (chr5q31, *n* = 104 SNPs) and **b**, *HIVEP3* (chr1p34, "
+    "*n* = 68 SNPs), coloured by 1000 Genomes European LD *r*^(2) to the discovery residual lead. **c,d**, "
+    "Unified-SNP-set coloc.abf PP.H4 (*p*_{12} = 10^(−5)) across all four GWAS streams and both atrial eQTL "
+    "cohorts for **c**, *FAM13B* and **d**, *HIVEP3*."
 ]
 for leg in fig_legends:
     add_rich_para(doc, leg, space_after=6, line_spacing=1.35, font_size=9.5)
@@ -1188,23 +1236,26 @@ st6_rows = []
 for _, r in thresh_df.iterrows():
     st6_rows.append([
         f"≥{int(r['prop_threshold_pct'])}%",
-        str(int(r["n_nominal_p05"])),
-        str(int(r["n_fdr_q05"])),
-        str(int(r["n_gws_5e8"])),
+        str(int(r["n_nom_indirect_ge_thr"])),
+        str(int(r["n_fdr_indirect_ge_thr"])),
+        str(int(r["n_bonf_indirect_ge_thr"])),
+        str(int(r["n_bonf_indirect_nonbonf_direct_ge_thr"])),
+        str(int(r["n_bonf_shared_concordant_ge_thr"])),
     ])
 add_sci_three_line_table(
     sdoc,
-    "Supplementary Table 6 | Threshold sensitivity for classifying adiposity-associated AF lead loci across proportion cutoffs (10%–50%).",
-    ["Proportion cutoff", "Nominal *P* < 0.05", "BH FDR < 0.05", "Genome-wide *P* < 5 × 10^(−8)"],
+    "Supplementary Table 6 | Threshold sensitivity for concordant adiposity-associated AF lead loci across proportion cutoffs (10%–50%).",
+    ["Cutoff", "Nominal *P*<0.05", "BH FDR<0.05", "Bonf. ind.", "Bonf. ind. & non-Bonf. dir.", "Shared concordant"],
     st6_rows,
-    footnote="Evaluated across all 427 discovery AF lead loci with concordant indirect effect directions.",
-    col_widths=[1.6, 1.6, 1.6, 1.7], font_size=8.2, keep_table_together=True
+    footnote="Evaluated across all 427 discovery AF lead loci with concordant indirect effect directions (Bonferroni *α* = 0.05/427 = 1.17 × 10^(−4)). At ≥20%, 19 concordant loci meet Bonferroni indirect significance: 13 in the primary adiposity-associated stratum plus 6 in the shared concordant stratum.",
+    col_widths=[0.75, 1.05, 1.00, 0.90, 1.50, 1.25], font_size=7.8, keep_table_together=True
 )
 
 st7_rows = []
 for _, r in qsnp3_df.iterrows():
     st7_rows.append([
         f"*{r['gene']}* ({r['SNP']})",
+        fmt_p(r["Q_SNP_P_official"]),
         f"{fmt_num(r['prop_M1_6trait']*100, 1)}%",
         f"{fmt_num(r['prop_M2a_2factor']*100, 1)}%",
         f"{fmt_num(r['prop_5trait_noWHR']*100, 1)}%",
@@ -1212,48 +1263,54 @@ for _, r in qsnp3_df.iterrows():
     ])
 add_sci_three_line_table(
     sdoc,
-    "Supplementary Table 7 | Four-model sensitivity of adiposity-associated proportions for the three *Q*_{SNP}-heterogeneous loci.",
-    ["Locus (lead SNP)", "Primary M1 (6-trait)", "Two-factor M2a", "5-trait (excl. WHR)", "BMI-only"],
+    "Supplementary Table 7 | Four-model sensitivity of adiposity-associated proportions for all four official *Q*_{SNP}-heterogeneous loci.",
+    ["Locus (lead SNP)", "Official *Q*_{SNP} *P*", "Primary M1", "Two-factor M2a", "5-trait (no WHR)", "BMI-only"],
     st7_rows,
-    footnote="All three loci had genome-wide significant *Q*_{SNP} heterogeneity (*P* < 5 × 10^(−8), df = 5).",
-    col_widths=[1.7, 1.2, 1.2, 1.3, 1.1], font_size=8.2, keep_table_together=True
+    footnote="Authoritative GenomicSEM userGWAS() *Q*_{SNP} heterogeneity (*P* < 5 × 10^(−8), df = 5; 4/13 primary adiposity-associated loci, 33/427 genome-wide).",
+    col_widths=[1.50, 1.05, 0.95, 1.05, 1.05, 0.85], font_size=7.8, keep_table_together=True
 )
 
-st8_rows = [
-    ["*FAM13B*", "CTSN LAA (n = 62)", "10^(−6)", fmt_num(fam_ctsn_1e6["raw_PP_H4"], 4), fmt_num(fam_ctsn_1e6["res_PP_H4"], 4), "—"],
-    ["*FAM13B*", "CTSN LAA (n = 62)", "10^(−5)", fmt_num(fam_ctsn_1e5["raw_PP_H4"], 4), fmt_num(fam_ctsn_1e5["res_PP_H4"], 4), f"{fmt_num(v_fm['FAM13B']['ctsn_susie']['coloc_susie_raw']['max_PP_H4'], 4)} → {fmt_num(v_fm['FAM13B']['ctsn_susie']['coloc_susie_res']['max_PP_H4'], 4)}"],
-    ["*FAM13B*", "GTEx v8 HAA (n = 372)", "10^(−6)", fmt_num(fam_gtex_1e6["raw_PP_H4"], 4), fmt_num(fam_gtex_1e6["res_PP_H4"], 4), "—"],
-    ["*FAM13B*", "GTEx v8 HAA (n = 372)", "10^(−5)", fmt_num(fam_gtex_1e5["raw_PP_H4"], 4), fmt_num(fam_gtex_1e5["res_PP_H4"], 4), f"{fmt_num(v_fm['FAM13B']['gtex_haa_susie']['coloc_susie_raw']['max_PP_H4'], 4)} → {fmt_num(v_fm['FAM13B']['gtex_haa_susie']['coloc_susie_res']['max_PP_H4'], 4)}"],
-    ["*HIVEP3*", "CTSN LAA (n = 62)", "10^(−6)", fmt_num(hiv_ctsn_1e6["raw_PP_H4"], 4), fmt_num(hiv_ctsn_1e6["res_PP_H4"], 4), "—"],
-    ["*HIVEP3*", "CTSN LAA (n = 62)", "10^(−5)", fmt_num(hiv_ctsn_1e5["raw_PP_H4"], 4), fmt_num(hiv_ctsn_1e5["res_PP_H4"], 4), "0 eQTL credible sets"],
-    ["*HIVEP3*", "GTEx v8 HAA (n = 372)", "10^(−5)", fmt_num(hiv_gtex_1e5["raw_PP_H4"], 4), fmt_num(hiv_gtex_1e5["res_PP_H4"], 4), "0 eQTL credible sets"],
-]
-add_sci_three_line_table(
-    sdoc,
-    "Supplementary Table 8 | *FAM13B* and *HIVEP3* cis-eQTL prior sensitivity (coloc.abf) and multi-signal fine-mapping (coloc.susie) in CTSN LAA and GTEx v8 Heart Atrial Appendage.",
-    ["Gene", "eQTL dataset", "*p*_{12} prior", "Raw AF PP.H4", "Residual AF PP.H4", "coloc.susie max PP.H4"],
-    st8_rows,
-    footnote="*FAM13B* replicates across priors, multi-signal SuSiE fine-mapping, and GTEx v8 HAA; *HIVEP3* is prior-sensitive and does not replicate in GTEx v8 HAA.",
-    col_widths=[0.85, 1.45, 0.70, 0.95, 1.05, 1.55], font_size=7.8, keep_table_together=True
-)
-
-st9_rows = []
-for _, r in ld_enr_df.iterrows():
-    st9_rows.append([
-        TISSUE_LABEL[r["tissue"]],
-        str(int(r["tissue_n"])),
-        STREAM_LABEL[r["gwas_stream"]],
-        str(int(r["n_egenes_tested"])),
-        f"{int(r['n_coloc_080'])} ({fmt_num(r['rate_coloc_080_pct'], 2)}%)",
-        f"{int(r['n_coloc_050'])} ({fmt_num(r['rate_coloc_050_pct'], 2)}%)",
+st8_rows = []
+for _, r in fam_uni_df.iterrows():
+    susie_s = fmt_num(r["coloc_susie_max_H4"], 4) if pd.notna(r["coloc_susie_max_H4"]) else "0 CS"
+    st8_rows.append([
+        f"*{r['gene']}* ({int(r['n_snps_unified'])})",
+        r["eqtl_dataset"].replace("_", " "),
+        r["gwas_stream"].replace("_", " "),
+        fmt_p(r["gwas_min_p"]),
+        fmt_num(r["PP_H4_p12_1e5"], 4),
+        fmt_num(r["PP_H4_p12_1e6"], 4),
+        susie_s,
+        fmt_p(r["cond_on_eqtl_gwas_min_p"]),
     ])
 add_sci_three_line_table(
     sdoc,
-    "Supplementary Table 9 | Seven-tissue GTEx v8 matched-locus colocalisation summary across 44 LD-independent loci.",
-    ["GTEx v8 tissue", "*n*", "GWAS stream", "eGenes tested", "PP.H4 ≥ 0.80 (%)", "PP.H4 ≥ 0.50 (%)"],
+    "Supplementary Table 8 | Unified-SNP-set cross-cohort colocalisation, SuSiE fine-mapping, and approximate conditional diagnostics at *FAM13B* (104 SNPs) and *HIVEP3* (68 SNPs).",
+    ["Gene (SNPs)", "eQTL", "GWAS stream", "Min GWAS *P*", "PP.H4 (10^(−5))", "PP.H4 (10^(−6))", "coloc.susie", "Cond. min *P*"],
+    st8_rows,
+    footnote="All 8 GWAS × eQTL combinations per gene were evaluated on the identical unified SNP set present across Discovery Raw/Residual AF, UK Biobank Raw/Residual AF, CTSN LAA, GTEx v8 HAA, and 1000G EUR LD. Cond. min *P* is the minimum GWAS *P* value after approximate conditioning on the eQTL lead SNP.",
+    col_widths=[0.95, 0.72, 1.05, 0.75, 0.78, 0.78, 0.72, 0.75], font_size=7.0
+)
+
+st9_rows = []
+for r in v31_ts["per_tissue_unified"]:
+    t_lbl = TISSUE_LABEL.get(r["tissue"], r["tissue"])
+    n_p = int(r["n_pairs_tested"])
+    st9_rows.append([
+        t_lbl,
+        str(int(r["tissue_n"])),
+        str(n_p),
+        f"{int(r['raw_hits_080'])} ({fmt_num(100*r['raw_hits_080']/n_p, 2)}%)",
+        f"{int(r['res_hits_080'])} ({fmt_num(100*r['res_hits_080']/n_p, 2)}%)",
+        f"{int(r['adip_hits_080'])} ({fmt_num(100*r['adip_hits_080']/n_p, 2)}%)",
+    ])
+add_sci_three_line_table(
+    sdoc,
+    "Supplementary Table 9 | Unified paired-denominator seven-tissue GTEx v8 colocalisation across 43 LD-independent loci (5,458 tuples).",
+    ["GTEx v8 tissue", "*n*", "Paired tuples", "Raw AF ≥0.80", "Residual AF ≥0.80", "Adiposity ≥0.80"],
     st9_rows,
-    footnote="Cardiac versus metabolic/neural domain contrast for residual AF vs common adiposity: Fisher OR = 1.72 (*P* = 0.351) at PP.H4 ≥ 0.80; OR = 1.69 (*P* = 0.137) at PP.H4 ≥ 0.50.",
-    col_widths=[1.85, 0.45, 1.15, 0.90, 1.10, 1.10], font_size=7.5
+    footnote="All three GWAS streams were evaluated on the exact same (LD-locus × tissue × gene) tuples (≥20 common SNPs, stream-agnostic eQTL *P* < 0.01). Residual AF vs common adiposity cardiac-versus-metabolic/neural contrast (10,000 locus-clustered bootstrap resamples & paired locus permutations): PP.H4 ≥ 0.80 DiD = +0.047 (95% CI −0.163 to +0.256, two-sided permutation *P* = 0.823); PP.H4 ≥ 0.50 DiD = +0.116 (95% CI −0.047 to +0.279, permutation *P* = 0.296).",
+    col_widths=[1.85, 0.45, 0.85, 1.10, 1.15, 1.10], font_size=7.4, keep_table_together=True
 )
 
 supp_path = SUB / "Supplementary_Information.docx"
@@ -1298,7 +1355,7 @@ df_int9_clean["Trait"] = df_int9_clean["Trait"].map(lambda x: TRAIT_LABEL.get(x,
 add_excel_sheet(wb, "SD1_LDSC_Intercepts_9x9", df_int9_clean)
 
 df_loci_clean = loci_ci_df[[
-    "SNP", "CHR", "BP", "A1", "A2", "nearest_gene", "stat_stratum",
+    "SNP", "CHR", "BP", "A1", "A2", "nearest_gene", "stratum_v31",
     "beta_total", "se_total", "p_total", "beta_direct", "se_direct", "p_direct",
     "beta_indirect", "se_indirect", "p_indirect",
     "prop_adip_component", "prop_ci95_lo_boot", "prop_ci95_hi_boot", "Q_SNP", "Q_SNP_P"
@@ -1326,11 +1383,15 @@ df_ukb_clean.columns = [
 add_excel_sheet(wb, "SD3_UKB_Internal_Decomp", df_ukb_clean)
 
 df_thresh_clean = thresh_df.copy()
-df_thresh_clean.columns = ["Proportion threshold (%)", "Loci at nominal P < 0.05", "Loci at BH FDR < 0.05", "Loci at P < 5e-8", "Genes at BH FDR < 0.05"]
+df_thresh_clean.columns = [
+    "Proportion threshold (%)", "All concordant loci", "Bonferroni indirect loci",
+    "Primary adiposity-associated (Bonf. ind. & non-Bonf. dir.)",
+    "Shared concordant (Bonf. ind. & dir.)", "BH FDR < 0.05 indirect loci", "Nominal P < 0.05 indirect loci"
+]
 add_excel_sheet(wb, "SD4_Threshold_Sensitivity", df_thresh_clean)
 
 df_qsnp_clean = qsnp3_df[[
-    "SNP", "gene", "Q_SNP", "Q_SNP_P",
+    "SNP", "gene", "Q_SNP_official", "Q_SNP_P_official",
     "beta_BMI", "p_BMI", "beta_WHR", "p_WHR", "beta_BFpct", "p_BFpct",
     "beta_VAT", "p_VAT", "beta_ASAT", "p_ASAT", "beta_GFAT", "p_GFAT",
     "prop_M1_6trait", "prop_M2a_2factor", "prop_5trait_noWHR", "prop_BMI_only"
@@ -1347,16 +1408,20 @@ df_ug_clean = ug427_df.iloc[:, :10].copy()
 df_ug_clean.columns = [str(c).replace("_", " ") for c in df_ug_clean.columns]
 add_excel_sheet(wb, "SD6_userGWAS_Validation", df_ug_clean)
 
-df_ct_clean = ld_enr_df.copy()
+df_ct_clean = pd.DataFrame(v31_ts["per_tissue_unified"]).copy()
 df_ct_clean["tissue"] = df_ct_clean["tissue"].map(lambda x: TISSUE_LABEL.get(x, x))
-df_ct_clean["gwas_stream"] = df_ct_clean["gwas_stream"].map(lambda x: STREAM_LABEL.get(x, x))
+df_ct_clean = df_ct_clean[["tissue", "domain", "tissue_n", "n_ld_loci_tested", "n_pairs_tested",
+                           "raw_hits_080", "raw_loci_080", "res_hits_080", "res_loci_080",
+                           "adip_hits_080", "adip_loci_080", "raw_hits_050", "res_hits_050", "adip_hits_050"]]
 df_ct_clean.columns = [
-    "GTEx v8 tissue", "Tissue domain", "Tissue sample size", "GWAS stream", "eGenes tested",
-    "Colocalisations (PP.H4 >= 0.80)", "Rate at PP.H4 >= 0.80 (%)",
-    "Colocalisations (PP.H4 >= 0.50)", "Rate at PP.H4 >= 0.50 (%)",
-    "Mean PP.H4", "Median PP.H4", "Top genes (PP.H4 >= 0.80)"
+    "GTEx v8 tissue", "Tissue domain", "Tissue sample size", "LD-independent loci tested", "Unified paired tuples",
+    "Raw AF hits (PP.H4 >= 0.80)", "Raw AF LD-loci (>= 0.80)",
+    "Residual AF hits (PP.H4 >= 0.80)", "Residual AF LD-loci (>= 0.80)",
+    "Common adiposity hits (PP.H4 >= 0.80)", "Common adiposity LD-loci (>= 0.80)",
+    "Raw AF hits (>= 0.50)", "Residual AF hits (>= 0.50)", "Common adiposity hits (>= 0.50)"
 ]
-add_excel_sheet(wb, "SD7_7Tissue_GTEx_Coloc", df_ct_clean)
+add_excel_sheet(wb, "SD7_7Tissue_Unified_Coloc", df_ct_clean)
+
 
 df_rawsub_clean = raw_vs_sub_df.copy()
 df_rawsub_clean.columns = [
@@ -1382,6 +1447,24 @@ df_pw_clean.columns = [
     "BH FDR-adjusted P", "Term size", "Query size", "Intersection size", "Overlapping genes"
 ]
 add_excel_sheet(wb, "SD10_Pathway_Enrichment", df_pw_clean)
+
+df_fam_clean = fam_uni_df[[
+    "gene", "n_snps_unified", "eqtl_dataset", "gwas_stream",
+    "gwas_lead_snp", "gwas_lead_z", "gwas_min_p",
+    "eqtl_lead_snp", "eqtl_lead_z", "eqtl_min_p", "r2_gwas_eqtl_leads",
+    "PP_H3_p12_1e5", "PP_H4_p12_1e5", "PP_H3_p12_1e6", "PP_H4_p12_1e6",
+    "susie_n_cs_gwas", "susie_n_cs_eqtl", "coloc_susie_max_H4",
+    "cond_on_eqtl_gwas_min_p", "cond_on_eqtl_PP_H4_1e5"
+]].copy()
+df_fam_clean.columns = [
+    "Gene", "Unified SNPs", "eQTL dataset", "GWAS stream",
+    "GWAS lead SNP", "GWAS lead Z", "GWAS min P",
+    "eQTL lead SNP", "eQTL lead Z", "eQTL min P", "LD r2 (GWAS vs eQTL lead)",
+    "PP.H3 (p12=1e-5)", "PP.H4 (p12=1e-5)", "PP.H3 (p12=1e-6)", "PP.H4 (p12=1e-6)",
+    "SuSiE GWAS CS", "SuSiE eQTL CS", "coloc.susie max PP.H4",
+    "Conditioned on eQTL lead: min GWAS P", "Conditioned on eQTL lead: PP.H4"
+]
+add_excel_sheet(wb, "SD11_FAM13B_HIVEP3_Unified", df_fam_clean)
 
 xlsx_path = SUB / "Supplementary_Data.xlsx"
 wb.save(xlsx_path)
@@ -1418,18 +1501,17 @@ add_rich_para(
 )
 add_rich_para(
     cdoc,
-    "Our work delivers three advances of broad interest to cardiovascular genetics and preventive medicine. "
-    "First, we show that a common adiposity factor accounts for nearly seven percent of AF SNP heritability "
-    "across discovery and UK Biobank cohorts, corroborated by a zero-UK Biobank BMI sensitivity dataset, "
-    "whereas central and subcutaneous depots show no detectable difference and BMI-and-height-adjusted MRI "
-    "depots contribute minimal additional genetic variance. Second, we isolate a residual AF component "
-    "independent of modelled common adiposity that retains over ninety percent of AF heritability, replicates "
-    "directionally across nearly all lead loci in UK Biobank internal decomposition, and maps variant-level "
-    "heterogeneity across 427 AF loci with full uncertainty quantification. Third, subtracting common "
-    "adiposity unmasks a cardiac-specific LAA cis-eQTL colocalisation at *FAM13B* that replicates in GTEx v8 "
-    "Heart Atrial Appendage and under multi-signal SuSiE fine-mapping, aligning with recent experimental "
-    "evidence linking reduced *FAM13B* expression to atrial arrhythmogenesis, while multi-tissue profiling "
-    "provides a balanced view of shared cis-regulatory architecture across cardiac and metabolic tissues.",
+    "Our work delivers three advances of broad interest to cardiovascular genetics and genetic epidemiology. "
+    "First, we quantify how much European AF SNP heritability is shared with a common adiposity factor across "
+    "non-overlapping discovery and UK Biobank cohorts, corroborated by a zero-UK Biobank BMI sensitivity dataset, "
+    "while showing no detectable difference between central and subcutaneous depots and minimal incremental "
+    "genetic variance from BMI- and height-adjusted MRI fat depots. Second, we isolate the residual AF genetic "
+    "component not explained by modelled common adiposity, benchmark its UK Biobank internal decomposition "
+    "replication side-by-side against raw AF, and map variant-level uncertainty and authoritative *Q*_{SNP} "
+    "heterogeneity across all 427 AF lead loci. Third, we provide a rigorous unified-SNP-set cross-cohort "
+    "colocalisation and conditional fine-mapping evaluation of atrial cis-eQTL signals—including transparent "
+    "characterisation of allelic heterogeneity and non-replication at *FAM13B* in UK Biobank—alongside a "
+    "paired-denominator seven-tissue GTEx v8 analysis across LD-independent loci.",
     space_after=6, line_spacing=1.15, font_size=10.0
 )
 add_rich_para(
