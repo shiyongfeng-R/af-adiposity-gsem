@@ -531,7 +531,7 @@ ABSTRACT_TEXT = (
     f"{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pearson_r'], 3)}). Across 427 AF loci, 13 meet "
     "Bonferroni adiposity-associated criteria (four *Q*_{SNP}-heterogeneous). Discovery *FAM13B* atrial eQTL "
     "colocalisation shifts after subtraction (PP.H4 0.169 to 0.998) but does not replicate in UK Biobank "
-    "(0.054 to 0.056), consistent with allelic heterogeneity, and seven-tissue profiling shows no cardiac enrichment "
+    "(0.054 to 0.056), consistent with allelic heterogeneity, and seven-tissue profiling shows no significant cardiac enrichment "
     "(*P* = 0.823). These results quantify shared metabolic and residual AF genetic architecture."
 )
 abs_plain = re.sub(r"[*{}^_]", "", ABSTRACT_TEXT)
@@ -1441,7 +1441,10 @@ df_qsnp_clean.columns = [
 add_excel_sheet(wb, "SD5_QSNP_Multimodel", df_qsnp_clean)
 
 df_ug_clean = ug427_df.iloc[:, :10].copy()
-df_ug_clean.columns = [str(c).replace("_", " ") for c in df_ug_clean.columns]
+df_ug_clean.columns = [
+    "SNP", "Chromosome", "Position (GRCh38)", "Effect allele", "Other allele", "MAF",
+    "Analytical direct beta", "Analytical direct SE", "Analytical direct Z", "Analytical direct P"
+]
 add_excel_sheet(wb, "SD6_userGWAS_Validation", df_ug_clean)
 
 df_ct_clean = pd.DataFrame(v31_ts["per_tissue_unified"]).copy()

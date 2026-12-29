@@ -121,11 +121,47 @@ write_sheet(wb, "Fig1b_Table1_h2", pd.DataFrame(h2_rows))
 
 sem_df = pd.read_csv(RES / "phase1_structural_summary_9traits.csv")
 sem_out = sem_df.rename(columns={
-    "model": "Model", "outcome": "AF outcome cohort", "predictor": "Predictor factor",
+    "model": "Model", "outcome": "AF outcome cohort", "role": "Cohort role", "predictor": "Predictor factor",
     "beta_std": "Standardised beta", "se_std": "Standardised SE",
     "beta_unstd": "Unstandardised beta", "se_unstd": "Unstandardised SE",
-    "z": "Z score", "p": "P value", "R2": "AF h2 variance explained (R2)"
+    "z": "Z score", "p": "P value", "R2_outcome": "AF h2 variance explained (R2)",
+    "pct_AF_h2_explained": "AF h2 explained (%)"
 })
+sem_out["Model"] = sem_out["Model"].replace({"M1_one_factor": "M1: Common adiposity", "M2a_central_vs_subcut": "M2a: Unadjusted depots"})
+sem_out["AF outcome cohort"] = sem_out["AF outcome cohort"].replace({"AF_Yuan": "Discovery AF (EUR excl. UKB)", "AF_UKB": "UK Biobank EUR AF", "AF_FinnGen": "FinnGen R13 AF (sensitivity)"})
+extra_f2a = []
+locke = M["v3_p0_2_intercept_and_nonukb_bmi"]["nonukb_giant_bmi_locke2015"]
+role_map = {
+    "AF_Yuan": ("Discovery AF (EUR excl. UKB)", "Discovery (EUR excl. UKB, includes FinnGen R12)"),
+    "AF_UKB": ("UK Biobank EUR AF", "Primary Independent Replication (UKB EUR, 0% overlap with AF_Yuan)"),
+    "AF_FinnGen": ("FinnGen R13 AF (sensitivity)", "Non-independent Single-Biobank Sensitivity (FinnGen R13, overlaps FinnGen R12)"),
+}
+for ck in ("AF_Yuan", "AF_UKB", "AF_FinnGen"):
+    d = locke[ck]
+    cname, crole = role_map[ck]
+    extra_f2a.append({
+        "Model": "Sensitivity: GIANT-only BMI (Locke 2015, 0% UKB)",
+        "AF outcome cohort": cname, "Cohort role": crole, "Predictor factor": "GIANT-only BMI",
+        "Unstandardised beta": d["beta_unstd"], "Unstandardised SE": d["beta_unstd_se"],
+        "Standardised beta": d["beta_std"], "Standardised SE": d["beta_std_se"],
+        "P value": d["p_value"], "AF h2 variance explained (R2)": d["r2_pct"] / 100.0,
+        "AF h2 explained (%)": d["r2_pct"],
+    })
+adj = M["phase1b_adjbmi_sensitivity"]["multivariate_sem"]
+for ck in ("AF_Yuan", "AF_UKB"):
+    d = adj[ck]
+    cname, crole = role_map[ck]
+    for depot in ("VATadj", "ASATadj", "GFATadj"):
+        pd_row = d["paths"][depot]
+        extra_f2a.append({
+            "Model": "Sensitivity: Agrawal 2022 BMI+height-adjusted MRI",
+            "AF outcome cohort": cname, "Cohort role": crole, "Predictor factor": depot,
+            "Unstandardised beta": pd_row["beta_unstd"], "Unstandardised SE": pd_row["se_unstd"],
+            "Standardised beta": pd_row["beta_std"], "Standardised SE": pd_row["se_std"],
+            "P value": pd_row["p"], "AF h2 variance explained (R2)": d["R2"],
+            "AF h2 explained (%)": d["pct_AF_h2_explained"],
+        })
+sem_out = pd.concat([sem_out, pd.DataFrame(extra_f2a)], ignore_index=True)
 write_sheet(wb, "Fig2a_SEM_Effects", sem_out)
 
 cfa_m1 = pd.read_csv(RES / "phase1_cfa_results_M1_one_factor.csv")
@@ -153,7 +189,7 @@ miami_df = pd.concat([
     leads_res[["Stream", "SNP", "CHR", "BP", "A1", "A2", "MAF", "BETA", "SE", "Z", "P", "nearest_gene"]],
     leads_adip[["Stream", "SNP", "CHR", "BP", "A1", "A2", "MAF", "BETA", "SE", "Z", "P", "nearest_gene"]],
 ], ignore_index=True).rename(columns={
-    "CHR": "Chromosome", "BP": "Position (GRCh37)", "A1": "Effect allele", "A2": "Other allele",
+    "CHR": "Chromosome", "BP": "Position (GRCh38)", "A1": "Effect allele", "A2": "Other allele",
     "BETA": "Beta", "SE": "Standard error", "Z": "Z score", "P": "P value", "nearest_gene": "Nearest gene"
 })
 write_sheet(wb, "Fig3a_Miami_Lead_Loci", miami_df)
@@ -162,7 +198,7 @@ ukb_df = pd.read_csv(RES / "v3_ukb_internal_decomposition.tsv", sep="\t")
 ukb_out = pd.DataFrame({
     "SNP": ukb_df["SNP"],
     "Chromosome": ukb_df["CHR"],
-    "Position (GRCh37)": ukb_df["BP"],
+    "Position (GRCh38)": ukb_df["BP"],
     "Effect allele": ukb_df["A1"],
     "Other allele": ukb_df["A2"],
     "Nearest gene": ukb_df["nearest_gene"],
@@ -182,7 +218,7 @@ loci_df = pd.read_csv(RES / "v31_427_loci_master.tsv", sep="\t")
 loci_out = pd.DataFrame({
     "SNP": loci_df["SNP"],
     "Chromosome": loci_df["CHR"],
-    "Position (GRCh37)": loci_df["BP"],
+    "Position (GRCh38)": loci_df["BP"],
     "Effect allele": loci_df["A1"],
     "Other allele": loci_df["A2"],
     "MAF": loci_df["MAF"],
@@ -200,16 +236,29 @@ loci_out = pd.DataFrame({
     "Adiposity-associated proportion": loci_df["prop_adip_component"],
     "Bootstrap 95% CI lower (10,000 draws)": loci_df["prop_ci95_lo_boot"],
     "Bootstrap 95% CI upper (10,000 draws)": loci_df["prop_ci95_hi_boot"],
-    "Official userGWAS Q_SNP": loci_df["ug_Q_SNP"],
-    "Official userGWAS Q_SNP P": loci_df["ug_Q_SNP_P"],
+    "Official userGWAS Q-SNP": loci_df["ug_Q_SNP"],
+    "Official userGWAS Q-SNP P": loci_df["ug_Q_SNP_P"],
 })
 write_sheet(wb, "Fig4a_427_Loci", loci_out)
 
-loci13 = loci_out[loci_df["stratum_v31"].str.contains("Bonferroni", case=False, na=False) & ~loci_df["stratum_v31"].str.contains("Not meeting", case=False, na=False)].copy()
+loci13 = loci_out[loci_df["stratum_v31"] == "Adiposity-associated (Bonferroni indirect, non-Bonferroni direct)"].copy()
+assert len(loci13) == 13, f"Expected 13 primary adiposity-associated loci, got {len(loci13)}"
 write_sheet(wb, "Fig4b_Table2_13_Loci", loci13)
 
 qsnp_mm = pd.read_csv(RES / "v31_qsnp_multimodel_sensitivity.tsv", sep="\t")
-qsnp_out = qsnp_mm.rename(columns={c: c.replace("_", " ") for c in qsnp_mm.columns})
+qsnp_hdr_map = {
+    "SNP": "Lead SNP", "gene": "Gene", "A1": "Effect allele", "A2": "Other allele",
+    "Q_SNP_official": "Official userGWAS Q-SNP", "Q_SNP_P_official": "Official userGWAS Q-SNP P",
+    "beta_BMI": "BMI beta", "se_BMI": "BMI SE", "p_BMI": "BMI P",
+    "beta_WHR": "WHR beta", "se_WHR": "WHR SE", "p_WHR": "WHR P",
+    "beta_BFpct": "Body fat % beta", "se_BFpct": "Body fat % SE", "p_BFpct": "Body fat % P",
+    "beta_VAT": "MRI VAT beta", "se_VAT": "MRI VAT SE", "p_VAT": "MRI VAT P",
+    "beta_ASAT": "MRI ASAT beta", "se_ASAT": "MRI ASAT SE", "p_ASAT": "MRI ASAT P",
+    "beta_GFAT": "MRI GFAT beta", "se_GFAT": "MRI GFAT SE", "p_GFAT": "MRI GFAT P",
+    "prop_M1_6trait": "Proportion M1 (6-trait)", "prop_M2a_2factor": "Proportion M2a (2-factor)",
+    "prop_5trait_noWHR": "Proportion 5-trait (excl. WHR)", "prop_BMI_only": "Proportion BMI-only",
+}
+qsnp_out = qsnp_mm.rename(columns={c: qsnp_hdr_map.get(c, c.replace("_", " ")) for c in qsnp_mm.columns})
 write_sheet(wb, "Fig4c_4_QSNP_Loci", qsnp_out)
 
 ts_sum = json.loads((RES / "v31_tissue_specificity_summary.json").read_text())
@@ -239,6 +288,8 @@ if not ts_rows:
     grp["tissue"] = grp["tissue"].str.replace("_", " ")
     grp = grp.rename(columns={
         "tissue": "GTEx v8 tissue",
+        "domain": "Tissue domain",
+        "Paired_loci": "Paired LD-independent loci",
         "Paired_tuples": "Paired locus-gene tuples",
         "Res_PP_H4_ge_080": "Residual AF tuples (PP.H4 >= 0.80)",
         "Adip_PP_H4_ge_080": "Common adiposity tuples (PP.H4 >= 0.80)",
@@ -292,7 +343,7 @@ reg_out = pd.DataFrame({
     "Locus": reg_all["Locus"],
     "SNP": reg_all["SNP"],
     "Chromosome": reg_all["CHR"],
-    "Position (GRCh37)": reg_all["BP"],
+    "Position (GRCh38)": reg_all["BP"],
     "Effect allele": reg_all["A1"],
     "Other allele": reg_all["A2"],
     "MAF": reg_all["MAF"],
@@ -352,17 +403,17 @@ A = {
     "hierarchical": "na",
     "effectsizes": "y",
     "collectioninfo": ("No new individual-level data were collected. All analyses used publicly available summary-level GWAS and cis-eQTL statistics from published cohorts listed in Table 1 and Data availability."),
-    "analysisinfo": ("R 4.5.0 (GenomicSEM 0.0.5, coloc 5.2.3, susieR 0.14.2, data.table 1.17.0, ggplot2 3.5.1, patchwork 1.3.0, jsonlite 1.9.1) and Python 3.13.5 (pandas, numpy, scipy, openpyxl). Functional enrichment used g:Profiler (GO:BP, BH-FDR < 0.05) and tractability annotations used Open Targets Platform v4. All reproducible scripts and aggregate summary tables are publicly available under an MIT licence at https://github.com/shiyongfeng-R/af-adiposity-gsem."),
+    "analysisinfo": ("R 4.5.0 (GenomicSEM 0.0.5, coloc 5.2.3, susieR 0.14.2, data.table 1.17.0, ggplot2 3.5.1, patchwork 1.3.0, jsonlite 1.9.1) and Python 3.13.5 (pandas, numpy, scipy). Functional enrichment used g:Profiler (GO:BP, BH-FDR < 0.05) and tractability annotations used Open Targets Platform v4. All reproducible scripts and aggregate summary tables are publicly available under an MIT licence at https://github.com/shiyongfeng-R/af-adiposity-gsem."),
     "DAS": ("All summary-level datasets are publicly accessible: GIANT-UK Biobank BMI and WHR (GCST008996 / Zenodo 1251813), Locke et al. GIANT BMI, UK Biobank bioimpedance BF% and sex-stratified I48 AF (Neale Lab Round 2), Agrawal et al. unadjusted and BMI+height-adjusted MRI fat-depot GWAS (CVDKP / GWAS Catalog), Yuan et al. European discovery AF excluding UK Biobank (GCST90624413) and UK Biobank EUR replication AF (GCST90624414), FinnGen R13 (I9_AF), CTSN and Harbin LAA cis-eQTLs (Leblanc et al., 2024), and GTEx v8 cis-eQTLs (EBI eQTL Catalogue, GRCh38). Source Data and Supplementary Data 1-11 are provided with this paper. Manuscript: " + TITLE + "."),
     "sex": ("Primary Genomic SEM and GWAS-by-subtraction analyses used sex-combined European GWAS summary statistics; sex-stratified LDSC sensitivity analyses were additionally performed using Neale Lab UK Biobank male and female I48 AF and anthropometric summary statistics."),
     "ancestry": ("Primary AF and adiposity GWAS cohorts are restricted to European genetic ancestry as defined in the original studies. East Asian Harbin LAA cis-eQTLs (n = 65) were evaluated against European AF GWAS as cross-ancestry tissue eQTL support rather than independent East Asian AF GWAS validation."),
-    "population": ("Published European GWAS cohorts: discovery AF excluding UK Biobank (192,851 cases / 1,683,822 controls), UK Biobank EUR AF (36,075 cases / 421,491 controls), FinnGen R13 AF (68,940 cases / 303,261 controls), six European adiposity GWAS (N = 32,860 to 694,649), CTSN LAA (n = 62), Harbin LAA (n = 65), and GTEx v8 tissues (n = 372 to 670)."),
+    "population": ("Published European GWAS cohorts: discovery AF excluding UK Biobank (192,851 cases / 1,239,541 controls), UK Biobank EUR AF (36,075 cases / 371,874 controls), FinnGen R13 AF (67,783 cases / 241,269 controls), six European adiposity GWAS (N = 38,965 to 806,834), CTSN LAA (n = 62), Harbin LAA (n = 65), and seven GTEx v8 tissues (n = 170 to 702)."),
     "recruitment": "No participants were recruited for this secondary summary-statistics study.",
     "ethics": ("All analyses relied exclusively on publicly available, de-identified summary-level statistics from previously published studies with institutional ethics approval and participant informed consent; no new ethical approval was required."),
     "Type": "life",
     "sample_size": ("No sample-size calculation was performed prior to analysis; the largest publicly available non-overlapping European GWAS summary statistics were used. Post-hoc power diagnostics were computed for M2a central-versus-subcutaneous contrasts (80%-power MDD = 0.504 and 0.666 SD) and UK Biobank single-SNP association power at FAM13B (distinguished from colocalisation power)."),
     "exclusions": ("Standard LDSC/Genomic SEM QC restricted variants to 1,127,630 well-imputed HapMap3 SNPs (INFO >= 0.9, MAF >= 0.01, MHC excluded for LDSC). Colocalisation required >= 20 overlapping SNPs within +/-500 kb; cross-tissue profiling used a unified paired denominator of 5,458 tuples across 43 LD-independent loci."),
-    "replication": ("Structural heritability decomposition replicated across non-overlapping discovery AF (6.87%), UK Biobank AF (6.55%), FinnGen R13 (9.16%), and zero-UK Biobank Locke et al. BMI (5.86%). Residual AF lead replication in UK Biobank (r = 0.958 across 266 leads; r = 0.944 across 425 loci) is benchmarked side-by-side against raw AF (r = 0.957 and 0.945). Non-replication of the FAM13B colocalisation shift in UK Biobank (PP.H4 0.054 to 0.056) and null cardiac tissue enrichment (permutation P = 0.823) are explicitly reported in the Abstract, Results, and Discussion."),
+    "replication": ("Structural heritability decomposition replicated across non-overlapping discovery AF (6.87%), UK Biobank AF (6.55%), FinnGen R13 (9.16%), and zero-UK Biobank Locke et al. BMI (6.31% in discovery and 4.71% in UK Biobank). Residual AF lead replication in UK Biobank (r = 0.958 across 266 leads; r = 0.944 across 425 loci) is benchmarked side-by-side against raw AF (r = 0.957 and 0.945). Non-replication of the FAM13B colocalisation shift in UK Biobank (PP.H4 0.054 to 0.056) and no significant cardiac tissue enrichment (permutation P = 0.823) are explicitly reported in the Abstract, Results, and Discussion."),
     "randomization": "Not applicable; this is a secondary summary-statistics genetic epidemiology study without experimental group allocation.",
     "blinding": "Not applicable; all analyses used published summary-level GWAS and eQTL statistics.",
 }
@@ -532,7 +583,7 @@ checklist_lines = [
     f"| Main Manuscript (Article format; Title <=15w, Abstract <=150w unreferenced, Main text <=5,000w, Discussion without subheadings, Refs <=70, Legends <=350w, Data/Code Availability, CRediT, Competing interests, ORCIDs, AI policy disclosure) | {bt}Manuscript_AF_Adiposity_GenomicSEM.docx{bt}, {bt}Manuscript_AF_Adiposity_GenomicSEM.pdf{bt} | {ms_pages} pages; Title {title_wc} words; Abstract {abs_wc} words; Main text (Intro+Results+Discussion) {main_wc} words; Methods {methods_wc} words; {ref_count} Nature-style references; Figure legends max {max(legend_wcs)} words; British spelling; SCI 3-line tables | PASS |",
     f"| Cover Letter (1 page, plain prose, novelty/value/fit, corresponding author details) | {bt}Cover_Letter_Nature_Communications.docx{bt}, {bt}Cover_Letter_Nature_Communications.pdf{bt} | {cl_pages} page; plain prose without dense stat strings | PASS |",
     f"| Separate High-Resolution Main Figures (RGB, >=300 dpi, vector PDF with embedded fonts, pure R) | {bt}Fig1_*.pdf/.png{bt} to {bt}Fig6_*.pdf/.png{bt} (12 files) | All 6 PNGs RGB 300 dpi with empty text chunks; all 6 PDFs vector with 100% embedded fonts | PASS |",
-    f"| Supplementary Information (merged single PDF + Word source) | {bt}Supplementary_Information.pdf{bt}, {bt}Supplementary_Information.docx{bt} | {si_pages} pages; Supplementary Tables 1-8 in SCI 3-line format | PASS |",
+    f"| Supplementary Information (merged single PDF + Word source) | {bt}Supplementary_Information.pdf{bt}, {bt}Supplementary_Information.docx{bt} | {si_pages} pages; Supplementary Tables 1-9 in SCI 3-line format | PASS |",
     f"| Supplementary Data (multi-sheet Excel workbook) | {bt}Supplementary_Data.xlsx{bt} | 11 sheets (Supplementary Data 1-11); aggregate summary results only | PASS |",
     f"| Source Data (Excel workbook with aggregate plotted values for every main figure and table) | {bt}Source_Data.xlsx{bt} | {len(wb.sheetnames)} sheets covering Figures 1a-6d and Main Tables 1-2; aggregate values only | PASS |",
     f"| Nature Portfolio Reporting Summary (official template, truthfully completed for summary-statistics secondary analysis) | {bt}Nature_Portfolio_Reporting_Summary.pdf{bt} | Official Nature Portfolio XFA template populated with study-specific summary-statistics disclosures; Editorial Policy Checklist is not required for secondary summary-statistics studies without new human/animal experiments | PASS |",
@@ -540,7 +591,7 @@ checklist_lines = [
     "",
     "## Individual Figure Verification",
     "",
-    "| Figure | File Stem | PNG Dimensions (px) | Color Space | DPI | Vector PDF Fonts |",
+    "| Figure | File Stem | PNG Dimensions (px) | Colour Space | DPI | Vector PDF Fonts |",
     "|---|---|---|---|---|---|",
 ]
 for i, stem, size, mode, dpi, emb_msg in fig_specs:
