@@ -669,7 +669,7 @@ p5a <- ggplot(ct_enr, aes(x = s_lbl, y = t_lbl, fill = rate_coloc_080_pct)) +
     legend.key.height = unit(0.28, "cm")
   )
 
-# Panel B: Cross-ancestry LAA cis-eQTL replication (EUR CTSN vs EAS Harbin)
+# Panel B: Cross-ancestry LAA cis-eQTL support (EUR CTSN vs EAS Harbin; EUR AF GWAS)
 ctsn_max <- coloc_all[cohort == "CTSN_EUR" & trait == "Adiposity_independent_AF",
                       .(pph4_eur = max(PPH4, na.rm = TRUE), gene_name = gene_name[which.max(PPH4)],
                         same_eur = same_dir_AF_expr[which.max(PPH4)]), by = ensg_base]
@@ -678,11 +678,11 @@ harb_max <- coloc_all[cohort == "Harbin_EAS" & trait == "Adiposity_independent_A
                         same_eas = same_dir_AF_expr[which.max(PPH4)]), by = ensg_base]
 xanc <- merge(ctsn_max, harb_max, by = "ensg_base")
 xanc[, rep_both := pph4_eur >= 0.80 & pph4_eas >= 0.80]
-xanc[, tier := fifelse(rep_both, "Cross-ancestry LAA eQTL replicated (n = 6)",
+xanc[, tier := fifelse(rep_both, "Cross-ancestry LAA eQTL support (n = 6)",
                 fifelse(pph4_eur >= 0.80, "EUR CTSN only (PP.H4 ≥ 0.80)",
                  fifelse(pph4_eas >= 0.80, "EAS Harbin only (PP.H4 ≥ 0.80; 31 hits)", "Below threshold")))]
 xanc[, tier := factor(tier, levels = c(
-  "Cross-ancestry LAA eQTL replicated (n = 6)",
+  "Cross-ancestry LAA eQTL support (n = 6)",
   "EUR CTSN only (PP.H4 ≥ 0.80)",
   "EAS Harbin only (PP.H4 ≥ 0.80; 31 hits)",
   "Below threshold"
@@ -710,7 +710,7 @@ p5b <- ggplot(xanc, aes(x = pph4_eur, y = pph4_eas, colour = tier)) +
     min.segment.length = 0, segment.colour = "#8B1E3F", segment.size = 0.3, max.overlaps = Inf, seed = 77
   ) +
   scale_colour_manual(values = c(
-    "Cross-ancestry LAA eQTL replicated (n = 6)" = "#C83E37",
+    "Cross-ancestry LAA eQTL support (n = 6)" = "#C83E37",
     "EUR CTSN only (PP.H4 ≥ 0.80)"               = "#1B4F72",
     "EAS Harbin only (PP.H4 ≥ 0.80; 31 hits)"    = "#008080",
     "Below threshold"                            = "#CBD2D9"
@@ -718,8 +718,8 @@ p5b <- ggplot(xanc, aes(x = pph4_eur, y = pph4_eas, colour = tier)) +
   scale_x_continuous(limits = c(0, 1.06), breaks = seq(0, 1.0, 0.2)) +
   scale_y_continuous(limits = c(0, 1.13), breaks = seq(0, 1.0, 0.2)) +
   labs(
-    title = "Cross-ancestry LAA eQTL replication of residual AF signals",
-    subtitle = "6/6 replicated genes (79–227 SNPs) show concordant expression direction",
+    title = "Cross-ancestry LAA eQTL support for residual AF signals",
+    subtitle = "6/6 EUR AF–EAS LAA eQTL supported genes (79–227 SNPs; concordant direction)",
     x = "EUR CTSN PP.H4 (n = 62)",
     y = "EAS Harbin PP.H4 (n = 65)"
   ) +

@@ -531,7 +531,7 @@ ABSTRACT_TEXT = (
     f"{fmt_num(v31_rep['residual_266_leads']['raw_AF']['pearson_r'], 3)}). Across 427 AF loci, 13 meet "
     "Bonferroni adiposity-associated criteria (four *Q*_{SNP}-heterogeneous). Discovery *FAM13B* atrial eQTL "
     "colocalisation shifts after subtraction (PP.H4 0.169 to 0.998) but does not replicate in UK Biobank "
-    "(0.054 to 0.056) due to allelic heterogeneity, and seven-tissue profiling shows no cardiac enrichment "
+    "(0.054 to 0.056), consistent with allelic heterogeneity, and seven-tissue profiling shows no cardiac enrichment "
     "(*P* = 0.823). These results quantify shared metabolic and residual AF genetic architecture."
 )
 abs_plain = re.sub(r"[*{}^_]", "", ABSTRACT_TEXT)
@@ -783,10 +783,30 @@ add_heading(doc, "Atrial cis-eQTL colocalisation, cross-cohort FAM13B diagnostic
 add_main_para(
     f"To examine how subtracting common adiposity affects atrial regulatory mapping, we benchmarked residual AF "
     f"against raw AF in human LAA cis-eQTL cohorts (≥20 overlapping SNPs)^[{cite('leblanc2024')}]. In European "
-    f"CTSN LAA tissue (*n* = 62), residual AF yielded 46 colocalisations (45 genes; PP.H4 ≥ 0.80): 43 shared "
-    f"with raw AF, 6 attenuated relative to raw AF, and 2 shifted above PP.H4 = 0.80 (*FAM13B* and *HIVEP3*). "
-    f"Six residual AF LAA effector genes (*MYOZ1*, *SPON1*, *GNB4*, *SPATS2L*, *LINC01629*, and *RP11-7F17.1*) "
-    f"replicated across ancestry in East Asian Harbin LAA tissue (*n* = 65; 79–227 SNPs) with concordant "
+    f"CTSN LAA tissue (*n* = 62), the primary 266-lead residual AF screen yielded "
+    f"{M['phase2_laa_coloc_strict_ge20snps']['CTSN_EUR_Adiposity_independent_AF_pph4_080_hits']} colocalisations "
+    f"({M['phase2_laa_coloc_strict_ge20snps']['CTSN_EUR_Adiposity_independent_AF_unique_genes']} genes; "
+    f"PP.H4 ≥ 0.80): {M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_benchmark_counts']['Shared_both_strong']} "
+    f"shared with raw AF and {M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_benchmark_counts']['Newly_unmasked_in_Adiposity_independent_AF']} "
+    f"shifted above PP.H4 = 0.80 (*FAM13B* and *HIVEP3*). Among the 6 remaining raw-AF colocalised genes, only "
+    f"*{M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_attenuated'][0]['gene_name']}* "
+    f"genuinely attenuated below 0.80 (PP.H4 "
+    f"{fmt_num(M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_attenuated'][0]['raw_max_PPH4'], 4)} to "
+    f"{fmt_num(M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_attenuated'][0]['sub_max_PPH4'], 4)}); "
+    f"the other {len(M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed'])} "
+    f"(" + ", ".join(f"*{g['gene_name']}*" for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed'][:-1]) +
+    f", and *{M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed'][-1]['gene_name']}*) "
+    f"did not meet the genome-wide significance filter for the primary residual AF screen (minimum residual *P* = "
+    f"{fmt_p(min(g['same_window_min_res_p'] for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed']))} to "
+    f"{fmt_p(max(g['same_window_min_res_p'] for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed']))}), "
+    f"and when recomputed in the identical ±500 kb raw-AF windows, all {len(M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed'])} "
+    f"retained strong colocalisation (PP.H4 = "
+    f"{fmt_num(min(g['same_window_sub_PPH4'] for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed']), 4)}–"
+    f"{fmt_num(max(g['same_window_sub_PPH4'] for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed']), 4)}: "
+    + ", ".join(f"*{g['gene_name']}* {fmt_num(g['same_window_sub_PPH4'], 4)}" for g in M['phase2_laa_coloc_strict_ge20snps']['benchmark_raw_vs_subtracted']['ctsn_same_window_recomputed']) +
+    f"; Supplementary Data 8). Six residual AF LAA effector genes (*MYOZ1*, *SPON1*, *GNB4*, *SPATS2L*, "
+    f"*LINC01629*, and *RP11-7F17.1*) showed cross-ancestry tissue eQTL support in East Asian Harbin LAA tissue "
+    f"(*n* = 65; 79–227 SNPs; European AF GWAS colocalised against East Asian LAA eQTLs) with concordant "
     f"expression directions (**Fig. 5b**)."
 )
 add_main_para(
@@ -800,10 +820,13 @@ add_main_para(
     f"0.9746; note that on the broader 302-SNP GTEx window, raw AF already reached PP.H4 = 0.9906, so subtraction "
     f"did not discover *FAM13B* de novo). Crucially, this colocalisation shift did not replicate in UK Biobank: "
     f"UKB raw versus residual AF yielded PP.H4 = 0.0539 versus 0.0555 in CTSN (coloc.susie 0.5917 vs 0.5823) and "
-    f"0.2836 versus 0.2854 in GTEx (coloc.susie 0.1204 vs 0.1220). Power diagnostics ruled out underpowering in "
-    f"UK Biobank (*N*_{{eff}} = 131,540; 100.0% power at *P* < 5 × 10^(−8); observed UKB residual *Z* = 9.73, "
-    f"*P* = 2.2 × 10^(−22) at eQTL lead rs3756687 and *Z* = 10.84, *P* = 2.3 × 10^(−27) at rs6864727). Instead, "
-    f"LD and approximate conditional analysis revealed allelic heterogeneity between two correlated haplotypes "
+    f"0.2836 versus 0.2854 in GTEx (coloc.susie 0.1204 vs 0.1220). Single-SNP association power diagnostics "
+    f"showed that UK Biobank was well powered for genome-wide significant single-variant AF detection at this "
+    f"locus (*N*_{{eff}} = 131,540; 100.0% single-SNP association power at *P* < 5 × 10^(−8); observed UKB "
+    f"residual *Z* = 9.73, *P* = 2.2 × 10^(−22) at eQTL lead rs3756687 and *Z* = 10.84, *P* = 2.3 × 10^(−27) at "
+    f"rs6864727), although 100% single-SNP association power does not equate to 100% colocalisation power, "
+    f"which additionally depends on eQTL precision and regional LD structure. LD and approximate conditional "
+    f"analysis were consistent with multiple correlated regional signals (allelic heterogeneity) across two haplotypes "
     f"(rs6864727 and the CTSN/GTEx eQTL haplotype rs3756687/rs7722600; *r*^(2) = 0.410): in discovery, subtraction "
     f"nudged the regional lead by Δ*Z* = 0.06 (*Z* = 18.32 vs 18.26) onto rs3756687 (and conditioning discovery "
     f"raw AF on the regional adiposity lead rs4835662 similarly raised PP.H4 to 0.9942 in CTSN and 0.9841 in "
@@ -814,7 +837,7 @@ add_main_para(
     f"heterogeneous locus with prior experimental AF evidence^[{cite('tchou2023')}] that awaits independent "
     f"fine-mapping validation. At *HIVEP3*, discovery CTSN PP.H4 rose from 0.4701 to 0.8709 (0.4028 at "
     f"*p*_{{12}} = 10^(−6)) with zero SuSiE eQTL credible sets, did not replicate in GTEx (PP.H4 = 0.0476), and "
-    f"was underpowered in UK Biobank (0.9% power at *P* < 5 × 10^(−8); UKB PP.H4 ≤ 0.0021)."
+    f"was underpowered for single-SNP association in UK Biobank (0.9% single-SNP power at *P* < 5 × 10^(−8); UKB PP.H4 ≤ 0.0021)."
 )
 add_main_para(
     f"To test multi-tissue specificity without denominator bias across GWAS streams, we collapsed the 44 matched "
@@ -871,9 +894,10 @@ add_main_para(
     f"Third, our unified-SNP-set cross-cohort colocalisation analysis tempers over-interpretation of genetic "
     f"subtraction for eQTL unmasking. Although *FAM13B* is an established experimental AF effector gene whose "
     f"knockout alters late sodium current and cardiomyocyte calcium handling in mice^[{cite('tchou2023')}], "
-    f"the sharp discovery colocalisation jump (0.1689 to 0.9984 in CTSN) did not replicate in fully powered "
-    f"UK Biobank internal decomposition (0.0539 to 0.0555) and instead reflected a small lead-SNP shift between "
-    f"two correlated haplotypes (*r*^(2) = 0.410) in an allelically heterogeneous region. Together with the "
+    f"the sharp discovery colocalisation jump (0.1689 to 0.9984 in CTSN) did not replicate in UK Biobank "
+    f"internal decomposition (0.0539 to 0.0555; well powered for single-SNP AF association, although single-SNP "
+    f"association power does not equal colocalisation power) and was consistent with a small lead-SNP shift "
+    f"between two correlated haplotypes (*r*^(2) = 0.410) in a region containing multiple signals. Together with the "
     f"non-significant unified seven-tissue cardiac enrichment contrast (locus-clustered permutation *P* = 0.823) "
     f"and the non-replicated *HIVEP3* signal, these results show that *FAM13B* should be viewed as a "
     f"cohort-sensitive colocalisation change awaiting independent fine-mapping validation rather than a "
@@ -883,8 +907,9 @@ add_main_para(
 add_main_para(
     f"Several limitations warrant emphasis. First, all analyses are secondary reanalyses of publicly available "
     f"summary-level GWAS and eQTL statistics without individual-level clinical data or new experimental "
-    f"validation, and primary GWAS cohorts are restricted to European ancestry (with East Asian replication "
-    f"limited to Harbin LAA eQTLs). Second, discovery and UK Biobank internal decompositions share the same six "
+    f"validation, and primary AF GWAS cohorts are restricted to European ancestry (the East Asian Harbin LAA "
+    f"cohort provides cross-ancestry tissue eQTL support rather than independent East Asian AF GWAS validation). "
+    f"Second, discovery and UK Biobank internal decompositions share the same six "
     f"adiposity GWAS inputs, so indirect-effect concordance is partly structural rather than independent. "
     f"Third, the cross-cohort discrepancy at *FAM13B* demonstrates that single-causal colocalisation can be "
     f"highly sensitive to small Z-score differences in allelically heterogeneous regions. Fourth, LDSC "
@@ -1009,12 +1034,20 @@ add_rich_para(
     f"Bayesian colocalisation (coloc.abf, default priors *p*_{{1}} = 10^(−4), *p*_{{2}} = 10^(−4), "
     f"*p*_{{12}} = 10^(−5))^[{cite('giambartolomei2014')}] was performed between raw AF, residual AF, and "
     f"common adiposity against European CTSN (*n* = 62) and East Asian Harbin (*n* = 65) human LAA cis-eQTL "
-    f"cohorts^[{cite('leblanc2024')}] (±500 kb windows, ≥20 overlapping SNPs). For *FAM13B* and *HIVEP3*, we "
-    f"constructed a single unified SNP set present in all six datasets (discovery raw/residual AF, UK Biobank "
-    f"raw/residual AF, CTSN LAA, GTEx v8 Heart Atrial Appendage *n* = 372^[{cite('gtex2020','kerimov2021')}]) "
-    f"and 1000 Genomes European LD (*n* = 104 and 68 SNPs), and ran coloc.abf (*p*_{{12}} = 10^(−5) and 10^(−6)), "
+    f"cohorts^[{cite('leblanc2024')}] (±500 kb windows, ≥20 overlapping SNPs; East Asian Harbin LAA provides "
+    f"cross-ancestry tissue eQTL support for European AF GWAS rather than independent East Asian AF validation). "
+    f"For raw-AF colocalised genes (PP.H4 ≥ 0.80) not evaluated in the primary 266-lead residual AF genome-wide "
+    f"significant screen, residual AF colocalisation was explicitly recomputed in the identical ±500 kb raw-AF "
+    f"windows. For *FAM13B* and *HIVEP3*, we constructed a single unified SNP set present in all six datasets "
+    f"(discovery raw/residual AF, UK Biobank raw/residual AF, CTSN LAA, GTEx v8 Heart Atrial Appendage "
+    f"*n* = 372^[{cite('gtex2020','kerimov2021')}]) and 1000 Genomes European LD (*n* = 104 and 68 SNPs), and ran "
+    f"coloc.abf (*p*_{{1}} = 10^(−4), *p*_{{2}} = 10^(−4), *p*_{{12}} = 10^(−5) and 10^(−6)), "
     f"SuSiE^[{cite('wang2020')}]/coloc.susie^[{cite('wallace2021')}], approximate single-SNP conditional "
-    f"colocalisation using 1000 Genomes European LD, and UK Biobank statistical power diagnostics. For "
+    f"colocalisation (coloc.abf with priors *p*_{{1}} = 10^(−4), *p*_{{2}} = 10^(−4), *p*_{{12}} = 10^(−5), "
+    f"noting that conditioned *β* and SE estimates are on the GWAS-by-subtraction residual scale derived from "
+    f"approximate summary-level conditioning using 1000 Genomes European LD rather than individual-level "
+    f"joint-regression effects)^[{cite('giambartolomei2014','wallace2021')}], and UK Biobank single-SNP "
+    f"association power diagnostics (explicitly distinguished from colocalisation power). For "
     f"cross-tissue profiling, the 44 matched loci were collapsed to 43 LD-independent loci (*r*^(2) < 0.1, >500 kb) "
     f"and evaluated across seven GTEx v8 tissues on an identical paired denominator (5,458 LD-locus × tissue × "
     f"gene tuples with ≥20 common SNPs across all three GWAS streams and stream-agnostic eQTL *P* < 0.01). "
@@ -1048,7 +1081,7 @@ add_rich_para(
     "Biobank EUR replication AF (GCST90624414), FinnGen Release 13 (I9_AF, https://www.finngen.fi/en/access_results), "
     "CTSN and Harbin LAA cis-eQTL summary statistics (Leblanc et al., 2024), and GTEx v8 tissue cis-eQTLs "
     "(EBI eQTL Catalogue, GRCh38). All aggregate summary tables generated in this study are provided in "
-    "Supplementary Data 1–11 and in the public code repository."
+    "Supplementary Data 1–11, Source Data, and the public code repository. Source data are provided with this paper."
 )
 
 add_heading(doc, "Code availability", level=1)
@@ -1075,11 +1108,12 @@ add_rich_para(
 add_heading(doc, "Author contributions", level=1)
 add_rich_para(
     doc,
-    "Y.S. (Yongfeng Shi) conceived and supervised the study, designed the Genomic SEM and fine-mapping "
-    "framework, and edited the manuscript. Z.Z. performed data harmonisation, Genomic SEM, and GWAS-by-subtraction "
-    "analyses and drafted the manuscript. M.L. acquired funding, contributed cardiac imaging interpretation, "
-    "and audited the statistical tables. Y.S. (Yihang Song) and X.Z. performed colocalisation, multi-tissue "
-    "enrichment, and literature verification. All authors reviewed and approved the final manuscript."
+    "Conceptualization: Y.S. (Yongfeng Shi) and Z.Z.; Methodology: Y.S. (Yongfeng Shi) and Z.Z.; Software: "
+    "Z.Z. and Y.S. (Yongfeng Shi); Formal analysis: Z.Z., Y.S. (Yihang Song), and X.Z.; Data curation: Z.Z. "
+    "and M.L.; Investigation: Z.Z., Y.S. (Yihang Song), X.Z., and M.L.; Validation: M.L., Y.S. (Yongfeng Shi), "
+    "and X.Z.; Visualization: Z.Z. and Y.S. (Yihang Song); Funding acquisition: M.L.; Supervision: Y.S. "
+    "(Yongfeng Shi); Writing – original draft: Z.Z.; Writing – review & editing: Y.S. (Yongfeng Shi), M.L., "
+    "Y.S. (Yihang Song), X.Z., and Z.Z. All authors read and approved the final manuscript."
 )
 
 add_heading(doc, "Competing interests", level=1)
@@ -1112,12 +1146,13 @@ fig_legends = [
     "the 13 primary adiposity-associated loci (†authoritative GenomicSEM userGWAS() *Q*_{SNP} *P* < 5 × 10^(−8); "
     "4/13). **c**, Six-trait adiposity effect profiles (*β* ± 95% CI) and four-model proportion ranges for all "
     "four official *Q*_{SNP}-heterogeneous loci (*FTO*, *GNPDA2*, *SNRPC*, and *TMEM18*).",
-    "**Figure 5 | Unified seven-tissue GTEx v8 colocalisation, cross-ancestry LAA replication, tractability, and pathways.** "
+    "**Figure 5 | Unified seven-tissue GTEx v8 colocalisation, cross-ancestry LAA eQTL support, tractability, and pathways.** "
     "**a**, Seven-tissue GTEx v8 cis-eQTL colocalisation across 43 LD-independent loci on an identical paired "
     "denominator (5,458 tuples; PP.H4 ≥ 0.80; residual AF vs common adiposity locus-clustered DiD = +0.047, "
-    "95% bootstrap CI −0.163 to +0.256, permutation *P* = 0.823). **b**, Cross-ancestry LAA cis-eQTL replication "
-    "between European CTSN (*n* = 62) and East Asian Harbin (*n* = 65) cohorts (6/6 replicated genes with "
-    "concordant direction). **c**, Hypothesis-generating Open Targets v4 target tractability. **d**, g:Profiler "
+    "95% bootstrap CI −0.163 to +0.256, permutation *P* = 0.823). **b**, Cross-ancestry LAA cis-eQTL support "
+    "comparing European CTSN (*n* = 62) and East Asian Harbin (*n* = 65) LAA cis-eQTLs against European "
+    "residual AF GWAS (6/6 cross-ancestry tissue eQTL-supported genes with concordant expression direction). "
+    "**c**, Hypothesis-generating Open Targets v4 target tractability. **d**, g:Profiler "
     "GO:BP pathway enrichment.",
     "**Figure 6 | Unified-SNP-set cross-cohort regional colocalisation at *FAM13B* and *HIVEP3*.** "
     "**a,b**, Six stacked regional −log_{10}(*P*) tracks (Discovery Raw AF, Discovery Residual AF, UK Biobank "
@@ -1289,7 +1324,7 @@ add_sci_three_line_table(
     "Supplementary Table 8 | Unified-SNP-set cross-cohort colocalisation, SuSiE fine-mapping, and approximate conditional diagnostics at *FAM13B* (104 SNPs) and *HIVEP3* (68 SNPs).",
     ["Gene (SNPs)", "eQTL", "GWAS stream", "Min GWAS *P*", "PP.H4 (10^(−5))", "PP.H4 (10^(−6))", "coloc.susie", "Cond. min *P*"],
     st8_rows,
-    footnote="All 8 GWAS × eQTL combinations per gene were evaluated on the identical unified SNP set present across Discovery Raw/Residual AF, UK Biobank Raw/Residual AF, CTSN LAA, GTEx v8 HAA, and 1000G EUR LD. Cond. min *P* is the minimum GWAS *P* value after approximate conditioning on the eQTL lead SNP; for Discovery Residual AF at *FAM13B*, conditional PP.H4 = 0.8486 (CTSN) and 0.4242 (GTEx HAA).",
+    footnote="All 8 GWAS × eQTL combinations per gene were evaluated on the identical unified SNP set present across Discovery Raw/Residual AF, UK Biobank Raw/Residual AF, CTSN LAA, GTEx v8 HAA, and 1000G EUR LD. Cond. min *P* is the minimum GWAS *P* value after approximate summary-level conditioning on the eQTL lead SNP using 1000G EUR LD; conditioned *β* and SE estimates are on the GWAS-by-subtraction residual scale rather than individual-level joint-regression effects. Conditional coloc.abf used priors *p*_{1} = 10^(−4), *p*_{2} = 10^(−4), *p*_{12} = 10^(−5); for Discovery Residual AF at *FAM13B*, conditional PP.H4 = 0.8486 (CTSN) and 0.4242 (GTEx HAA).",
     col_widths=[0.95, 0.72, 1.05, 0.75, 0.78, 0.78, 0.72, 0.75], font_size=7.0
 )
 
@@ -1428,14 +1463,16 @@ df_rawsub_clean = raw_vs_sub_df.copy()
 df_rawsub_clean.columns = [
     "LAA cohort", "Ensembl gene ID", "Gene symbol", "Gene biotype", "Colocalisation status",
     "Raw AF max PP.H4", "Raw AF overlapping SNPs", "Raw AF lead SNP",
-    "Residual AF max PP.H4", "Residual AF overlapping SNPs", "Residual AF lead SNP"
+    "Primary GWS residual AF max PP.H4", "Primary GWS residual AF SNPs", "Primary GWS residual AF lead SNP",
+    "Same-window recomputed residual AF PP.H4", "Same-window recomputed SNPs",
+    "Same-window min residual AF P", "Evaluation note"
 ]
 add_excel_sheet(wb, "SD8_LAA_Raw_vs_Residual", df_rawsub_clean)
 
 df_drug_clean = drug_df.copy()
 df_drug_clean.columns = [
     "Gene group", "Gene symbol", "Approved symbol", "Ensembl gene ID", "Approved name",
-    "Replicated in Harbin LAA", "Evidence summary", "Small-molecule tractability",
+    "Cross-ancestry Harbin LAA eQTL support", "Evidence summary", "Small-molecule tractability",
     "Antibody tractability", "Best tractability tier", "Small-molecule labels",
     "Antibody labels", "Known drug records", "Max clinical phase", "Unique drugs",
     "Cardiometabolic drugs", "Top drugs (Phase 2+)", "Cardiometabolic drug list"
@@ -1511,7 +1548,7 @@ add_rich_para(
     "replication side-by-side against raw AF, and map variant-level uncertainty and authoritative *Q*_{SNP} "
     "heterogeneity across all 427 AF lead loci. Third, we provide a rigorous unified-SNP-set cross-cohort "
     "colocalisation and conditional fine-mapping evaluation of atrial cis-eQTL signals—including transparent "
-    "characterisation of allelic heterogeneity and non-replication at *FAM13B* in UK Biobank—alongside a "
+    "characterisation of non-replication at *FAM13B* in UK Biobank consistent with allelic heterogeneity—alongside a "
     "paired-denominator seven-tissue GTEx v8 analysis across LD-independent loci.",
     space_after=6, line_spacing=1.15, font_size=10.0
 )

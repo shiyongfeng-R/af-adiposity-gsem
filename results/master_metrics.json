@@ -1,5 +1,5 @@
 {
-  "version": "3.1_locked",
+  "version": "3.2_locked",
   "genome_build": "GRCh38",
   "consistency_audit": {
     "total_checks": 18,
@@ -306,68 +306,68 @@
         "M1": {
           "modelfit": [
             {
-              "chisq": 838.383502,
+              "chisq": 838.38350164,
               "df": 14,
-              "p_chisq": 6.772134e-170,
-              "AIC": 866.383502,
-              "CFI": 0.969686,
-              "SRMR": 0.071688,
+              "p_chisq": 6.77213375e-170,
+              "AIC": 866.38350164,
+              "CFI": 0.96968626,
+              "SRMR": 0.0716877,
               "_row": "df"
             }
           ],
-          "beta_unstd": 0.072592,
-          "se_unstd": 0.003979,
-          "beta_std": 0.262137,
-          "se_std": 0.014367,
-          "p": 2.22388e-74,
-          "R2": 0.068716,
-          "pct_h2_explained": 6.871567
+          "beta_unstd": 0.0725924,
+          "se_unstd": 0.00397853,
+          "beta_std": 0.26213664,
+          "se_std": 0.01436675,
+          "p": 2.22387952e-74,
+          "R2": 0.06871567,
+          "pct_h2_explained": 6.87156671
         },
         "M2a": {
           "modelfit": [
             {
-              "chisq": 731.592051,
+              "chisq": 731.59205103,
               "df": 12,
-              "p_chisq": 7.581915e-149,
-              "AIC": 763.592051,
-              "CFI": 0.97354,
-              "SRMR": 0.06633,
+              "p_chisq": 7.58191538e-149,
+              "AIC": 763.59205103,
+              "CFI": 0.97353959,
+              "SRMR": 0.06632991,
               "_row": "df"
             }
           ],
-          "factor_cor": 0.926097,
-          "factor_cor_se": 0.013675,
-          "beta_central_unstd": 0.072149,
-          "se_central_unstd": 0.025046,
-          "beta_central_std": 0.260538,
-          "se_central_std": 0.090445,
-          "p_central": 0.003969,
-          "beta_subcut_unstd": 0.0013,
-          "se_subcut_unstd": 0.024911,
-          "beta_subcut_std": 0.004692,
-          "se_subcut_std": 0.089957,
-          "p_subcut": 0.958393,
-          "R2": 0.070166,
-          "pct_h2_explained": 7.016627
+          "factor_cor": 0.92609652,
+          "factor_cor_se": 0.01367468,
+          "beta_central_unstd": 0.07214949,
+          "se_central_unstd": 0.02504644,
+          "beta_central_std": 0.26053776,
+          "se_central_std": 0.09044459,
+          "p_central": 0.00396883,
+          "beta_subcut_unstd": 0.00129964,
+          "se_subcut_unstd": 0.02491139,
+          "beta_subcut_std": 0.00469217,
+          "se_subcut_std": 0.0899569,
+          "p_subcut": 0.95839295,
+          "R2": 0.07016627,
+          "pct_h2_explained": 7.01662749
         },
         "M2a_equality_test": {
-          "chisq_free": 731.592051,
+          "chisq_free": 731.59205103,
           "df_free": 12,
-          "chisq_eq": 734.582269,
+          "chisq_eq": 734.58226869,
           "df_eq": 13,
-          "delta_chisq": 2.990218,
+          "delta_chisq": 2.99021766,
           "delta_df": 1,
-          "p_chisq_diff": 0.083769,
-          "diff_unstd": 0.07085,
-          "diff_unstd_se": 0.049796,
-          "z_wald_unstd": 1.422801,
-          "p_wald_unstd": 0.154794,
-          "diff_std": 0.255846,
-          "diff_std_se": 0.179817,
-          "diff_std_ci_lo": -0.096596,
-          "diff_std_ci_hi": 0.608287,
-          "z_wald_std": 1.422809,
-          "p_wald_std": 0.154792
+          "p_chisq_diff": 0.08376891,
+          "diff_unstd": 0.07084986,
+          "diff_unstd_se": 0.04979605,
+          "z_wald_unstd": 1.4228007,
+          "p_wald_unstd": 0.15479394,
+          "diff_std": 0.25584559,
+          "diff_std_se": 0.1798173,
+          "diff_std_ci_lo": -0.09659632,
+          "diff_std_ci_hi": 0.60828749,
+          "z_wald_std": 1.42280853,
+          "p_wald_std": 0.15479167
         }
       },
       "AF_UKB": {
@@ -376,68 +376,68 @@
         "M1": {
           "modelfit": [
             {
-              "chisq": 818.429159,
+              "chisq": 818.42915914,
               "df": 14,
-              "p_chisq": 1.262232e-165,
-              "AIC": 846.429159,
-              "CFI": 0.970113,
-              "SRMR": 0.074024,
+              "p_chisq": 1.26223203e-165,
+              "AIC": 846.42915914,
+              "CFI": 0.97011313,
+              "SRMR": 0.07402406,
               "_row": "df"
             }
           ],
-          "beta_unstd": 0.075066,
-          "se_unstd": 0.006676,
-          "beta_std": 0.255836,
-          "se_std": 0.022753,
-          "p": 2.472075e-29,
-          "R2": 0.065452,
-          "pct_h2_explained": 6.545205
+          "beta_unstd": 0.07506558,
+          "se_unstd": 0.00667591,
+          "beta_std": 0.25583604,
+          "se_std": 0.02275262,
+          "p": 2.47207515e-29,
+          "R2": 0.06545205,
+          "pct_h2_explained": 6.54520526
         },
         "M2a": {
           "modelfit": [
             {
-              "chisq": 756.474176,
+              "chisq": 756.47417628,
               "df": 12,
-              "p_chisq": 3.540975e-154,
-              "AIC": 788.474176,
-              "CFI": 0.972341,
-              "SRMR": 0.068753,
+              "p_chisq": 3.5409753e-154,
+              "AIC": 788.47417628,
+              "CFI": 0.97234063,
+              "SRMR": 0.06875267,
               "_row": "df"
             }
           ],
-          "factor_cor": 0.926654,
-          "factor_cor_se": 0.013669,
-          "beta_central_unstd": 0.022404,
-          "se_central_unstd": 0.035067,
-          "beta_central_std": 0.076356,
-          "se_central_std": 0.119513,
-          "p_central": 0.522899,
-          "beta_subcut_unstd": 0.053522,
-          "se_subcut_unstd": 0.035018,
-          "beta_subcut_std": 0.18241,
-          "se_subcut_std": 0.119346,
-          "p_subcut": 0.12641,
-          "R2": 0.064917,
-          "pct_h2_explained": 6.491676
+          "factor_cor": 0.92665372,
+          "factor_cor_se": 0.01366939,
+          "beta_central_unstd": 0.02240361,
+          "se_central_unstd": 0.03506684,
+          "beta_central_std": 0.07635622,
+          "se_central_std": 0.11951311,
+          "p_central": 0.52289906,
+          "beta_subcut_unstd": 0.05352166,
+          "se_subcut_unstd": 0.03501776,
+          "beta_subcut_std": 0.18240998,
+          "se_subcut_std": 0.11934582,
+          "p_subcut": 0.12640962,
+          "R2": 0.06491676,
+          "pct_h2_explained": 6.49167612
         },
         "M2a_equality_test": {
-          "chisq_free": 756.474176,
+          "chisq_free": 756.47417628,
           "df_free": 12,
-          "chisq_eq": 751.519271,
+          "chisq_eq": 751.51927099,
           "df_eq": 13,
-          "delta_chisq": -4.954905,
+          "delta_chisq": -4.95490528,
           "delta_df": 1,
           "p_chisq_diff": 1,
-          "diff_unstd": -0.031118,
-          "diff_unstd_se": 0.06976,
-          "z_wald_unstd": -0.446075,
-          "p_wald_unstd": 0.655543,
-          "diff_std": -0.106054,
-          "diff_std_se": 0.237751,
-          "diff_std_ci_lo": -0.572047,
-          "diff_std_ci_hi": 0.359939,
-          "z_wald_std": -0.44607,
-          "p_wald_std": 0.655547
+          "diff_unstd": -0.03111805,
+          "diff_unstd_se": 0.06975965,
+          "z_wald_unstd": -0.44607514,
+          "p_wald_unstd": 0.65554297,
+          "diff_std": -0.10605376,
+          "diff_std_se": 0.23775146,
+          "diff_std_ci_lo": -0.57204661,
+          "diff_std_ci_hi": 0.35993909,
+          "z_wald_std": -0.44606986,
+          "p_wald_std": 0.65554678
         }
       },
       "AF_FinnGen": {
@@ -446,68 +446,68 @@
         "M1": {
           "modelfit": [
             {
-              "chisq": 766.209266,
+              "chisq": 766.20926569,
               "df": 14,
-              "p_chisq": 1.85858e-154,
-              "AIC": 794.209266,
-              "CFI": 0.97202,
-              "SRMR": 0.072691,
+              "p_chisq": 1.85857975e-154,
+              "AIC": 794.20926569,
+              "CFI": 0.97202049,
+              "SRMR": 0.07269073,
               "_row": "df"
             }
           ],
-          "beta_unstd": 0.086257,
-          "se_unstd": 0.005377,
-          "beta_std": 0.302653,
-          "se_std": 0.018868,
-          "p": 6.644563e-58,
-          "R2": 0.091599,
-          "pct_h2_explained": 9.159882
+          "beta_unstd": 0.08625699,
+          "se_unstd": 0.0053774,
+          "beta_std": 0.30265282,
+          "se_std": 0.01886789,
+          "p": 6.64456287e-58,
+          "R2": 0.09159882,
+          "pct_h2_explained": 9.15988193
         },
         "M2a": {
           "modelfit": [
             {
-              "chisq": 664.763007,
+              "chisq": 664.76300661,
               "df": 12,
-              "p_chisq": 1.527963e-134,
-              "AIC": 696.763007,
-              "CFI": 0.97572,
-              "SRMR": 0.067073,
+              "p_chisq": 1.52796285e-134,
+              "AIC": 696.76300661,
+              "CFI": 0.97571954,
+              "SRMR": 0.06707334,
               "_row": "df"
             }
           ],
-          "factor_cor": 0.923264,
-          "factor_cor_se": 0.013726,
-          "beta_central_unstd": 0.119594,
-          "se_central_unstd": 0.031007,
-          "beta_central_std": 0.419628,
-          "se_central_std": 0.108795,
+          "factor_cor": 0.92326442,
+          "factor_cor_se": 0.01372552,
+          "beta_central_unstd": 0.11959424,
+          "se_central_unstd": 0.03100671,
+          "beta_central_std": 0.41962831,
+          "se_central_std": 0.10879464,
           "p_central": 0.00011476635295,
-          "beta_subcut_unstd": -0.032119,
-          "se_subcut_unstd": 0.030751,
-          "beta_subcut_std": -0.1127,
-          "se_subcut_std": 0.107896,
-          "p_subcut": 0.296254,
-          "R2": 0.101463,
-          "pct_h2_explained": 10.14628
+          "beta_subcut_unstd": -0.03211897,
+          "se_subcut_unstd": 0.03075053,
+          "beta_subcut_std": -0.11270024,
+          "se_subcut_std": 0.10789579,
+          "p_subcut": 0.29625351,
+          "R2": 0.1014628,
+          "pct_h2_explained": 10.14627953
         },
         "M2a_equality_test": {
-          "chisq_free": 664.763007,
+          "chisq_free": 664.76300661,
           "df_free": 12,
-          "chisq_eq": 681.65529,
+          "chisq_eq": 681.65528962,
           "df_eq": 13,
-          "delta_chisq": 16.892283,
+          "delta_chisq": 16.89228301,
           "delta_df": 1,
-          "p_chisq_diff": 4e-05,
-          "diff_unstd": 0.151713,
-          "diff_unstd_se": 0.061518,
-          "z_wald_unstd": 2.466157,
-          "p_wald_unstd": 0.013657,
-          "diff_std": 0.532329,
-          "diff_std_se": 0.215851,
-          "diff_std_ci_lo": 0.10926,
-          "diff_std_ci_hi": 0.955397,
-          "z_wald_std": 2.466182,
-          "p_wald_std": 0.013656
+          "p_chisq_diff": 3.956e-05,
+          "diff_unstd": 0.15171322,
+          "diff_unstd_se": 0.06151807,
+          "z_wald_unstd": 2.46615695,
+          "p_wald_unstd": 0.01365715,
+          "diff_std": 0.53232855,
+          "diff_std_se": 0.21585125,
+          "diff_std_ci_lo": 0.1092601,
+          "diff_std_ci_hi": 0.95539699,
+          "z_wald_std": 2.46618239,
+          "p_wald_std": 0.01365618
         }
       }
     }
@@ -517,143 +517,143 @@
     "h2": [
       {
         "trait": "VATadj",
-        "h2": 0.250141,
-        "h2_se": 0.019354,
-        "h2_Z": 12.924493
+        "h2": 0.2501413,
+        "h2_se": 0.01935405,
+        "h2_Z": 12.92449279
       },
       {
         "trait": "ASATadj",
-        "h2": 0.234289,
-        "h2_se": 0.018979,
-        "h2_Z": 12.344813
+        "h2": 0.23428853,
+        "h2_se": 0.0189787,
+        "h2_Z": 12.34481302
       },
       {
         "trait": "GFATadj",
-        "h2": 0.243993,
-        "h2_se": 0.024015,
-        "h2_Z": 10.159941
+        "h2": 0.24399258,
+        "h2_se": 0.02401516,
+        "h2_Z": 10.15994063
       },
       {
         "trait": "AF_Yuan",
-        "h2": 0.076688,
-        "h2_se": 0.004806,
-        "h2_Z": 15.957778
+        "h2": 0.07668801,
+        "h2_se": 0.00480568,
+        "h2_Z": 15.95777763
       },
       {
         "trait": "AF_UKB",
-        "h2": 0.086091,
-        "h2_se": 0.007011,
-        "h2_Z": 12.279918
+        "h2": 0.08609113,
+        "h2_se": 0.00701072,
+        "h2_Z": 12.27991822
       }
     ],
     "rg_matrix": [
       [
         1,
-        0.259572,
-        -0.16341,
-        -0.067632,
-        -0.060488
+        0.25957155,
+        -0.16341009,
+        -0.0676322,
+        -0.06048815
       ],
       [
-        0.259572,
+        0.25957155,
         1,
-        0.342209,
-        -0.030417,
-        -0.0538
+        0.34220877,
+        -0.03041677,
+        -0.05379979
       ],
       [
-        -0.16341,
-        0.342209,
+        -0.16341009,
+        0.34220877,
         1,
-        0.003528,
-        0.038333
+        0.0035282,
+        0.03833338
       ],
       [
-        -0.067632,
-        -0.030417,
-        0.003528,
+        -0.0676322,
+        -0.03041677,
+        0.0035282,
         1,
-        0.992437
+        0.99243749
       ],
       [
-        -0.060488,
-        -0.0538,
-        0.038333,
-        0.992437,
+        -0.06048815,
+        -0.05379979,
+        0.03833338,
+        0.99243749,
         1
       ]
     ],
     "rg_se_matrix": [
       [
-        0.077372,
-        0.049698,
-        0.060111,
-        0.028631,
-        0.036706
+        0.07737248,
+        0.0496977,
+        0.06011105,
+        0.02863064,
+        0.0367062
       ],
       [
-        0.049698,
-        0.081006,
-        0.061464,
-        0.033179,
-        0.042054
+        0.0496977,
+        0.08100568,
+        0.06146385,
+        0.0331789,
+        0.04205447
       ],
       [
-        0.060111,
-        0.061464,
-        0.098426,
-        0.028633,
-        0.037784
+        0.06011105,
+        0.06146385,
+        0.09842577,
+        0.02863326,
+        0.03778411
       ],
       [
-        0.028631,
-        0.033179,
-        0.028633,
-        0.062665,
-        0.065742
+        0.02863064,
+        0.0331789,
+        0.02863326,
+        0.06266537,
+        0.06574239
       ],
       [
-        0.036706,
-        0.042054,
-        0.037784,
-        0.065742,
-        0.081434
+        0.0367062,
+        0.04205447,
+        0.03778411,
+        0.06574239,
+        0.08143377
       ]
     ],
     "rg_p_matrix": [
       [
         {},
-        1.760381e-07,
-        0.006558,
-        0.018165,
-        0.099373
+        1.76038063e-07,
+        0.00655846,
+        0.01816528,
+        0.09937316
       ],
       [
-        1.760381e-07,
+        1.76038063e-07,
         {},
-        2.582087e-08,
-        0.359273,
-        0.200796
+        2.58208708e-08,
+        0.35927348,
+        0.20079556
       ],
       [
-        0.006558,
-        2.582087e-08,
+        0.00655846,
+        2.58208708e-08,
         {},
-        0.901933,
-        0.310327
+        0.90193256,
+        0.31032664
       ],
       [
-        0.018165,
-        0.359273,
-        0.901933,
+        0.01816528,
+        0.35927348,
+        0.90193256,
         {},
-        1.724399e-51
+        1.72439901e-51
       ],
       [
-        0.099373,
-        0.200796,
-        0.310327,
-        1.724399e-51,
+        0.09937316,
+        0.20079556,
+        0.31032664,
+        1.72439901e-51,
         {}
       ]
     ],
@@ -661,214 +661,214 @@
       {
         "trait1": "VATadj",
         "trait2": "ASATadj",
-        "rg": 0.259572,
-        "se": 0.049698,
-        "z": 5.22301,
-        "p": 1.760381e-07
+        "rg": 0.25957155,
+        "se": 0.0496977,
+        "z": 5.22300981,
+        "p": 1.76038063e-07
       },
       {
         "trait1": "VATadj",
         "trait2": "GFATadj",
-        "rg": -0.16341,
-        "se": 0.060111,
-        "z": -2.71847,
-        "p": 0.006558
+        "rg": -0.16341009,
+        "se": 0.06011105,
+        "z": -2.71846999,
+        "p": 0.00655846
       },
       {
         "trait1": "VATadj",
         "trait2": "AF_Yuan",
-        "rg": -0.067632,
-        "se": 0.028631,
-        "z": -2.362232,
-        "p": 0.018165
+        "rg": -0.0676322,
+        "se": 0.02863064,
+        "z": -2.3622319,
+        "p": 0.01816528
       },
       {
         "trait1": "VATadj",
         "trait2": "AF_UKB",
-        "rg": -0.060488,
-        "se": 0.036706,
-        "z": -1.6479,
-        "p": 0.099373
+        "rg": -0.06048815,
+        "se": 0.0367062,
+        "z": -1.64790017,
+        "p": 0.09937316
       },
       {
         "trait1": "ASATadj",
         "trait2": "GFATadj",
-        "rg": 0.342209,
-        "se": 0.061464,
-        "z": 5.567643,
-        "p": 2.582087e-08
+        "rg": 0.34220877,
+        "se": 0.06146385,
+        "z": 5.56764263,
+        "p": 2.58208708e-08
       },
       {
         "trait1": "ASATadj",
         "trait2": "AF_Yuan",
-        "rg": -0.030417,
-        "se": 0.033179,
-        "z": -0.91675,
-        "p": 0.359273
+        "rg": -0.03041677,
+        "se": 0.0331789,
+        "z": -0.91675033,
+        "p": 0.35927348
       },
       {
         "trait1": "ASATadj",
         "trait2": "AF_UKB",
-        "rg": -0.0538,
-        "se": 0.042054,
-        "z": -1.279288,
-        "p": 0.200796
+        "rg": -0.05379979,
+        "se": 0.04205447,
+        "z": -1.27928828,
+        "p": 0.20079556
       },
       {
         "trait1": "GFATadj",
         "trait2": "AF_Yuan",
-        "rg": 0.003528,
-        "se": 0.028633,
-        "z": 0.12322,
-        "p": 0.901933
+        "rg": 0.0035282,
+        "se": 0.02863326,
+        "z": 0.12322041,
+        "p": 0.90193256
       },
       {
         "trait1": "GFATadj",
         "trait2": "AF_UKB",
-        "rg": 0.038333,
-        "se": 0.037784,
-        "z": 1.014537,
-        "p": 0.310327
+        "rg": 0.03833338,
+        "se": 0.03778411,
+        "z": 1.01453689,
+        "p": 0.31032664
       },
       {
         "trait1": "AF_Yuan",
         "trait2": "AF_UKB",
-        "rg": 0.992437,
-        "se": 0.065742,
-        "z": 15.095854,
-        "p": 1.724399e-51
+        "rg": 0.99243749,
+        "se": 0.06574239,
+        "z": 15.0958543,
+        "p": 1.72439901e-51
       }
     ],
     "multivariate_sem": {
       "AF_Yuan": {
         "outcome": "AF_Yuan",
-        "R2": 0.004758,
-        "pct_AF_h2_explained": 0.475753,
+        "R2": 0.00475753,
+        "pct_AF_h2_explained": 0.47575264,
         "paths": {
           "VATadj": {
-            "beta_unstd": -0.035874,
-            "se_unstd": 0.018593,
-            "beta_std": -0.064789,
-            "se_std": 0.03358,
-            "p": 0.053682
+            "beta_unstd": -0.03587359,
+            "se_unstd": 0.01859316,
+            "beta_std": -0.06478938,
+            "se_std": 0.03358012,
+            "p": 0.05368161
           },
           "ASATadj": {
-            "beta_unstd": -0.007247,
-            "se_unstd": 0.021681,
-            "beta_std": -0.012667,
-            "se_std": 0.037896,
-            "p": 0.738184
+            "beta_unstd": -0.00724707,
+            "se_unstd": 0.02168097,
+            "beta_std": -0.01266702,
+            "se_std": 0.03789574,
+            "p": 0.73818355
           },
           "GFATadj": {
-            "beta_unstd": -0.001527,
-            "se_unstd": 0.018296,
-            "beta_std": -0.002724,
-            "se_std": 0.032636,
-            "p": 0.933474
+            "beta_unstd": -0.0015273,
+            "se_unstd": 0.01829649,
+            "beta_std": -0.00272428,
+            "se_std": 0.03263565,
+            "p": 0.93347368
           }
         },
         "pairwise_equality": {
           "VATadj_vs_ASATadj": {
-            "diff_std": -0.052122,
-            "se_std": 0.06051,
-            "z_wald_std": -0.861388,
-            "p_wald_std": 0.389025,
-            "diff_unstd": -0.028627,
-            "se_unstd": 0.03411,
-            "z_wald_unstd": -0.839236,
-            "p_wald_unstd": 0.401337,
-            "delta_chisq_1df": 0.796086,
-            "p_chisq_1df": 0.372266
+            "diff_std": -0.05212237,
+            "se_std": 0.06050976,
+            "z_wald_std": -0.86138776,
+            "p_wald_std": 0.38902451,
+            "diff_unstd": -0.02862651,
+            "se_unstd": 0.03411021,
+            "z_wald_unstd": -0.83923585,
+            "p_wald_unstd": 0.40133697,
+            "delta_chisq_1df": 0.79608586,
+            "p_chisq_1df": 0.37226622
           },
           "VATadj_vs_GFATadj": {
-            "diff_std": -0.062065,
-            "se_std": 0.035733,
-            "z_wald_std": -1.736897,
-            "p_wald_std": 0.082405,
-            "diff_unstd": -0.034346,
-            "se_unstd": 0.019904,
-            "z_wald_unstd": -1.725586,
-            "p_wald_unstd": 0.084422,
-            "delta_chisq_1df": 3.466965,
-            "p_chisq_1df": 0.062606
+            "diff_std": -0.06206511,
+            "se_std": 0.03573332,
+            "z_wald_std": -1.73689706,
+            "p_wald_std": 0.08240534,
+            "diff_unstd": -0.03434628,
+            "se_unstd": 0.01990413,
+            "z_wald_unstd": -1.72558611,
+            "p_wald_unstd": 0.0844219,
+            "delta_chisq_1df": 3.46696512,
+            "p_chisq_1df": 0.06260608
           },
           "ASATadj_vs_GFATadj": {
-            "diff_std": -0.009943,
-            "se_std": 0.059168,
-            "z_wald_std": -0.168042,
-            "p_wald_std": 0.866551,
-            "diff_unstd": -0.00572,
-            "se_unstd": 0.033548,
+            "diff_std": -0.00994274,
+            "se_std": 0.05916834,
+            "z_wald_std": -0.16804155,
+            "p_wald_std": 0.8665506,
+            "diff_unstd": -0.00571977,
+            "se_unstd": 0.03354823,
             "z_wald_unstd": -0.170494,
-            "p_wald_unstd": 0.864622,
-            "delta_chisq_1df": 0.031443,
-            "p_chisq_1df": 0.859255
+            "p_wald_unstd": 0.86462165,
+            "delta_chisq_1df": 0.03144348,
+            "p_chisq_1df": 0.85925461
           }
         }
       },
       "AF_UKB": {
         "outcome": "AF_UKB",
-        "R2": 0.007609,
-        "pct_AF_h2_explained": 0.760908,
+        "R2": 0.00760908,
+        "pct_AF_h2_explained": 0.7609082,
         "paths": {
           "VATadj": {
-            "beta_unstd": -0.020664,
-            "se_unstd": 0.023612,
-            "beta_std": -0.035223,
-            "se_std": 0.040249,
-            "p": 0.381498
+            "beta_unstd": -0.02066411,
+            "se_unstd": 0.02361235,
+            "beta_std": -0.03522332,
+            "se_std": 0.04024878,
+            "p": 0.3814977
           },
           "ASATadj": {
-            "beta_unstd": -0.038315,
-            "se_unstd": 0.02832,
-            "beta_std": -0.063207,
-            "se_std": 0.046719,
-            "p": 0.176082
+            "beta_unstd": -0.03831507,
+            "se_unstd": 0.02832033,
+            "beta_std": -0.06320712,
+            "se_std": 0.04671912,
+            "p": 0.17608193
           },
           "GFATadj": {
-            "beta_unstd": 0.0322,
-            "se_unstd": 0.023981,
-            "beta_std": 0.054208,
-            "se_std": 0.040371,
-            "p": 0.17936
+            "beta_unstd": 0.03219962,
+            "se_unstd": 0.02398077,
+            "beta_std": 0.05420756,
+            "se_std": 0.04037125,
+            "p": 0.17936045
           }
         },
         "pairwise_equality": {
           "VATadj_vs_ASATadj": {
-            "diff_std": 0.027984,
-            "se_std": 0.072339,
-            "z_wald_std": 0.386843,
-            "p_wald_std": 0.698872,
-            "diff_unstd": 0.017651,
-            "se_unstd": 0.043223,
-            "z_wald_unstd": 0.40837,
-            "p_wald_unstd": 0.683002,
-            "delta_chisq_1df": 0.195652,
-            "p_chisq_1df": 0.658254
+            "diff_std": 0.0279838,
+            "se_std": 0.07233891,
+            "z_wald_std": 0.38684306,
+            "p_wald_std": 0.6988724,
+            "diff_unstd": 0.01765096,
+            "se_unstd": 0.04322296,
+            "z_wald_unstd": 0.40837002,
+            "p_wald_unstd": 0.68300204,
+            "delta_chisq_1df": 0.19565159,
+            "p_chisq_1df": 0.65825389
           },
           "VATadj_vs_GFATadj": {
-            "diff_std": -0.089431,
-            "se_std": 0.047261,
-            "z_wald_std": -1.892295,
-            "p_wald_std": 0.058452,
-            "diff_unstd": -0.052864,
-            "se_unstd": 0.027901,
-            "z_wald_unstd": -1.894672,
-            "p_wald_unstd": 0.058136,
-            "delta_chisq_1df": 3.917723,
-            "p_chisq_1df": 0.04778
+            "diff_std": -0.08943088,
+            "se_std": 0.04726054,
+            "z_wald_std": -1.89229506,
+            "p_wald_std": 0.05845168,
+            "diff_unstd": -0.05286373,
+            "se_unstd": 0.02790126,
+            "z_wald_unstd": -1.89467227,
+            "p_wald_unstd": 0.05813583,
+            "delta_chisq_1df": 3.91772257,
+            "p_chisq_1df": 0.04777957
           },
           "ASATadj_vs_GFATadj": {
-            "diff_std": -0.117415,
-            "se_std": 0.070968,
-            "z_wald_std": -1.654478,
-            "p_wald_std": 0.09803,
-            "diff_unstd": -0.070515,
-            "se_unstd": 0.042636,
-            "z_wald_unstd": -1.65388,
-            "p_wald_unstd": 0.098152,
-            "delta_chisq_1df": 2.906019,
-            "p_chisq_1df": 0.088249
+            "diff_std": -0.11741468,
+            "se_std": 0.0709678,
+            "z_wald_std": -1.65447821,
+            "p_wald_std": 0.09803039,
+            "diff_unstd": -0.07051469,
+            "se_unstd": 0.04263591,
+            "z_wald_unstd": -1.65388019,
+            "p_wald_unstd": 0.09815186,
+            "delta_chisq_1df": 2.90601869,
+            "p_chisq_1df": 0.08824948
           }
         }
       }
@@ -985,7 +985,7 @@
   },
   "phase2_variant_decomposition": {
     "n_AF_Yuan_leads": 427,
-    "max_decomp_error": 3.4e-05,
+    "max_decomp_error": 3.368e-05,
     "stat_stratum_counts": {
       "Adiposity-independent": 378,
       "Discordant / antagonistic": 10,
@@ -1005,19 +1005,19 @@
           "SNP": "rs1421085",
           "gene": "FTO",
           "Q_SNP": 97.2,
-          "Q_SNP_P": 2.051308e-19
+          "Q_SNP_P": 2.05130834e-19
         },
         {
           "SNP": "rs13012571",
           "gene": "TMEM18",
           "Q_SNP": 150.65,
-          "Q_SNP_P": 9.6942e-31
+          "Q_SNP_P": 9.69420022e-31
         },
         {
           "SNP": "rs9462007",
           "gene": "SNRPC",
           "Q_SNP": 56.09,
-          "Q_SNP_P": 7.781015e-11
+          "Q_SNP_P": 7.78101466e-11
         }
       ],
       "ukb_same_sign_count": 13,
@@ -1115,7 +1115,7 @@
       {
         "SNP": "rs307658",
         "nearest_gene": "UBAP2",
-        "p_total": 6.293457e-08,
+        "p_total": 6.29345738e-08,
         "p_direct": 4.938536e-08,
         "ukb_p": 0.0215,
         "fg_p": 3.65418e-06
@@ -1126,8 +1126,8 @@
         "SNP": "rs4684847",
         "nearest_gene": "PPARG",
         "prop_adip_component_pct": 59.17,
-        "p_indirect": 6.394996e-16,
-        "p_direct": 0.173388,
+        "p_indirect": 6.3949962e-16,
+        "p_direct": 0.17338771,
         "ukb_p": 0.3266
       }
     ]
@@ -1244,8 +1244,9 @@
         }
       ],
       "ctsn_benchmark_counts": {
-        "Attenuated_after_adiposity_subtraction": 6,
+        "Attenuated_after_adiposity_subtraction": 1,
         "Newly_unmasked_in_Adiposity_independent_AF": 2,
+        "Not_evaluated_in_GWS_screen_retained_same_window": 5,
         "Shared_both_strong": 43
       },
       "ctsn_newly_unmasked": [
@@ -1260,7 +1261,11 @@
           "raw_lead": "rs9327807",
           "sub_max_PPH4": 0.998447,
           "sub_n_snps": 105,
-          "sub_lead": "rs9327807"
+          "sub_lead": "rs9327807",
+          "same_window_sub_PPH4": {},
+          "same_window_sub_n_snps": {},
+          "same_window_min_res_p": {},
+          "eval_note": "Evaluated in primary GWS screens"
         },
         {
           "cohort": "CTSN_EUR",
@@ -1273,75 +1278,14 @@
           "raw_lead": "rs6678816",
           "sub_max_PPH4": 0.840157,
           "sub_n_snps": 146,
-          "sub_lead": "rs12035913"
+          "sub_lead": "rs12035913",
+          "same_window_sub_PPH4": {},
+          "same_window_sub_n_snps": {},
+          "same_window_min_res_p": {},
+          "eval_note": "Evaluated in primary GWS screens"
         }
       ],
       "ctsn_attenuated": [
-        {
-          "cohort": "CTSN_EUR",
-          "ensg_base": "ENSG00000114054",
-          "gene_name": "PCCB",
-          "gene_type": "protein_coding",
-          "status": "Attenuated_after_adiposity_subtraction",
-          "raw_max_PPH4": 0.987492,
-          "raw_n_snps": 81,
-          "raw_lead": "rs1279831",
-          "sub_max_PPH4": {},
-          "sub_n_snps": {},
-          "sub_lead": {}
-        },
-        {
-          "cohort": "CTSN_EUR",
-          "ensg_base": "ENSG00000185651",
-          "gene_name": "UBE2L3",
-          "gene_type": "protein_coding",
-          "status": "Attenuated_after_adiposity_subtraction",
-          "raw_max_PPH4": 0.945369,
-          "raw_n_snps": 96,
-          "raw_lead": "rs2266959",
-          "sub_max_PPH4": {},
-          "sub_n_snps": {},
-          "sub_lead": {}
-        },
-        {
-          "cohort": "CTSN_EUR",
-          "ensg_base": "ENSG00000233954",
-          "gene_name": "UQCRHL",
-          "gene_type": "protein_coding",
-          "status": "Attenuated_after_adiposity_subtraction",
-          "raw_max_PPH4": 0.912965,
-          "raw_n_snps": 148,
-          "raw_lead": "rs848200",
-          "sub_max_PPH4": {},
-          "sub_n_snps": {},
-          "sub_lead": {}
-        },
-        {
-          "cohort": "CTSN_EUR",
-          "ensg_base": "ENSG00000126218",
-          "gene_name": "F10",
-          "gene_type": "protein_coding",
-          "status": "Attenuated_after_adiposity_subtraction",
-          "raw_max_PPH4": 0.903814,
-          "raw_n_snps": 161,
-          "raw_lead": "rs9549695",
-          "sub_max_PPH4": {},
-          "sub_n_snps": {},
-          "sub_lead": {}
-        },
-        {
-          "cohort": "CTSN_EUR",
-          "ensg_base": "ENSG00000161180",
-          "gene_name": "CCDC116",
-          "gene_type": "protein_coding",
-          "status": "Attenuated_after_adiposity_subtraction",
-          "raw_max_PPH4": 0.82976,
-          "raw_n_snps": 96,
-          "raw_lead": "rs2266959",
-          "sub_max_PPH4": {},
-          "sub_n_snps": {},
-          "sub_lead": {}
-        },
         {
           "cohort": "CTSN_EUR",
           "ensg_base": "ENSG00000231925",
@@ -1353,14 +1297,167 @@
           "raw_lead": "rs7742369",
           "sub_max_PPH4": 0.79785,
           "sub_n_snps": 100,
-          "sub_lead": "rs7742369"
+          "sub_lead": "rs7742369",
+          "same_window_sub_PPH4": {},
+          "same_window_sub_n_snps": {},
+          "same_window_min_res_p": {},
+          "eval_note": "Evaluated in primary GWS screens"
+        }
+      ],
+      "ctsn_same_window_recomputed": [
+        {
+          "cohort": "CTSN_EUR",
+          "ensg_base": "ENSG00000114054",
+          "gene_name": "PCCB",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.987492,
+          "raw_n_snps": 81,
+          "raw_lead": "rs1279831",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.976179,
+          "same_window_sub_n_snps": 81,
+          "same_window_min_res_p": 1.150575e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=1.15e-07); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "CTSN_EUR",
+          "ensg_base": "ENSG00000185651",
+          "gene_name": "UBE2L3",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.945369,
+          "raw_n_snps": 96,
+          "raw_lead": "rs2266959",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.966746,
+          "same_window_sub_n_snps": 96,
+          "same_window_min_res_p": 5.280534e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=5.28e-07); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "CTSN_EUR",
+          "ensg_base": "ENSG00000233954",
+          "gene_name": "UQCRHL",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.912965,
+          "raw_n_snps": 148,
+          "raw_lead": "rs848200",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.887792,
+          "same_window_sub_n_snps": 148,
+          "same_window_min_res_p": 7.64894e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=7.65e-07); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "CTSN_EUR",
+          "ensg_base": "ENSG00000126218",
+          "gene_name": "F10",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.903814,
+          "raw_n_snps": 161,
+          "raw_lead": "rs9549695",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.834071,
+          "same_window_sub_n_snps": 161,
+          "same_window_min_res_p": 2.099656e-06,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=2.10e-06); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "CTSN_EUR",
+          "ensg_base": "ENSG00000161180",
+          "gene_name": "CCDC116",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.82976,
+          "raw_n_snps": 96,
+          "raw_lead": "rs2266959",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.840111,
+          "same_window_sub_n_snps": 96,
+          "same_window_min_res_p": 5.280534e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=5.28e-07); recomputed in same 500 kb raw-AF window"
         }
       ],
       "harbin_benchmark_counts": {
-        "Attenuated_after_adiposity_subtraction": 5,
+        "Attenuated_after_adiposity_subtraction": 2,
         "Newly_unmasked_in_Adiposity_independent_AF": 2,
+        "Not_evaluated_in_GWS_screen_retained_same_window": 3,
         "Shared_both_strong": 28
       },
+      "harbin_same_window_recomputed": [
+        {
+          "cohort": "Harbin_EAS",
+          "ensg_base": "ENSG00000126218",
+          "gene_name": "F10",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.965849,
+          "raw_n_snps": 160,
+          "raw_lead": "rs9549695",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.933933,
+          "same_window_sub_n_snps": 160,
+          "same_window_min_res_p": 2.099656e-06,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=2.10e-06); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "Harbin_EAS",
+          "ensg_base": "ENSG00000214067",
+          "gene_name": "RP11-549L6.2",
+          "gene_type": "processed_pseudogene",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.92467,
+          "raw_n_snps": 182,
+          "raw_lead": "rs10749053",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.877218,
+          "same_window_sub_n_snps": 182,
+          "same_window_min_res_p": 1.477502e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=1.48e-07); recomputed in same 500 kb raw-AF window"
+        },
+        {
+          "cohort": "Harbin_EAS",
+          "ensg_base": "ENSG00000173641",
+          "gene_name": "HSPB7",
+          "gene_type": "protein_coding",
+          "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+          "raw_max_PPH4": 0.921541,
+          "raw_n_snps": 95,
+          "raw_lead": "rs848200",
+          "sub_max_PPH4": {},
+          "sub_n_snps": {},
+          "sub_lead": {},
+          "same_window_sub_PPH4": 0.900909,
+          "same_window_sub_n_snps": 95,
+          "same_window_min_res_p": 7.64894e-07,
+          "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=7.65e-07); recomputed in same 500 kb raw-AF window"
+        }
+      ],
+      "cross_ancestry_laa_eqtl_supported_genes": [
+        "GNB4",
+        "LINC01629",
+        "MYOZ1",
+        "RP11-7F17.1",
+        "SPATS2L",
+        "SPON1"
+      ],
       "cross_ancestry_laa_eqtl_replicated_genes": [
         "GNB4",
         "LINC01629",
@@ -1680,49 +1777,49 @@
         {
           "source": "GO:BP",
           "term_name": "animal organ development",
-          "p_adj_fdr": 5.852906e-19,
+          "p_adj_fdr": 5.85290612e-19,
           "intersection_size": 97
         },
         {
           "source": "GO:BP",
           "term_name": "heart development",
-          "p_adj_fdr": 6.341505e-18,
+          "p_adj_fdr": 6.34150477e-18,
           "intersection_size": 42
         },
         {
           "source": "GO:BP",
           "term_name": "anatomical structure development",
-          "p_adj_fdr": 7.93988e-18,
+          "p_adj_fdr": 7.93987985e-18,
           "intersection_size": 139
         },
         {
           "source": "GO:BP",
           "term_name": "circulatory system development",
-          "p_adj_fdr": 5.859829e-17,
+          "p_adj_fdr": 5.85982871e-17,
           "intersection_size": 55
         },
         {
           "source": "GO:BP",
           "term_name": "tissue development",
-          "p_adj_fdr": 5.859829e-17,
+          "p_adj_fdr": 5.85982871e-17,
           "intersection_size": 74
         },
         {
           "source": "GO:BP",
           "term_name": "muscle tissue development",
-          "p_adj_fdr": 3.540284e-16,
+          "p_adj_fdr": 3.54028408e-16,
           "intersection_size": 34
         },
         {
           "source": "GO:BP",
           "term_name": "striated muscle tissue development",
-          "p_adj_fdr": 5.07205e-16,
+          "p_adj_fdr": 5.07205043e-16,
           "intersection_size": 33
         },
         {
           "source": "GO:BP",
           "term_name": "multicellular organism development",
-          "p_adj_fdr": 1.45653e-15,
+          "p_adj_fdr": 1.45653011e-15,
           "intersection_size": 116
         }
       ],
@@ -1732,49 +1829,49 @@
         {
           "source": "GO:MF",
           "term_name": "ADP-specific glucokinase activity",
-          "p_adj_fdr": 0.028949,
+          "p_adj_fdr": 0.02894893,
           "intersection_size": 1
         },
         {
           "source": "GO:MF",
           "term_name": "P-type calcium transporter activity involved in regulation of cardiac muscle cell membrane potential",
-          "p_adj_fdr": 0.028949,
+          "p_adj_fdr": 0.02894893,
           "intersection_size": 1
         },
         {
           "source": "GO:CC",
           "term_name": "calcium ion-transporting ATPase complex",
-          "p_adj_fdr": 0.031274,
+          "p_adj_fdr": 0.03127397,
           "intersection_size": 1
         },
         {
           "source": "GO:CC",
           "term_name": "longitudinal sarcoplasmic reticulum",
-          "p_adj_fdr": 0.031274,
+          "p_adj_fdr": 0.03127397,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "cell morphogenesis",
-          "p_adj_fdr": 0.040246,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 4
         },
         {
           "source": "GO:BP",
           "term_name": "regulation of Schwann cell differentiation",
-          "p_adj_fdr": 0.040246,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "rhombomere 3 development",
-          "p_adj_fdr": 0.040246,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         },
         {
           "source": "GO:BP",
           "term_name": "positive regulation of Schwann cell differentiation",
-          "p_adj_fdr": 0.040246,
+          "p_adj_fdr": 0.04024612,
           "intersection_size": 1
         }
       ],
@@ -1782,49 +1879,49 @@
         {
           "source": "GO:BP",
           "term_name": "nervous system development",
-          "p_adj_fdr": 6.845932e-22,
+          "p_adj_fdr": 6.84593193e-22,
           "intersection_size": 150
         },
         {
           "source": "GO:BP",
           "term_name": "system development",
-          "p_adj_fdr": 7.993334e-21,
+          "p_adj_fdr": 7.99333403e-21,
           "intersection_size": 194
         },
         {
           "source": "GO:BP",
           "term_name": "multicellular organism development",
-          "p_adj_fdr": 7.763517e-19,
+          "p_adj_fdr": 7.76351728e-19,
           "intersection_size": 209
         },
         {
           "source": "GO:BP",
           "term_name": "neurogenesis",
-          "p_adj_fdr": 1.265716e-18,
+          "p_adj_fdr": 1.26571601e-18,
           "intersection_size": 112
         },
         {
           "source": "GO:BP",
           "term_name": "neuron differentiation",
-          "p_adj_fdr": 1.438491e-18,
+          "p_adj_fdr": 1.43849096e-18,
           "intersection_size": 99
         },
         {
           "source": "GO:BP",
           "term_name": "generation of neurons",
-          "p_adj_fdr": 1.448216e-18,
+          "p_adj_fdr": 1.44821628e-18,
           "intersection_size": 102
         },
         {
           "source": "GO:BP",
           "term_name": "anatomical structure development",
-          "p_adj_fdr": 4.335075e-18,
+          "p_adj_fdr": 4.33507458e-18,
           "intersection_size": 242
         },
         {
           "source": "GO:BP",
           "term_name": "developmental process",
-          "p_adj_fdr": 8.738065e-18,
+          "p_adj_fdr": 8.73806463e-18,
           "intersection_size": 257
         }
       ]
@@ -1879,7 +1976,7 @@
       }
     ]
   },
-  "locked_at": "2026-12-29 11:00:16 +13",
+  "locked_at": "2026-12-29 12:59:52 +13",
   "recommended_title": "Genomic decomposition of atrial fibrillation reveals shared and distinct genetic architectures with adiposity",
   "v3_p0_1_ukb_internal_decomposition": {
     "ukb_m1_model": {
@@ -2463,66 +2560,66 @@
       "label": "All_427_AF_lead_SNPs",
       "n_snps": 427,
       "beta_direct": {
-        "pearson_r": 1,
-        "median_abs_diff": 6.594998e-06,
-        "max_abs_diff": 5.4e-05
+        "pearson_r": 0.99999974,
+        "median_abs_diff": 6.59499827e-06,
+        "max_abs_diff": 5.423e-05
       },
       "se_direct": {
-        "pearson_r": 0.999991,
-        "median_abs_diff": 1.61245e-07,
-        "max_abs_diff": 6e-05
+        "pearson_r": 0.99999074,
+        "median_abs_diff": 1.61244986e-07,
+        "max_abs_diff": 5.992e-05
       },
       "z_direct": {
-        "pearson_r": 0.999999,
-        "median_abs_diff": 0.003568,
-        "max_abs_diff": 0.134597
+        "pearson_r": 0.99999928,
+        "median_abs_diff": 0.00356814,
+        "max_abs_diff": 0.13459706
       },
       "p_direct": {
-        "pearson_r_neglog10p": 0.999998,
-        "median_abs_diff": 5.862978e-11,
-        "max_abs_diff": 0.001746
+        "pearson_r_neglog10p": 0.99999772,
+        "median_abs_diff": 5.86297789e-11,
+        "max_abs_diff": 0.00174613
       },
       "Q_SNP": {
-        "pearson_r": 0.999008,
-        "spearman_rho": 0.998528,
-        "median_abs_diff": 0.969795,
-        "max_abs_diff": 23.597508,
+        "pearson_r": 0.99900775,
+        "spearman_rho": 0.99852802,
+        "median_abs_diff": 0.96979496,
+        "max_abs_diff": 23.59750825,
         "n_gws_analytical": 26,
         "n_gws_usergwas": 33,
-        "gws_concordance_pct": 98.360656
+        "gws_concordance_pct": 98.36065574
       }
     },
     "validation_fam13b_hivep3": {
       "label": "FAM13B_and_HIVEP3_regions",
       "n_snps": 723,
       "beta_direct": {
-        "pearson_r": 1,
-        "median_abs_diff": 4.788019e-06,
-        "max_abs_diff": 4.2e-05
+        "pearson_r": 0.99999965,
+        "median_abs_diff": 4.78801872e-06,
+        "max_abs_diff": 4.217e-05
       },
       "se_direct": {
-        "pearson_r": 1,
-        "median_abs_diff": 1.237931e-07,
-        "max_abs_diff": 2.1e-05
+        "pearson_r": 0.99999961,
+        "median_abs_diff": 1.23793096e-07,
+        "max_abs_diff": 2.142e-05
       },
       "z_direct": {
-        "pearson_r": 1,
-        "median_abs_diff": 0.002633,
-        "max_abs_diff": 0.016815
+        "pearson_r": 0.99999969,
+        "median_abs_diff": 0.00263342,
+        "max_abs_diff": 0.01681518
       },
       "p_direct": {
-        "pearson_r_neglog10p": 1,
-        "median_abs_diff": 0.000123,
-        "max_abs_diff": 0.010502
+        "pearson_r_neglog10p": 0.99999974,
+        "median_abs_diff": 0.00012262,
+        "max_abs_diff": 0.01050226
       },
       "Q_SNP": {
-        "pearson_r": 0.999104,
-        "spearman_rho": 0.998773,
-        "median_abs_diff": 0.610161,
-        "max_abs_diff": 5.182364,
+        "pearson_r": 0.99910406,
+        "spearman_rho": 0.99877289,
+        "median_abs_diff": 0.61016118,
+        "max_abs_diff": 5.1823635,
         "n_gws_analytical": 5,
         "n_gws_usergwas": 7,
-        "gws_concordance_pct": 99.723375
+        "gws_concordance_pct": 99.72337483
       }
     },
     "coloc_usergwas_verification": {
@@ -2530,17 +2627,17 @@
         "gene": "FAM13B",
         "ensg": "ENSG00000031003",
         "n_snps": 105,
-        "analytical_PP_H4": 0.998447,
-        "usergwas_PP_H4": 0.998404,
-        "abs_diff_PP_H4": 4.3e-05
+        "analytical_PP_H4": 0.99844702,
+        "usergwas_PP_H4": 0.99840408,
+        "abs_diff_PP_H4": 4.293e-05
       },
       "HIVEP3": {
         "gene": "HIVEP3",
         "ensg": "ENSG00000127124",
         "n_snps": 146,
-        "analytical_PP_H4": 0.840157,
-        "usergwas_PP_H4": 0.838532,
-        "abs_diff_PP_H4": 0.001625
+        "analytical_PP_H4": 0.84015716,
+        "usergwas_PP_H4": 0.83853187,
+        "abs_diff_PP_H4": 0.00162529
       }
     }
   },

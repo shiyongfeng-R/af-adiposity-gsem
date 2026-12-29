@@ -23,7 +23,7 @@ cls_qsnp <- fromJSON(file.path(RES, "v31_classification_qsnp_summary.json"), sim
 ts_uni   <- fromJSON(file.path(RES, "v31_tissue_specificity_summary.json"), simplifyVector = FALSE)
 dt_thr   <- fread(file.path(RES, "v31_threshold_sensitivity.tsv"))
 
-mm$version <- "3.1_locked"
+mm$version <- "3.2_locked"
 mm$v31_updates <- list(
   fam13b_hivep3_unified_coloc = fam_uni,
   replication_benchmark       = rep_ben,
@@ -45,4 +45,4 @@ if (length(fg_c) == 1 && !is.na(fg_c)) {
 }
 
 write_json(mm, mm_path, pretty = TRUE, auto_unbox = TRUE, digits = 10)
-cat("[V3.1-4] Locked v3.1 metrics into results/master_metrics.json (backup saved at master_metrics_v3_backup.json).\n")
+cat("[V3.2] Locked 3.2_locked metrics into results/master_metrics.json (v3.1 backup at master_metrics_v31_backup.json).\n")

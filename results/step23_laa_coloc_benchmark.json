@@ -63,8 +63,9 @@
     }
   ],
   "ctsn_benchmark_counts": {
-    "Attenuated_after_adiposity_subtraction": 6,
+    "Attenuated_after_adiposity_subtraction": 1,
     "Newly_unmasked_in_Adiposity_independent_AF": 2,
+    "Not_evaluated_in_GWS_screen_retained_same_window": 5,
     "Shared_both_strong": 43
   },
   "ctsn_newly_unmasked": [
@@ -79,7 +80,11 @@
       "raw_lead": "rs9327807",
       "sub_max_PPH4": 0.998447,
       "sub_n_snps": 105,
-      "sub_lead": "rs9327807"
+      "sub_lead": "rs9327807",
+      "same_window_sub_PPH4": null,
+      "same_window_sub_n_snps": null,
+      "same_window_min_res_p": null,
+      "eval_note": "Evaluated in primary GWS screens"
     },
     {
       "cohort": "CTSN_EUR",
@@ -92,75 +97,14 @@
       "raw_lead": "rs6678816",
       "sub_max_PPH4": 0.840157,
       "sub_n_snps": 146,
-      "sub_lead": "rs12035913"
+      "sub_lead": "rs12035913",
+      "same_window_sub_PPH4": null,
+      "same_window_sub_n_snps": null,
+      "same_window_min_res_p": null,
+      "eval_note": "Evaluated in primary GWS screens"
     }
   ],
   "ctsn_attenuated": [
-    {
-      "cohort": "CTSN_EUR",
-      "ensg_base": "ENSG00000114054",
-      "gene_name": "PCCB",
-      "gene_type": "protein_coding",
-      "status": "Attenuated_after_adiposity_subtraction",
-      "raw_max_PPH4": 0.987492,
-      "raw_n_snps": 81,
-      "raw_lead": "rs1279831",
-      "sub_max_PPH4": null,
-      "sub_n_snps": null,
-      "sub_lead": null
-    },
-    {
-      "cohort": "CTSN_EUR",
-      "ensg_base": "ENSG00000185651",
-      "gene_name": "UBE2L3",
-      "gene_type": "protein_coding",
-      "status": "Attenuated_after_adiposity_subtraction",
-      "raw_max_PPH4": 0.945369,
-      "raw_n_snps": 96,
-      "raw_lead": "rs2266959",
-      "sub_max_PPH4": null,
-      "sub_n_snps": null,
-      "sub_lead": null
-    },
-    {
-      "cohort": "CTSN_EUR",
-      "ensg_base": "ENSG00000233954",
-      "gene_name": "UQCRHL",
-      "gene_type": "protein_coding",
-      "status": "Attenuated_after_adiposity_subtraction",
-      "raw_max_PPH4": 0.912965,
-      "raw_n_snps": 148,
-      "raw_lead": "rs848200",
-      "sub_max_PPH4": null,
-      "sub_n_snps": null,
-      "sub_lead": null
-    },
-    {
-      "cohort": "CTSN_EUR",
-      "ensg_base": "ENSG00000126218",
-      "gene_name": "F10",
-      "gene_type": "protein_coding",
-      "status": "Attenuated_after_adiposity_subtraction",
-      "raw_max_PPH4": 0.903814,
-      "raw_n_snps": 161,
-      "raw_lead": "rs9549695",
-      "sub_max_PPH4": null,
-      "sub_n_snps": null,
-      "sub_lead": null
-    },
-    {
-      "cohort": "CTSN_EUR",
-      "ensg_base": "ENSG00000161180",
-      "gene_name": "CCDC116",
-      "gene_type": "protein_coding",
-      "status": "Attenuated_after_adiposity_subtraction",
-      "raw_max_PPH4": 0.82976,
-      "raw_n_snps": 96,
-      "raw_lead": "rs2266959",
-      "sub_max_PPH4": null,
-      "sub_n_snps": null,
-      "sub_lead": null
-    },
     {
       "cohort": "CTSN_EUR",
       "ensg_base": "ENSG00000231925",
@@ -172,13 +116,159 @@
       "raw_lead": "rs7742369",
       "sub_max_PPH4": 0.79785,
       "sub_n_snps": 100,
-      "sub_lead": "rs7742369"
+      "sub_lead": "rs7742369",
+      "same_window_sub_PPH4": null,
+      "same_window_sub_n_snps": null,
+      "same_window_min_res_p": null,
+      "eval_note": "Evaluated in primary GWS screens"
+    }
+  ],
+  "ctsn_same_window_recomputed": [
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000114054",
+      "gene_name": "PCCB",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.987492,
+      "raw_n_snps": 81,
+      "raw_lead": "rs1279831",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.976179,
+      "same_window_sub_n_snps": 81,
+      "same_window_min_res_p": 1.150575e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=1.15e-07); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000185651",
+      "gene_name": "UBE2L3",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.945369,
+      "raw_n_snps": 96,
+      "raw_lead": "rs2266959",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.966746,
+      "same_window_sub_n_snps": 96,
+      "same_window_min_res_p": 5.280534e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=5.28e-07); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000233954",
+      "gene_name": "UQCRHL",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.912965,
+      "raw_n_snps": 148,
+      "raw_lead": "rs848200",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.887792,
+      "same_window_sub_n_snps": 148,
+      "same_window_min_res_p": 7.64894e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=7.65e-07); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000126218",
+      "gene_name": "F10",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.903814,
+      "raw_n_snps": 161,
+      "raw_lead": "rs9549695",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.834071,
+      "same_window_sub_n_snps": 161,
+      "same_window_min_res_p": 2.099656e-06,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=2.10e-06); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "CTSN_EUR",
+      "ensg_base": "ENSG00000161180",
+      "gene_name": "CCDC116",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.82976,
+      "raw_n_snps": 96,
+      "raw_lead": "rs2266959",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.840111,
+      "same_window_sub_n_snps": 96,
+      "same_window_min_res_p": 5.280534e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=5.28e-07); recomputed in same 500 kb raw-AF window"
     }
   ],
   "harbin_benchmark_counts": {
-    "Attenuated_after_adiposity_subtraction": 5,
+    "Attenuated_after_adiposity_subtraction": 2,
     "Newly_unmasked_in_Adiposity_independent_AF": 2,
+    "Not_evaluated_in_GWS_screen_retained_same_window": 3,
     "Shared_both_strong": 28
   },
+  "harbin_same_window_recomputed": [
+    {
+      "cohort": "Harbin_EAS",
+      "ensg_base": "ENSG00000126218",
+      "gene_name": "F10",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.965849,
+      "raw_n_snps": 160,
+      "raw_lead": "rs9549695",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.933933,
+      "same_window_sub_n_snps": 160,
+      "same_window_min_res_p": 2.099656e-06,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=2.10e-06); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "Harbin_EAS",
+      "ensg_base": "ENSG00000214067",
+      "gene_name": "RP11-549L6.2",
+      "gene_type": "processed_pseudogene",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.92467,
+      "raw_n_snps": 182,
+      "raw_lead": "rs10749053",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.877218,
+      "same_window_sub_n_snps": 182,
+      "same_window_min_res_p": 1.477502e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=1.48e-07); recomputed in same 500 kb raw-AF window"
+    },
+    {
+      "cohort": "Harbin_EAS",
+      "ensg_base": "ENSG00000173641",
+      "gene_name": "HSPB7",
+      "gene_type": "protein_coding",
+      "status": "Not_evaluated_in_GWS_screen_retained_same_window",
+      "raw_max_PPH4": 0.921541,
+      "raw_n_snps": 95,
+      "raw_lead": "rs848200",
+      "sub_max_PPH4": null,
+      "sub_n_snps": null,
+      "sub_lead": null,
+      "same_window_sub_PPH4": 0.900909,
+      "same_window_sub_n_snps": 95,
+      "same_window_min_res_p": 7.64894e-07,
+      "eval_note": "Not in primary 266-lead residual GWS screen (min residual P=7.65e-07); recomputed in same 500 kb raw-AF window"
+    }
+  ],
+  "cross_ancestry_laa_eqtl_supported_genes": ["GNB4", "LINC01629", "MYOZ1", "RP11-7F17.1", "SPATS2L", "SPON1"],
   "cross_ancestry_laa_eqtl_replicated_genes": ["GNB4", "LINC01629", "MYOZ1", "RP11-7F17.1", "SPATS2L", "SPON1"]
 }

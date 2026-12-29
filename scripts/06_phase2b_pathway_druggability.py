@@ -66,9 +66,9 @@ def load_gene_sets():
     with open(COLOC_FILE) as f:
         for r in csv.DictReader(f):
             pph4 = float(r["PP.H4"])
-            if r["cohort"] == "Harbin_EAS" and r["trait"] == "Intrinsic_AF" and pph4 >= 0.80:
+            if r["cohort"] == "Harbin_EAS" and r["trait"] in ("Intrinsic_AF", "Adiposity_independent_AF") and pph4 >= 0.80:
                 harbin_80.add(r["gene_name"])
-            if r["cohort"] == "CTSN_EUR" and r["trait"] == "Intrinsic_AF" and pph4 >= 0.80:
+            if r["cohort"] == "CTSN_EUR" and r["trait"] in ("Intrinsic_AF", "Adiposity_independent_AF") and pph4 >= 0.80:
                 if r["type"] == "protein_coding":
                     g = r["gene_name"]
                     if g not in ctsn_pc or pph4 > ctsn_pc[g]["pph4_ctsn"]:

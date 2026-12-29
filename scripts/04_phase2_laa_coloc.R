@@ -163,7 +163,9 @@ fwrite(w500[order(cohort, trait, -PP.H4)], file.path(RES, "phase2_laa_coloc_all_
 fwrite(w500[PP.H4 >= 0.50][order(cohort, trait, -PP.H4)], file.path(RES, "phase2_laa_coloc_hits_pph4_050.csv"))
 
 # ---- Side-by-side benchmark: Raw AF_Yuan vs Adiposity_independent_AF (CTSN_EUR & Harbin_EAS) ----
-build_benchmark <- function(coh) {
+# Recompute residual AF coloc in the exact same +/-500 kb window around raw_lead for any raw-strong
+# gene not evaluated in the primary 266-lead residual AF genome-wide significant screen.
+build_benchmark <- function(coh, eqtl_rds, n_eqtl) {
   raw_g <- w500[cohort == coh & trait == "AF_Yuan",
                 .(raw_max_PPH4 = max(PP.H4), raw_n_snps = n_snps[which.max(PP.H4)], raw_lead = lead_snp[which.max(PP.H4)], type = type[1]),
                 by = .(ensg_base, gene_name)]
@@ -176,16 +178,74 @@ build_benchmark <- function(coh) {
   bm[, raw_strong := !is.na(raw_max_PPH4) & raw_max_PPH4 >= 0.80]
   bm[, sub_strong := !is.na(sub_max_PPH4) & sub_max_PPH4 >= 0.80]
   bm <- bm[raw_strong == TRUE | sub_strong == TRUE]
+  bm[, same_window_sub_PPH4 := NA_real_]
+  bm[, same_window_sub_n_snps := NA_integer_]
+  bm[, same_window_min_res_p := NA_real_]
+  bm[, eval_note := "Evaluated in primary GWS screens"]
+
+  need_recomp <- which(bm$raw_strong & is.na(bm$sub_max_PPH4))
+  if (length(need_recomp) > 0L) {
+    eq <- as.data.table(readRDS(eqtl_rds))
+    eq[, ensg_base := sub("\\..*$", "", gene)]
+    eq <- eq[ensg_base %in% bm$ensg_base[need_recomp]]
+    eq[, se_eqtl := abs(beta / statistic)]
+    eq <- eq[is.finite(se_eqtl) & se_eqtl > 0 & is.finite(beta)]
+    eq[, CHR := as.integer(sub("^chr([0-9]+)_.*$", "\\1", chr_pos))]
+    eq[, BP  := as.integer(sub("^chr[0-9]+_([0-9]+)$", "\\1", chr_pos))]
+    eq <- eq[!is.na(CHR) & !is.na(BP)]
+    for (idx in need_recomp) {
+      ld <- leads_af[SNP == bm$raw_lead[idx]]
+      if (nrow(ld) == 0L) {
+        bm[idx, eval_note := "Not evaluated in primary residual GWS screen (lead not found)"]
+        next
+      }
+      ch <- ld$CHR[1]; bp <- ld$BP[1]
+      e_sub <- eq[ensg_base == bm$ensg_base[idx] & CHR == ch & BP >= bp - 500000L & BP <= bp + 500000L]
+      g_sub <- dt_int[CHR == ch & BP >= bp - 500000L & BP <= bp + 500000L]
+      m <- merge(e_sub[, .(chr_pos, eq_A1 = A1, eq_A2 = A2, eq_beta = beta, eq_se = se_eqtl, eq_p = pvalue, eq_maf = MAF)],
+                 g_sub[, .(chr_pos, SNP, gw_A1 = A1, gw_A2 = A2, gw_beta = BETA, gw_se = SE, gw_p = P, gw_maf = MAF, gw_N = N)],
+                 by = "chr_pos", allow.cartesian = TRUE)
+      m[, eq_sign := ifelse(gw_A1 == eq_A2 & gw_A2 == eq_A1, 1,
+                     ifelse(gw_A1 == eq_A1 & gw_A2 == eq_A2, -1, NA_real_))]
+      m <- unique(m[!is.na(eq_sign)], by = "SNP")
+      if (nrow(m) >= MIN_SNPS) {
+        maf_v <- pmin(pmax(m$gw_maf, 0.005), 0.495)
+        d1 <- list(snp = m$SNP, beta = m$gw_beta, varbeta = m$gw_se^2, MAF = maf_v, N = as.integer(median(m$gw_N)), type = "quant", sdY = 1)
+        d2 <- list(snp = m$SNP, beta = m$eq_beta * m$eq_sign, varbeta = m$eq_se^2, MAF = maf_v, N = n_eqtl, type = "quant", sdY = 1)
+        sm <- suppressWarnings(suppressMessages(coloc.abf(d1, d2)$summary))
+        bm[idx, ":="(
+          same_window_sub_PPH4   = as.numeric(sm["PP.H4.abf"]),
+          same_window_sub_n_snps = nrow(m),
+          same_window_min_res_p  = min(m$gw_p),
+          eval_note              = sprintf("Not in primary 266-lead residual GWS screen (min residual P=%.2e); recomputed in same 500 kb raw-AF window", min(m$gw_p))
+        )]
+      } else {
+        bm[idx, ":="(
+          same_window_sub_n_snps = nrow(m),
+          eval_note              = sprintf("Not evaluated / did not meet >=%d SNP filter in same 500 kb window (n=%d)", MIN_SNPS, nrow(m))
+        )]
+      }
+    }
+  }
+
   bm[, status := fcase(
-    raw_strong & sub_strong,  "Shared_both_strong",
-    !raw_strong & sub_strong, "Newly_unmasked_in_Adiposity_independent_AF",
-    raw_strong & !sub_strong, "Attenuated_after_adiposity_subtraction"
+    raw_strong & sub_strong,
+      "Shared_both_strong",
+    !raw_strong & sub_strong,
+      "Newly_unmasked_in_Adiposity_independent_AF",
+    raw_strong & is.na(sub_max_PPH4) & !is.na(same_window_sub_PPH4) & same_window_sub_PPH4 >= 0.80,
+      "Not_evaluated_in_GWS_screen_retained_same_window",
+    raw_strong & is.na(sub_max_PPH4) & is.na(same_window_sub_PPH4),
+      "Not_evaluated_did_not_meet_filter",
+    default = "Attenuated_after_adiposity_subtraction"
   )]
-  bm[, .(cohort, ensg_base, gene_name, gene_type, status, raw_max_PPH4, raw_n_snps, raw_lead, sub_max_PPH4, sub_n_snps, sub_lead)][order(status, -fifelse(is.na(sub_max_PPH4), raw_max_PPH4, sub_max_PPH4))]
+  bm[, .(cohort, ensg_base, gene_name, gene_type, status, raw_max_PPH4, raw_n_snps, raw_lead,
+         sub_max_PPH4, sub_n_snps, sub_lead, same_window_sub_PPH4, same_window_sub_n_snps,
+         same_window_min_res_p, eval_note)][order(status, -fifelse(is.na(sub_max_PPH4), raw_max_PPH4, sub_max_PPH4))]
 }
 
-bm_ctsn   <- build_benchmark("CTSN_EUR")
-bm_harbin <- build_benchmark("Harbin_EAS")
+bm_ctsn   <- build_benchmark("CTSN_EUR", CTSN_RDS, 62L)
+bm_harbin <- build_benchmark("Harbin_EAS", HARBIN_RDS, 65L)
 bm_all    <- rbindlist(list(bm_ctsn, bm_harbin))
 fwrite(bm_all, file.path(RES, "step23_laa_coloc_raw_vs_subtracted.tsv"), sep = "\t")
 
@@ -208,7 +268,7 @@ cat("Attenuated in CTSN_EUR:\n");     print(bm_ctsn[status == "Attenuated_after_
 ctsn_sub_genes <- unique(w500[cohort == "CTSN_EUR" & trait == "Adiposity_independent_AF" & PP.H4 >= 0.80]$gene_name)
 harb_sub_genes <- unique(w500[cohort == "Harbin_EAS" & trait == "Adiposity_independent_AF" & PP.H4 >= 0.80]$gene_name)
 xanc_genes     <- sort(intersect(ctsn_sub_genes, harb_sub_genes))
-cat("\n=== CROSS-ANCESTRY LAA eQTL REPLICATED GENES (CTSN_EUR ∩ Harbin_EAS, >=20 SNPs in BOTH) ===\n")
+cat("\n=== CROSS-ANCESTRY LAA eQTL SUPPORTED GENES (CTSN_EUR ∩ Harbin_EAS, >=20 SNPs in BOTH; EUR AF GWAS) ===\n")
 print(xanc_genes)
 print(w500[trait == "Adiposity_independent_AF" & PP.H4 >= 0.80 & gene_name %in% xanc_genes,
            .(cohort, gene_name, n_snps, PP.H4 = round(PP.H4, 4), PP.H4_100kb = round(PP.H4_100kb, 4))][order(gene_name, cohort)])
@@ -219,7 +279,10 @@ bm_json <- list(
   ctsn_benchmark_counts = as.list(setNames(bm_ctsn[, .N, by = status]$N, bm_ctsn[, .N, by = status]$status)),
   ctsn_newly_unmasked = bm_ctsn[status == "Newly_unmasked_in_Adiposity_independent_AF"],
   ctsn_attenuated = bm_ctsn[status == "Attenuated_after_adiposity_subtraction"],
+  ctsn_same_window_recomputed = bm_ctsn[status == "Not_evaluated_in_GWS_screen_retained_same_window"],
   harbin_benchmark_counts = as.list(setNames(bm_harbin[, .N, by = status]$N, bm_harbin[, .N, by = status]$status)),
+  harbin_same_window_recomputed = bm_harbin[status == "Not_evaluated_in_GWS_screen_retained_same_window"],
+  cross_ancestry_laa_eqtl_supported_genes = xanc_genes,
   cross_ancestry_laa_eqtl_replicated_genes = xanc_genes
 )
 write_json(bm_json, file.path(RES, "step23_laa_coloc_benchmark.json"), pretty = TRUE, auto_unbox = TRUE, digits = 6, na = "null")

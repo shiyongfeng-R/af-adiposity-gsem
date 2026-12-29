@@ -11,6 +11,10 @@ suppressMessages({
 BASE <- "/workspace/af_adiposity_gsem"
 RES  <- file.path(BASE, "results")
 
+m2_src <- file.path(RES, "master_metrics.json")
+if (fromJSON(m2_src, simplifyVector = FALSE)$version == "2.0_major_revision_locked") {
+  file.copy(m2_src, file.path(RES, "master_metrics_v2_backup.json"), overwrite = TRUE)
+}
 m2 <- fromJSON(file.path(RES, "master_metrics_v2_backup.json"), simplifyVector = FALSE)
 
 p01 <- fromJSON(file.path(RES, "v3_ukb_internal_decomp_summary.json"), simplifyVector = FALSE)
