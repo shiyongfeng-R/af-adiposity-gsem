@@ -10,7 +10,7 @@ Corresponding author: Yongfeng Shi (shiyf@jlu.edu.cn)
 
 ## Overview
 
-This repository provides the complete summary-level statistical pipeline:
+This repository provides the summary-level statistical analysis scripts and aggregate results:
 
 1. **Multivariate LDSC & Genomic SEM (`scripts/01_phase1_ldsc_cfa.R`, `01b_phase1_adjbmi_sensitivity.R`, `09_v3_intercept_and_nonukb_bmi.R`)**
    - Nine-trait LDSC across six European adiposity GWAS (BMI, unadjusted WHR, BF%, MRI VAT, ASAT, GFAT) and three AF GWAS (discovery AF excluding UK Biobank, UK Biobank EUR replication AF, and FinnGen R13 sensitivity AF).
@@ -28,6 +28,19 @@ This repository provides the complete summary-level statistical pipeline:
    - Unified-SNP-set cross-cohort colocalisation, SuSiE/coloc.susie fine-mapping, approximate conditional diagnostics, and UK Biobank single-SNP association power diagnostics (explicitly distinguished from colocalisation power) at *FAM13B* (104 SNPs; discovery shift not replicated in UK Biobank, consistent with allelic heterogeneity across correlated haplotypes) and *HIVEP3* (68 SNPs; underpowered in UK Biobank).
    - Paired-denominator seven-tissue GTEx v8 colocalisation across 43 LD-independent loci (5,458 tuples) with 10,000 locus-clustered bootstrap resamples and paired locus permutations (two-sided permutation P = 0.823; no statistically significant cardiac enrichment).
 5. **Pathway Enrichment, Target Tractability & Figures (`scripts/06_phase2b_pathway_druggability.py`, `14_v3_lock_master_metrics.R`, `20_v31_lock_master_metrics.R`, `15_v3_figures.R`, `16_v3_build_submission_package.py`, `21_build_nc_final_package.py`)**
+
+## Additional analyses and reproducibility files
+
+- `scripts/22_nc_r01_targeted_fixes.py`: same-input BMI comparison, 3-df joint Wald tests for BMI- and height-adjusted MRI depots, and conditional colocalisation on the approximate two-SNP joint conditional scale.
+- `scripts/23_redraw_fig3_nc_r01.py`: Figure 3, using the complete plotted-SNP and plotted-locus tables.
+- `scripts/24_build_nc_r01_package.py` and `scripts/25_build_nc_r01_1_package.py`, followed by `scripts/26_finalize_nc_r01_1.py` and `scripts/27_checklist_nc_r01_1.py`: manuscript and submission-package generation.
+- `scripts/25_capture_software_versions.py` and `results/nc_r01_1_software_versions.json`: software-version record.
+- `results/nc_r01_conditional_coloc_joint_scale.tsv`: comparison of residual-score-scale and joint-scale conditional colocalisation.
+- `results/nc_r01_fig3a_plotted_snps.tsv.gz` and `results/nc_r01_fig3b_266_plotted_leads.tsv`: complete Figure 3 plotting data.
+- `results/nc_r01_ldsc9_S.csv`, `results/nc_r01_ldsc9_V.csv`, `results/nc_r01_ldsc9_I.csv`, `results/nc_r01_adjbmi5_S.csv` and `results/nc_r01_adjbmi5_V.csv`: LDSC covariance matrices.
+- `results/nc_r01_signed_LD_FAM13B_104snps.tsv.gz` and `results/nc_r01_signed_LD_HIVEP3_68snps.tsv.gz`: signed 1000 Genomes European regional LD matrices.
+
+Rerunning analyses from upstream GWAS files requires downloading the public GWAS, eQTL and LD reference data and preparing the intermediate summary-statistics files. The scripts record the analysis-environment paths; adapt these paths to the local environment before rerunning. The joint-scale conditional PP.H4 values in `results/nc_r01_conditional_coloc_joint_scale.tsv` supersede earlier residual-score-scale conditional values wherever both are present.
 
 ## Data Privacy
 

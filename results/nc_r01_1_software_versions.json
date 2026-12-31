@@ -1,0 +1,79 @@
+{
+  "r_binary_on_path": "",
+  "r_binary_available": false,
+  "project_rlib": {
+    "GenomicSEM": {
+      "Version": "0.0.5",
+      "Built": "R 4.5.0; ; 2026-12-28 10:11:03 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/GenomicSEM/DESCRIPTION"
+    },
+    "coloc": {
+      "Version": "5.2.3",
+      "Built": "R 4.5.0; ; 2026-12-28 20:35:17 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/coloc/DESCRIPTION"
+    },
+    "mgsub": {
+      "Version": "2.0.0",
+      "Built": "R 4.5.0; x86_64-pc-linux-gnu; 2026-12-28 10:10:53 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/mgsub/DESCRIPTION"
+    },
+    "mixsqp": {
+      "Version": "0.3-54",
+      "Built": "R 4.5.0; x86_64-pc-linux-gnu; 2026-12-28 20:34:42 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/mixsqp/DESCRIPTION"
+    },
+    "simsalapar": {
+      "Version": "1.0-13",
+      "Built": "R 4.5.0; ; 2026-12-28 10:10:57 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/simsalapar/DESCRIPTION"
+    },
+    "splitstackshape": {
+      "Version": "1.4.8.1",
+      "Built": "R 4.5.0; ; 2026-12-28 10:10:51 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/splitstackshape/DESCRIPTION"
+    },
+    "susieR": {
+      "Version": "0.14.2",
+      "Built": "R 4.5.0; ; 2026-12-28 20:35:09 UTC; unix",
+      "description": "/workspace/af_adiposity_gsem/rlib/susieR/DESCRIPTION"
+    }
+  },
+  "rds_writer_version": {
+    "ldsc_adjbmi_5traits.rds": "4.5.0",
+    "ldsc_locke2015_nonukb.rds": "4.5.0",
+    "ldsc_phase2_subtraction_qc.rds": "4.5.0",
+    "ldsc_primary_8traits.rds": "4.5.0",
+    "ldsc_primary_9traits.rds": "4.5.0",
+    "ldsc_sex_cross_af.rds": "4.5.0",
+    "ldsc_sex_female.rds": "4.5.0",
+    "ldsc_sex_male.rds": "4.5.0",
+    "sumstats_7traits_hm3.rds": "4.5.0",
+    "sumstats_7traits_hm3_liab.rds": "4.5.0"
+  },
+  "apt_install_log": {
+    "log": "/workspace/af_adiposity_gsem/logs/apt_r.log",
+    "packages": {
+      "r-base-core": "4.5.0-3",
+      "r-cran-data.table": "1.17.0+dfsg-1",
+      "r-cran-ggplot2": "3.5.1+dfsg-1",
+      "r-cran-patchwork": "1.3.0-1",
+      "r-cran-jsonlite": "1.9.1+dfsg-1"
+    }
+  },
+  "python": {
+    "python": "3.13.5",
+    "executable": "/usr/bin/python3",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "openpyxl": "3.1.5",
+      "python-docx": "1.2.0",
+      "pikepdf": "10.18.4",
+      "Pillow": "12.3.0"
+    }
+  },
+  "plink": "PLINK v1.90b7.2 64-bit (11 Dec 2023)",
+  "system_r_library_present": false
+}
