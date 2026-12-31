@@ -1,0 +1,200 @@
+{
+  "version": "3.4_nc_r02_locked",
+  "source_metrics": "nc_r01_targeted_metrics.json",
+  "adjbmi_projection_interval": {
+    "AF_Yuan": {
+      "r2_point_pct": 0.47575262183723055,
+      "b_std": [
+        -0.06478937721113442,
+        -0.012667019034360787,
+        -0.0027242705177177914
+      ],
+      "se_mvn": [
+        0.033448183910496254,
+        0.038376280476724305,
+        0.03329154786588286
+      ],
+      "wald_chi2_df3": 5.66383772894997,
+      "wald_p_df3": 0.12916116775145944,
+      "ellipsoid_chi2_3_95": 7.814727903251179,
+      "origin_inside_95_ellipsoid": true,
+      "projection_95ci_pct": [
+        0.0,
+        2.3050142837590255
+      ],
+      "optimizer_boundary_max_pct": 2.305014437244895,
+      "eigenvalues_C_A": [
+        0.0007385307383394002,
+        0.0009855407840466113,
+        0.0011715528737277839
+      ],
+      "coverage": [
+        {
+          "setting": "null",
+          "true_r2_pct": 0.0,
+          "n_sim": 5000,
+          "coverage": 0.9524
+        },
+        {
+          "setting": "observed",
+          "true_r2_pct": 0.47575262183723055,
+          "n_sim": 5000,
+          "coverage": 0.9932
+        },
+        {
+          "setting": "double_observed",
+          "true_r2_pct": 1.9030104873489222,
+          "n_sim": 5000,
+          "coverage": 0.995
+        },
+        {
+          "setting": "min_eig_direction_R2_0.004758",
+          "true_r2_pct": 0.4757526218372303,
+          "n_sim": 5000,
+          "coverage": 0.994
+        },
+        {
+          "setting": "min_eig_direction_R2_0.010000",
+          "true_r2_pct": 1.0,
+          "n_sim": 5000,
+          "coverage": 0.9938
+        },
+        {
+          "setting": "min_eig_direction_R2_0.020000",
+          "true_r2_pct": 2.0,
+          "n_sim": 5000,
+          "coverage": 0.9954
+        },
+        {
+          "setting": "max_eig_direction_R2_0.004758",
+          "true_r2_pct": 0.47575262183723044,
+          "n_sim": 5000,
+          "coverage": 0.9942
+        },
+        {
+          "setting": "max_eig_direction_R2_0.010000",
+          "true_r2_pct": 1.0,
+          "n_sim": 5000,
+          "coverage": 0.9944
+        },
+        {
+          "setting": "max_eig_direction_R2_0.020000",
+          "true_r2_pct": 2.0,
+          "n_sim": 5000,
+          "coverage": 0.9944
+        }
+      ],
+      "previous_mean_eigenvalue_scaled_bounded_95ci_pct": [
+        0.0,
+        1.554700965950417
+      ]
+    },
+    "AF_UKB": {
+      "r2_point_pct": 0.7609082092289485,
+      "b_std": [
+        -0.0352233182308517,
+        -0.06320712142495734,
+        0.054207562017489386
+      ],
+      "se_mvn": [
+        0.04074691222128863,
+        0.04701217633774926,
+        0.0414273506745319
+      ],
+      "wald_chi2_df3": 5.618674552009175,
+      "wald_p_df3": 0.1317103736766847,
+      "ellipsoid_chi2_3_95": 7.814727903251179,
+      "origin_inside_95_ellipsoid": true,
+      "projection_95ci_pct": [
+        0.0,
+        3.699527515970801
+      ],
+      "optimizer_boundary_max_pct": 3.6995277249789065,
+      "eigenvalues_C_A": [
+        0.0012990683216788776,
+        0.0014493176256513273,
+        0.0018335402147713167
+      ],
+      "coverage": [
+        {
+          "setting": "null",
+          "true_r2_pct": 0.0,
+          "n_sim": 5000,
+          "coverage": 0.9524
+        },
+        {
+          "setting": "observed",
+          "true_r2_pct": 0.7609082092289485,
+          "n_sim": 5000,
+          "coverage": 0.9948
+        },
+        {
+          "setting": "double_observed",
+          "true_r2_pct": 3.043632836915794,
+          "n_sim": 5000,
+          "coverage": 0.995
+        },
+        {
+          "setting": "min_eig_direction_R2_0.007609",
+          "true_r2_pct": 0.7609082092289484,
+          "n_sim": 5000,
+          "coverage": 0.9936
+        },
+        {
+          "setting": "min_eig_direction_R2_0.010000",
+          "true_r2_pct": 1.0,
+          "n_sim": 5000,
+          "coverage": 0.9936
+        },
+        {
+          "setting": "min_eig_direction_R2_0.020000",
+          "true_r2_pct": 2.0,
+          "n_sim": 5000,
+          "coverage": 0.9946
+        },
+        {
+          "setting": "max_eig_direction_R2_0.007609",
+          "true_r2_pct": 0.7609082092289484,
+          "n_sim": 5000,
+          "coverage": 0.9946
+        },
+        {
+          "setting": "max_eig_direction_R2_0.010000",
+          "true_r2_pct": 1.0,
+          "n_sim": 5000,
+          "coverage": 0.9944
+        },
+        {
+          "setting": "max_eig_direction_R2_0.020000",
+          "true_r2_pct": 2.0,
+          "n_sim": 5000,
+          "coverage": 0.9946
+        }
+      ],
+      "previous_mean_eigenvalue_scaled_bounded_95ci_pct": [
+        0.0,
+        2.447093295061935
+      ]
+    }
+  },
+  "fig3b_raw_benchmark": {
+    "n_plotted": 266,
+    "pearson_r_raw": 0.957182272363546,
+    "n_same_sign_raw": 263,
+    "n_concordant_nom_raw": 226,
+    "n_concordant_bonf_raw": 126,
+    "discovery_raw_source": "sumstats_7traits_hm3_liab.rds beta.AF_Yuan, aligned to the residual discovery effect allele"
+  },
+  "software_versions": {
+    "R": "4.5.0",
+    "GenomicSEM": "0.0.5",
+    "coloc": "5.2.3",
+    "susieR": "0.14.2",
+    "PLINK": "1.90b7.2",
+    "Python": "3.13.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2"
+  }
+}
